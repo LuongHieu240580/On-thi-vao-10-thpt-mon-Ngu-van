@@ -1215,7 +1215,7 @@
       const isLocalFile = window.location.protocol === "file:";
       try {
         if (isLocalFile) throw new Error("LOCAL_FILE_MODE");
-        const res = await fetch("/.netlify/functions/ai-tutor", {
+        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/ai-tutor", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question, context })
@@ -1463,7 +1463,7 @@
       const isLocalFile = window.location.protocol === "file:";
       try {
         if (isLocalFile) throw new Error("LOCAL_FILE");
-        const res = await fetch("/.netlify/functions/grade-essay", {
+        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/grade-essay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
