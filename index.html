@@ -603,7 +603,7 @@
       <div class="card">
         <h3>📋 Quy trình 7 bước đánh giá bài làm khép kín</h3>
         <div class="notice-box">
-          <strong>Bước 1:</strong> Giáo viên tạo đề &amp; đồng bộ lên đám mây Firebase →
+          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu &amp; đề bài lên đám mây Firebase →
           <strong>Bước 2:</strong> Học sinh đăng nhập trên mọi thiết bị, chọn đề &amp; nộp bài →
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
@@ -614,7 +614,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 2 -->
+    <!-- KHU VỰC 2: THƯ VIỆN NGỮ VĂN ĐỒNG BỘ FIREBASE -->
     <section id="kv2" class="section-panel">
       <div class="card">
         <h2>📚 Thư viện Ngữ văn – Hệ thống kiến thức ôn thi vào 10</h2>
@@ -823,7 +823,7 @@
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -832,7 +832,7 @@
       </div>
 
       <div id="teacherDashboard" style="display:none;">
-        <!-- MỤC 1: GIAO ĐỀ ĐỌC HIỂU MỚI THEO THƯ MỤC CHỦ ĐỀ -->
+        <!-- MỤC 1: THÊM TÀI LIỆU KIẾN THỨC MỚI VÀO THƯ VIỆN NGỮ VĂN -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <h2>👩‍🏫 Bảng điều khiển Nhóm GV Ngữ văn THCS</h2>
@@ -843,7 +843,35 @@
             </div>
           </div>
 
-          <h3>1. Giao đề Đọc hiểu mới theo thư mục chủ đề (Tự động đồng bộ cho toàn bộ HS)</h3>
+          <h3>1. Thêm chuyên đề kiến thức mới vào Thư viện Ngữ văn (Đồng bộ Firebase)</h3>
+          <div class="grid-2">
+            <div>
+              <label for="newLibCategory">Chọn chuyên mục kiến thức:</label>
+              <select id="newLibCategory">
+                <option value="Kĩ năng Đọc hiểu ngữ liệu ngoài SGK">Kĩ năng Đọc hiểu ngữ liệu ngoài SGK</option>
+                <option value="Nghị luận xã hội">Nghị luận xã hội</option>
+                <option value="Nghị luận văn học">Nghị luận văn học</option>
+                <option value="Kiến thức Tiếng Việt">Kiến thức Tiếng Việt</option>
+              </select>
+
+              <label for="newLibTitle">Tên chuyên đề / bài học kiến thức:</label>
+              <input type="text" id="newLibTitle" placeholder="Ví dụ: Cách viết mở bài và kết bài ấn tượng cho bài Nghị luận văn học..." />
+
+              <label for="newLibSummary">Tóm tắt ngắn gọn (1–2 dòng):</label>
+              <input type="text" id="newLibSummary" placeholder="Ví dụ: Hướng dẫn 3 cách mở bài trực tiếp, gián tiếp và đi từ lí luận văn học..." />
+            </div>
+
+            <div>
+              <label for="newLibContent">Nội dung kiến thức chi tiết (Hỗ trợ xuống dòng từng ý):</label>
+              <textarea id="newLibContent" rows="6" placeholder="Nhập nội dung kiến thức, công thức làm bài hoặc ví dụ minh họa tại đây..."></textarea>
+              <button class="btn btn-primary btn-sm" onclick="addNewLibraryByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Thư viện Ngữ văn</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 2: GIAO ĐỀ ĐỌC HIỂU MỚI THEO THƯ MỤC CHỦ ĐỀ -->
+        <div class="card">
+          <h3>2. Giao đề Đọc hiểu mới theo thư mục chủ đề (Tự động đồng bộ cho toàn bộ HS)</h3>
           <div class="grid-2">
             <div>
               <label for="newReadingTopic">Chọn thư mục chủ đề (Thể loại):</label>
@@ -869,16 +897,16 @@
               <input type="text" id="newReadingQ2" placeholder="Ví dụ: Ý nghĩa hình ảnh...? | Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D" />
 
               <label for="newReadingQ3">Câu 3 (Vận dụng) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
-              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Đáp án B | *Đáp án C đúng | Đáp án D" />
+              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Phương án B | *Đáp án C đúng | Phương án D" />
 
               <button class="btn btn-primary btn-sm" onclick="addNewReadingByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Phòng Đọc hiểu</button>
             </div>
           </div>
         </div>
 
-        <!-- MỤC 2: GIAO ĐỀ LUYỆN VIẾT MỚI -->
+        <!-- MỤC 3: GIAO ĐỀ LUYỆN VIẾT MỚI -->
         <div class="card">
-          <h3>2. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
+          <h3>3. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
           <div class="grid-2">
             <div>
               <label for="newPromptTitle">Đề bài mới:</label>
@@ -894,14 +922,29 @@
           </div>
         </div>
 
-        <!-- MỤC 3: QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO -->
+        <!-- MỤC 4: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>3. Quản lý &amp; Xóa đề đã tạo (Đồng bộ tức thì trên mọi thiết bị)</h3>
-            <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ đề mẫu lên Firebase</button>
+            <h3>4. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo (Đồng bộ tức thì)</h3>
+            <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ tài liệu &amp; đề mẫu lên Firebase</button>
           </div>
 
-          <h4 style="margin-top:14px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
+          <h4 style="margin-top:14px; color:#2d3748;">📚 Danh sách chuyên đề Thư viện Ngữ văn</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th style="width:240px;">Chuyên mục</th>
+                  <th>Tên chuyên đề kiến thức</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageLibraryListBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:18px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
           <div style="overflow-x:auto;">
             <table>
               <thead>
@@ -931,9 +974,9 @@
           </div>
         </div>
 
-        <!-- MỤC 4: QUẢN LÝ BÀI NỘP -->
+        <!-- MỤC 5: QUẢN LÝ BÀI NỘP -->
         <div class="card">
-          <h3>4. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>5. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1007,6 +1050,15 @@
 
     function startRealtimeCloudListeners() {
       if (!db) return;
+
+      db.collection("thu_vien_ngu_van").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.library = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          renderLibrary();
+          renderManagePromptsLists();
+        }
+      });
 
       db.collection("bai_doc_hieu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
@@ -1210,10 +1262,11 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v4";
+    const STORAGE_KEY = "nv_ts10_langson_cloud_v5";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
+      library: [...window.APP_DATA.library],
       readingExercises: [...window.APP_DATA.readingExercises],
       prompts: [...window.APP_DATA.writingPrompts],
       submissions: [],
@@ -1233,6 +1286,7 @@
         return {
           ...DEFAULT_STATE,
           ...saved,
+          library: Array.isArray(saved.library) ? saved.library : [...window.APP_DATA.library],
           readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
           prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts]
         };
@@ -1311,17 +1365,17 @@
       const kw = document.getElementById("libSearch").value.toLowerCase();
       const cat = document.getElementById("libCatFilter").value;
       const list = document.getElementById("libraryList");
-      const items = window.APP_DATA.library.filter(item =>
+      const items = state.library.filter(item =>
         (!cat || item.category === cat) &&
-        (item.title.toLowerCase().includes(kw) || item.summary.toLowerCase().includes(kw) || item.content.toLowerCase().includes(kw))
+        ((item.title || "").toLowerCase().includes(kw) || (item.summary || "").toLowerCase().includes(kw) || (item.content || "").toLowerCase().includes(kw))
       );
       list.innerHTML = items.map(it => `
         <div class="stage-card" style="background:#fff;">
-          <span class="stage-num">${it.category}</span>
-          <h3>${it.title}</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">${it.summary}</p>
-          <div style="font-size:0.88rem; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px;">${it.content}</div>
-          <button class="btn btn-primary btn-sm" onclick="askTutorFromLib('${it.title.replace(/'/g, "\\'")}')">🤖 Hỏi Gia sư AI về chuyên mục này</button>
+          <span class="stage-num">${(it.category || "").normalize("NFC")}</span>
+          <h3>${(it.title || "").normalize("NFC")}</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">${(it.summary || "").normalize("NFC")}</p>
+          <div style="font-size:0.88rem; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px;">${(it.content || "").normalize("NFC")}</div>
+          <button class="btn btn-primary btn-sm" onclick="askTutorFromLib('${(it.title || "").replace(/'/g, "\\'")}')">🤖 Hỏi Gia sư AI về chuyên mục này</button>
         </div>
       `).join("") || "<p>Không tìm thấy tài liệu phù hợp.</p>";
     }
@@ -1329,6 +1383,47 @@
     function askTutorFromLib(title) {
       document.getElementById("tutorContext").value = title;
       switchTab("kv3");
+    }
+
+    async function addNewLibraryByTeacher() {
+      const category = document.getElementById("newLibCategory").value;
+      const title = document.getElementById("newLibTitle").value.trim();
+      const summary = document.getElementById("newLibSummary").value.trim();
+      const content = document.getElementById("newLibContent").value.trim();
+
+      if (!title || !content) {
+        alert("Vui lòng nhập đầy đủ Tên chuyên đề và Nội dung kiến thức chi tiết.");
+        return;
+      }
+
+      const newLibItem = {
+        id: "tv_gv_" + Date.now(),
+        category,
+        grade: "Lớp 9 - Ôn thi 10",
+        title,
+        summary: summary || "Tài liệu ôn luyện trọng tâm do Nhóm GV Ngữ văn THCS biên soạn.",
+        content,
+        createdAt: Date.now()
+      };
+
+      if (isCloudConnected && db) {
+        try {
+          await db.collection("thu_vien_ngu_van").doc(newLibItem.id).set(newLibItem);
+        } catch (e) {
+          alert("Lỗi lưu lên Firebase: " + e.message);
+          return;
+        }
+      } else {
+        state.library.unshift(newLibItem);
+        saveState();
+        renderLibrary();
+        renderManagePromptsLists();
+      }
+
+      document.getElementById("newLibTitle").value = "";
+      document.getElementById("newLibSummary").value = "";
+      document.getElementById("newLibContent").value = "";
+      alert(`Đã lưu chuyên đề "${title}" lên đám mây và đồng bộ sang Thư viện Ngữ văn trên mọi thiết bị!`);
     }
 
     function buildLocalPedagogicalTutorReply(question, context) {
@@ -1391,7 +1486,7 @@
       if (!filtered.length) {
         sel.innerHTML = `<option value="-1">(Chưa có đề nào trong thư mục chủ đề này)</option>`;
         document.getElementById("readingMetaBadge").innerHTML = "";
-        document.getElementById("readingPassageBox").textContent = "Thư mục chủ đề này hiện chưa có đề luyện. Giáo viên có thể thêm đề mới tại Mục 10 (Góc giáo viên).";
+        document.getElementById("readingPassageBox").textContent = "Thư mục chủ đề này hiện chưa có đề luyện. Giáo viên có thể thêm đề mới tại Góc giáo viên.";
         document.getElementById("readingQuestionsBox").innerHTML = "";
         document.getElementById("readingResultBox").innerHTML = "";
         return;
@@ -1529,7 +1624,7 @@
       if (!state.prompts.length) {
         wSel.innerHTML = `<option value="-1">(Chưa có đề luyện viết nào)</option>`;
         gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>`;
-        document.getElementById("workshopOutlineBox").textContent = "Chưa có đề luyện viết. Giáo viên có thể thêm đề tại Mục 10 (Góc giáo viên).";
+        document.getElementById("workshopOutlineBox").textContent = "Chưa có đề luyện viết. Giáo viên có thể thêm đề tại Góc giáo viên.";
         return;
       }
       const opts = state.prompts.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
@@ -1996,9 +2091,23 @@
     }
 
     function renderManagePromptsLists() {
+      const libBody = document.getElementById("manageLibraryListBody");
       const rBody = document.getElementById("manageReadingListBody");
       const wBody = document.getElementById("manageWritingListBody");
-      if (!rBody || !wBody) return;
+      if (!libBody || !rBody || !wBody) return;
+
+      if (!state.library.length) {
+        libBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có tài liệu nào trong Thư viện Ngữ văn.</td></tr>`;
+      } else {
+        libBody.innerHTML = state.library.map((item, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><span class="stage-num">${item.category || "Chuyên đề Ngữ văn"}</span></td>
+            <td><strong>${item.title}</strong></td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteLibraryItem(${idx})">🗑️ Xóa mục</button></td>
+          </tr>
+        `).join("");
+      }
 
       if (!state.readingExercises.length) {
         rBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề đọc hiểu nào trong danh sách.</td></tr>`;
@@ -2024,6 +2133,25 @@
           </tr>
         `).join("");
       }
+    }
+
+    async function deleteLibraryItem(idx) {
+      const item = state.library[idx];
+      if (!item) return;
+      if (!confirm(`Cô có chắc chắn muốn xóa chuyên đề:\n"${item.title}" khỏi Thư viện Ngữ văn trên mọi thiết bị không?`)) return;
+
+      if (isCloudConnected && db && (item.docId || item.id)) {
+        try {
+          await db.collection("thu_vien_ngu_van").doc(item.docId || item.id).delete();
+        } catch (e) {
+          alert("Lỗi xóa trên Firebase: " + e.message);
+          return;
+        }
+      }
+      state.library.splice(idx, 1);
+      saveState();
+      renderLibrary();
+      renderManagePromptsLists();
     }
 
     async function deleteReadingExercise(idx) {
@@ -2069,8 +2197,12 @@
         alert("Chưa kết nối Firebase.");
         return;
       }
-      if (!confirm("Đẩy toàn bộ bộ đề mẫu Đọc hiểu & Luyện viết lên Firebase Firestore?")) return;
+      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu & Luyện viết mẫu lên Firebase Firestore?")) return;
       try {
+        for (let k = 0; k < window.APP_DATA.library.length; k++) {
+          const lib = { ...window.APP_DATA.library[k], createdAt: Date.now() - k * 1000 };
+          await db.collection("thu_vien_ngu_van").doc(lib.id).set(lib);
+        }
         for (let i = 0; i < window.APP_DATA.readingExercises.length; i++) {
           const item = { ...window.APP_DATA.readingExercises[i], createdAt: Date.now() - i * 1000 };
           await db.collection("bai_doc_hieu").doc(item.id).set(item);
@@ -2079,7 +2211,7 @@
           const p = { ...window.APP_DATA.writingPrompts[j], createdAt: Date.now() - j * 1000 };
           await db.collection("de_luyen_viet").doc(p.id).set(p);
         }
-        alert("Đã đẩy toàn bộ bộ đề mẫu lên Firebase Firestore thành công!");
+        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện & đề mẫu lên Firebase Firestore thành công!");
       } catch (e) {
         alert("Lỗi đồng bộ Firebase: " + e.message);
       }
