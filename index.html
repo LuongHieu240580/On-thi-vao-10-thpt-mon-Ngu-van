@@ -349,6 +349,21 @@
       margin: 10px 0;
     }
 
+    .topic-folder-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+    .topic-folder-bar select {
+      margin-bottom: 0;
+      background-color: #ffffff;
+    }
+
     .score-hero {
       display: flex;
       align-items: center;
@@ -437,7 +452,6 @@
     <div class="cover-top-pill">SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN • CHƯƠNG TRÌNH GDPT 2018</div>
 
     <div class="cover-hero-grid">
-      <!-- Minh họa sách & tri thức bên trái -->
       <svg class="hide-mobile" width="160" height="130" viewBox="0 0 180 140" fill="none" aria-hidden="true">
         <rect x="25" y="95" width="120" height="18" rx="6" fill="#F6AD55"/>
         <rect x="35" y="78" width="105" height="17" rx="5" fill="#4299E1"/>
@@ -454,7 +468,6 @@
         <div class="group-pinned-badge">🏅 THIẾT KẾ &amp; VẬN HÀNH: NHÓM GV NGỮ VĂN THCS</div>
       </div>
 
-      <!-- Minh họa công nghệ số & học tập bên phải -->
       <svg class="hide-mobile" width="160" height="130" viewBox="0 0 180 140" fill="none" aria-hidden="true">
         <rect x="38" y="20" width="110" height="72" rx="12" fill="#2B6CB0" stroke="#90CDF4" stroke-width="3"/>
         <polygon points="93,34 99,48 114,50 103,60 106,75 93,67 80,75 83,60 72,50 87,48" fill="#F6E05E"/>
@@ -599,13 +612,13 @@
           </div>
           <div class="stage-card">
             <span class="stage-num">CHẶNG 3 • TƯ DUY</span>
-            <h3>AI chấm chữa & Gia sư</h3>
+            <h3>AI chấm chữa &amp; Gia sư</h3>
             <p style="font-size:0.9rem;">Phân tích bài viết theo rubric thang 10, chỉ rõ câu cần sửa và cách nâng cấp diễn đạt; Gia sư AI gợi ý không làm bài thay.</p>
             <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('kv6')">AI Đánh giá bài viết →</button>
           </div>
           <div class="stage-card">
             <span class="stage-num">CHẶNG 4 • SÁNG TẠO</span>
-            <h3>Đấu trường & Thi thử</h3>
+            <h3>Đấu trường &amp; Thi thử</h3>
             <p style="font-size:0.9rem;">Minigame tốc độ 15 giây/câu tính chuỗi Combo, luyện đề thi thử 120 phút và mở khóa huy hiệu vinh danh.</p>
             <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('kv7')">Vào Đấu trường →</button>
           </div>
@@ -667,12 +680,29 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 4 -->
+    <!-- KHU VỰC 4: ĐÃ NÂNG CẤP 2 Ô CHỌN LIÊN KẾT THEO THƯ MỤC CHỦ ĐỀ -->
     <section id="kv4" class="section-panel">
       <div class="card">
         <h2>📖 Phòng luyện Đọc hiểu ngữ liệu ngoài SGK (Phân hóa 3 mức độ)</h2>
-        <label for="readingSelect">Chọn bài luyện đọc hiểu:</label>
-        <select id="readingSelect" onchange="renderReadingExercise()"></select>
+
+        <div class="topic-folder-bar">
+          <div>
+            <label for="readingTopicSelect">1. Chọn thư mục chủ đề (Thể loại):</label>
+            <select id="readingTopicSelect" onchange="filterReadingByTopic()">
+              <option value="ALL">📂 Tất cả thư mục chủ đề</option>
+              <option value="Văn bản truyện ngắn">📁 Văn bản truyện ngắn</option>
+              <option value="Thơ hiện đại">📁 Thơ hiện đại</option>
+              <option value="Văn bản nghị luận xã hội">📁 Văn bản nghị luận xã hội</option>
+              <option value="Văn bản thông tin">📁 Văn bản thông tin</option>
+            </select>
+          </div>
+          <div>
+            <label for="readingSelect">2. Chọn bài luyện đọc hiểu trong thư mục:</label>
+            <select id="readingSelect" onchange="renderReadingExercise()"></select>
+          </div>
+        </div>
+
+        <div id="readingMetaBadge" style="margin-bottom:8px;"></div>
         <div id="readingPassageBox" class="notice-box" style="white-space:pre-line; font-size:0.98rem; background:#fdfcfb; border-left-color:#6b46c1;"></div>
         <div id="readingQuestionsBox"></div>
         <button class="btn btn-primary" onclick="submitReading()">✅ Nộp bài &amp; Xem giải thích chi tiết</button>
@@ -720,7 +750,7 @@
       <div class="card">
         <h2>🎯 AI Đánh giá bài viết chuẩn Rubric Ngữ văn THCS (Thang 10)</h2>
         <div class="notice-box">
-          <strong>Cơ chế hoạt động:</strong> Khi triển khai cùng Netlify Functions + OpenAI API, hệ thống gọi AI thực tế để chấm cả văn bản lẫn ảnh chụp chữ viết tay. Khi mở thử nghiệm trực tiếp từ tệp trên máy tính, hệ thống tự động kích hoạt bộ phân tích Rubric cục bộ để cô kiểm thử trọn vẹn quy trình.
+          <strong>Cơ chế hoạt động:</strong> Khi triển khai trực tuyến cùng Cloudflare Workers + Gemini API, hệ thống gọi AI thực tế để chấm cả văn bản lẫn ảnh chụp chữ viết tay. Khi mở thử nghiệm trực tiếp từ tệp trên máy tính, hệ thống tự động kích hoạt bộ phân tích Rubric cục bộ để cô kiểm thử trọn vẹn quy trình.
         </div>
 
         <div class="grid-2">
@@ -814,7 +844,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 10 -->
+    <!-- KHU VỰC 10: ĐÃ BỔ SUNG GIAO ĐỀ ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ -->
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
@@ -827,6 +857,7 @@
       </div>
 
       <div id="teacherDashboard" style="display:none;">
+        <!-- MỤC 1: GIAO ĐỀ ĐỌC HIỂU MỚI THEO THƯ MỤC CHỦ ĐỀ -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <h2>👩‍🏫 Bảng điều khiển Nhóm GV Ngữ văn THCS</h2>
@@ -837,7 +868,42 @@
             </div>
           </div>
 
-          <h3>1. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
+          <h3>1. Giao đề Đọc hiểu mới theo thư mục chủ đề (Đồng bộ sang Phòng luyện Đọc hiểu)</h3>
+          <div class="grid-2">
+            <div>
+              <label for="newReadingTopic">Chọn thư mục chủ đề (Thể loại):</label>
+              <select id="newReadingTopic">
+                <option value="Văn bản truyện ngắn">📁 Văn bản truyện ngắn</option>
+                <option value="Thơ hiện đại">📁 Thơ hiện đại</option>
+                <option value="Văn bản nghị luận xã hội">📁 Văn bản nghị luận xã hội</option>
+                <option value="Văn bản thông tin">📁 Văn bản thông tin</option>
+              </select>
+
+              <label for="newReadingTitle">Tiêu đề đề đọc hiểu:</label>
+              <input type="text" id="newReadingTitle" placeholder="Ví dụ: Đề luyện đọc hiểu số 03: Bến đò chiều quê..." />
+
+              <label for="newReadingPassage">Ngữ liệu văn bản ngoài SGK:</label>
+              <textarea id="newReadingPassage" rows="5" placeholder="Dán đoạn trích văn bản đọc hiểu tại đây..."></textarea>
+            </div>
+
+            <div>
+              <label for="newReadingQ1">Câu 1 (Nhận biết) – Nhập câu hỏi và 4 đáp án cách nhau bởi dấu | (Đáp án đúng đặt dấu * ở đầu):</label>
+              <input type="text" id="newReadingQ1" placeholder="Ví dụ: Xác định thể thơ? | Lục bát | *Tự do | Song thất lục bát | Thất ngôn" />
+
+              <label for="newReadingQ2">Câu 2 (Thông hiểu) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
+              <input type="text" id="newReadingQ2" placeholder="Ví dụ: Ý nghĩa hình ảnh...? | Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D" />
+
+              <label for="newReadingQ3">Câu 3 (Vận dụng) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
+              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Đáp án B | *Đáp án C đúng | Đáp án D" />
+
+              <button class="btn btn-primary btn-sm" onclick="addNewReadingByTeacher()">📁 Lưu đề vào thư mục &amp; Đồng bộ sang Phòng Đọc hiểu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 2: GIAO ĐỀ LUYỆN VIẾT MỚI -->
+        <div class="card">
+          <h3>2. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
           <div class="grid-2">
             <div>
               <label for="newPromptTitle">Đề bài mới:</label>
@@ -853,8 +919,9 @@
           </div>
         </div>
 
+        <!-- MỤC 3: QUẢN LÝ BÀI NỘP -->
         <div class="card">
-          <h3>2. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>3. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -896,7 +963,7 @@
   </div>
 
   <script>
-    /* DỮ LIỆU TÍCH HỢP SẴN TRONG TỆP HTML ĐỂ CHẠY ĐỘC LẬP KHÔNG LỖI KHI MỞ TRÊN MÁY */
+    /* DỮ LIỆU TÍCH HỢP SẴN TRONG TỆP HTML */
     window.APP_DATA = {
       library: [
         {
@@ -935,6 +1002,7 @@
       readingExercises: [
         {
           id: "dh_ts10_01",
+          topic: "Văn bản truyện ngắn",
           title: "Đề luyện đọc hiểu số 01: Ngọn đèn trên đèo núi Lạng Sơn",
           genre: "Văn bản truyện ngắn (Ngữ liệu ngoài SGK)",
           passage: "Mùa đông năm ấy, sương mù phủ trắng con dốc đá dẫn lên điểm trường vùng cao. Mới năm giờ sáng, căn bếp nhỏ của cô giáo trẻ đã đỏ lửa. Trên chiếc bàn gỗ mộc, ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án viết tay ngay ngắn. Ngoài hiên, tiếng guốc mộc lẹp kẹp của mấy đứa học trò người Tày, người Nùng đã vang lên lanh lảnh trong màn sương lạnh. Chúng đi bộ gần năm cây số đường rừng để kịp giờ học buổi sáng. Cô giáo vội mở cửa, đón lấy những bàn tay nhỏ bé đang tím tái vì gió rét, hơ ấm bên bếp than hồng rồi mới bắt đầu bài học đầu tiên về những con chữ gieo mầm hi vọng.",
@@ -974,6 +1042,7 @@
         },
         {
           id: "dh_ts10_02",
+          topic: "Văn bản nghị luận xã hội",
           title: "Đề luyện đọc hiểu số 02: Sức mạnh của sự kiên trì",
           genre: "Văn bản nghị luận xã hội",
           passage: "Không có đỉnh núi nào tự thấp xuống để chào đón bước chân người lữ hành, chỉ có ý chí bền bỉ mới giúp con người chạm tới mây xanh. Trong hành trình trưởng thành, thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình. Những người thành công không phải là người chưa từng vấp ngã, mà là người biết đứng dậy sau mỗi lần trượt ngã với một bài học sâu sắc hơn. Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ.",
@@ -1070,10 +1139,11 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_standalone_v2";
+    const STORAGE_KEY = "nv_ts10_langson_standalone_v3";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
+      readingExercises: [...window.APP_DATA.readingExercises],
       prompts: [...window.APP_DATA.writingPrompts],
       submissions: [],
       arenaBest: 0,
@@ -1092,6 +1162,7 @@
         return {
           ...DEFAULT_STATE,
           ...saved,
+          readingExercises: saved.readingExercises && saved.readingExercises.length ? saved.readingExercises : [...window.APP_DATA.readingExercises],
           prompts: saved.prompts && saved.prompts.length ? saved.prompts : [...window.APP_DATA.writingPrompts]
         };
       } catch (e) {
@@ -1226,7 +1297,7 @@
         box.style.display = "block";
         box.textContent = data.reply;
       } catch (e) {
-        status.innerHTML = `<div class="notice-box">ℹ️ Đang chạy chế độ gợi mở sư phạm cục bộ trên máy tính (khi đưa lên Netlify + OpenAI API sẽ kết nối trực tiếp mô hình ngôn ngữ lớn).</div>`;
+        status.innerHTML = `<div class="notice-box">ℹ️ Đang chạy chế độ gợi mở sư phạm cục bộ trên máy tính.</div>`;
         box.style.display = "block";
         box.textContent = buildLocalPedagogicalTutorReply(question, context);
       } finally {
@@ -1236,24 +1307,45 @@
       }
     }
 
-    function initReadingSelect() {
+    /* LỌC ĐỀ ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ */
+    function filterReadingByTopic() {
+      const chosenTopic = document.getElementById("readingTopicSelect").value;
       const sel = document.getElementById("readingSelect");
-      sel.innerHTML = window.APP_DATA.readingExercises.map((ex, i) => `<option value="${i}">${ex.title} (${ex.genre})</option>`).join("");
+      const filtered = state.readingExercises
+        .map((ex, originalIndex) => ({ ...ex, originalIndex }))
+        .filter(ex => chosenTopic === "ALL" || (ex.topic || "Văn bản truyện ngắn") === chosenTopic);
+
+      if (!filtered.length) {
+        sel.innerHTML = `<option value="-1">(Chưa có đề nào trong thư mục chủ đề này)</option>`;
+        document.getElementById("readingMetaBadge").innerHTML = "";
+        document.getElementById("readingPassageBox").textContent = "Thư mục chủ đề này hiện chưa có đề luyện. Giáo viên có thể thêm đề mới tại Mục 10 (Góc giáo viên).";
+        document.getElementById("readingQuestionsBox").innerHTML = "";
+        document.getElementById("readingResultBox").innerHTML = "";
+        return;
+      }
+
+      sel.innerHTML = filtered.map(ex => `<option value="${ex.originalIndex}">${ex.title.normalize("NFC")}</option>`).join("");
       renderReadingExercise();
     }
 
+    function initReadingSelect() {
+      filterReadingByTopic();
+    }
+
     function renderReadingExercise() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10) || 0;
-      const ex = window.APP_DATA.readingExercises[idx];
-      document.getElementById("readingPassageBox").textContent = ex.passage;
+      const idx = parseInt(document.getElementById("readingSelect").value, 10);
+      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
+      const ex = state.readingExercises[idx];
+      document.getElementById("readingMetaBadge").innerHTML = `<span class="stage-num">📁 Thư mục: ${(ex.topic || ex.genre || "").normalize("NFC")}</span>`;
+      document.getElementById("readingPassageBox").textContent = (ex.passage || "").normalize("NFC");
       document.getElementById("readingResultBox").innerHTML = "";
       document.getElementById("readingQuestionsBox").innerHTML = ex.questions.map((q, qi) => `
         <div class="card" style="background:#f8fafc; padding:14px;">
           <span class="stage-num">Mức độ: ${q.level}</span>
-          <p style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${q.q}</p>
+          <p style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${(q.q || "").normalize("NFC")}</p>
           ${q.options.map((opt, oi) => `
             <label style="display:block; font-weight:400; margin:5px 0; cursor:pointer;">
-              <input type="radio" name="rq_${qi}" value="${oi}" style="width:auto; margin-right:8px;" /> ${opt}
+              <input type="radio" name="rq_${qi}" value="${oi}" style="width:auto; margin-right:8px;" /> ${(opt || "").normalize("NFC")}
             </label>
           `).join("")}
         </div>
@@ -1261,8 +1353,9 @@
     }
 
     function submitReading() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10) || 0;
-      const ex = window.APP_DATA.readingExercises[idx];
+      const idx = parseInt(document.getElementById("readingSelect").value, 10);
+      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
+      const ex = state.readingExercises[idx];
       let correct = 0;
       const details = ex.questions.map((q, qi) => {
         const checked = document.querySelector(`input[name="rq_${qi}"]:checked`);
@@ -1283,6 +1376,68 @@
         <div class="notice-box"><strong>Kết quả: Đúng ${correct}/${ex.questions.length} câu (+${earned} điểm thưởng)</strong></div>
         ${details}
       `;
+    }
+
+    function parseTeacherReadingQuestion(rawStr, levelName) {
+      const parts = rawStr.split("|").map(s => s.trim()).filter(Boolean);
+      const qText = parts[0] || `Câu hỏi mức độ ${levelName}`;
+      const rawOpts = parts.slice(1);
+      let answerIdx = 0;
+      const cleanOpts = (rawOpts.length ? rawOpts : ["Phương án A", "Phương án B", "Phương án C", "Phương án D"]).map((opt, i) => {
+        if (opt.startsWith("*")) {
+          answerIdx = i;
+          return opt.slice(1).trim();
+        }
+        return opt;
+      });
+      return {
+        level: levelName,
+        q: qText,
+        options: cleanOpts,
+        answer: answerIdx,
+        explanation: `Đáp án chính xác theo hướng dẫn chấm của giáo viên là: "${cleanOpts[answerIdx]}".`
+      };
+    }
+
+    function addNewReadingByTeacher() {
+      const topic = document.getElementById("newReadingTopic").value;
+      const title = document.getElementById("newReadingTitle").value.trim();
+      const passage = document.getElementById("newReadingPassage").value.trim();
+      const q1Raw = document.getElementById("newReadingQ1").value.trim();
+      const q2Raw = document.getElementById("newReadingQ2").value.trim();
+      const q3Raw = document.getElementById("newReadingQ3").value.trim();
+
+      if (!title || !passage) {
+        alert("Vui lòng nhập đầy đủ Tiêu đề đề và Ngữ liệu văn bản đọc hiểu.");
+        return;
+      }
+
+      const newExercise = {
+        id: "dh_gv_" + Date.now(),
+        topic,
+        title,
+        genre: `${topic} (Ngữ liệu ngoài SGK)`,
+        passage,
+        questions: [
+          parseTeacherReadingQuestion(q1Raw || "Xác định phương thức biểu đạt chính của đoạn trích trên. | *Tự sự | Biểu cảm | Nghị luận | Thuyết minh", "Nhận biết"),
+          parseTeacherReadingQuestion(q2Raw || "Nêu nội dung chính của đoạn trích trên. | Phương án A | *Phương án B | Phương án C | Phương án D", "Thông hiểu"),
+          parseTeacherReadingQuestion(q3Raw || "Thông điệp ý nghĩa nhất rút ra từ văn bản là gì? | Phương án A | Phương án B | *Phương án C | Phương án D", "Vận dụng")
+        ]
+      };
+
+      state.readingExercises.unshift(newExercise);
+      saveState();
+
+      // Đồng bộ chọn đúng thư mục vừa thêm sang Phòng luyện Đọc hiểu
+      document.getElementById("readingTopicSelect").value = topic;
+      filterReadingByTopic();
+
+      document.getElementById("newReadingTitle").value = "";
+      document.getElementById("newReadingPassage").value = "";
+      document.getElementById("newReadingQ1").value = "";
+      document.getElementById("newReadingQ2").value = "";
+      document.getElementById("newReadingQ3").value = "";
+      alert(`Đã lưu đề mới vào thư mục "${topic}" và đồng bộ sang Phòng luyện Đọc hiểu!`);
     }
 
     function syncPromptsToDropdowns() {
@@ -1365,7 +1520,7 @@
           uploadedImageBase64 = reader.result;
           img.src = uploadedImageBase64;
           img.style.display = "block";
-          info.textContent = `Đã tải ảnh bài làm: ${file.name}. AI sẽ trực tiếp đọc chữ viết từ ảnh này khi kết nối OpenAI API.`;
+          info.textContent = `Đã tải ảnh bài làm: ${file.name}. AI sẽ trực tiếp đọc chữ viết từ ảnh này.`;
         };
         reader.readAsDataURL(file);
       } else if (file.name.endsWith(".txt")) {
@@ -1407,7 +1562,7 @@
       const sampleQuote = sentences.length > 1 ? sentences[1].trim() : (essayText.slice(0, 90) || "Bài nộp qua ảnh chụp");
       return {
         detected_type: isParagraph ? "Đoạn văn Nghị luận xã hội (~200 chữ)" : "Bài văn Nghị luận Ngữ văn THCS",
-        clarification_notice: "Đang chạy chế độ đánh giá Rubric cục bộ trên máy tính (khi triển khai lên Netlify + OpenAI API sẽ dùng AI phân tích ngữ nghĩa chuyên sâu).",
+        clarification_notice: "Đang chạy chế độ đánh giá Rubric cục bộ trên máy tính.",
         total_score: total,
         max_score: 10,
         criteria_scores: [
@@ -1481,7 +1636,7 @@
         statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
       } catch (err) {
         r = evaluateEssayLocally(promptTitle, essayText);
-        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn (Chế độ chạy trực tiếp trên máy tính)! Kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
+        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn! Kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
       }
 
       state.points += 30;
