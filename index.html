@@ -405,6 +405,23 @@
       background: #fff; border-radius: 18px; max-width: 460px; width: 100%;
       padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
+    .modal-box-wide {
+      max-width: 820px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .essay-full-reader {
+      background: #fdfcfb;
+      border: 1.5px solid #cbd5e0;
+      border-left: 5px solid #5b3cc4;
+      border-radius: 12px;
+      padding: 16px 18px;
+      white-space: pre-line;
+      font-size: 0.98rem;
+      line-height: 1.75;
+      color: #1a202c;
+      margin: 10px 0 14px;
+    }
 
     @media (max-width: 900px) {
       .cover-hero-grid, .cover-welcome-card { grid-template-columns: 1fr; }
@@ -608,7 +625,7 @@
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
           <strong>Bước 5:</strong> Trả bảng điểm &amp; nhận xét chi tiết →
-          <strong>Bước 6:</strong> Giáo viên kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức →
+          <strong>Bước 6:</strong> Giáo viên đọc toàn văn bài làm, điều chỉnh &amp; xác nhận điểm chính thức →
           <strong>Bước 7:</strong> Tự động tổng hợp thành tích &amp; bảng xếp hạng toàn lớp.
         </div>
       </div>
@@ -725,7 +742,7 @@
       <div class="card">
         <h2>🎯 AI Đánh giá bài viết chuẩn Rubric Ngữ văn THCS (Thang 10)</h2>
         <div class="notice-box">
-          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ bài nộp và điểm thành tích về Góc giáo viên trên Firebase Firestore.
+          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ toàn văn bài nộp và điểm thành tích về Góc giáo viên trên Firebase Firestore.
         </div>
 
         <div class="grid-2">
@@ -832,7 +849,7 @@
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI, xem Bảng xếp hạng thành tích toàn lớp và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, đọc toàn văn bài làm học sinh, duyệt/điều chỉnh điểm AI, xem Bảng xếp hạng thành tích toàn lớp và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -1059,9 +1076,9 @@
           </div>
         </div>
 
-        <!-- MỤC 7: QUẢN LÝ BÀI NỘP -->
+        <!-- MỤC 7: QUẢN LÝ BÀI NỘP & XEM TOÀN VĂN BÀI LÀM HỌC SINH -->
         <div class="card">
-          <h3>7. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>7. Danh sách bài làm học sinh – Đọc toàn văn bài viết, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1069,6 +1086,7 @@
                   <th>Học sinh</th>
                   <th>Lớp / SBD</th>
                   <th>Đề bài</th>
+                  <th>Dung lượng</th>
                   <th>Điểm AI</th>
                   <th>Điểm GV xác nhận</th>
                   <th>Trạng thái</th>
@@ -1138,6 +1156,17 @@
         <button class="btn btn-secondary" onclick="closeLoginModal()">Đóng</button>
         <button class="btn btn-primary" onclick="saveStudentLogin()">Lưu thông tin</button>
       </div>
+    </div>
+  </div>
+
+  <!-- MODAL XEM TOÀN VĂN BÀI LÀM HỌC SINH CHO GIÁO VIÊN -->
+  <div id="essayViewModal" class="modal-backdrop">
+    <div class="modal-box modal-box-wide">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <h2 style="margin:0;">📄 Chi tiết bài làm của học sinh</h2>
+        <button class="btn btn-secondary btn-sm" onclick="closeEssayViewModal()">✕ Đóng</button>
+      </div>
+      <div id="essayViewModalBody"></div>
     </div>
   </div>
 
@@ -1413,7 +1442,7 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v8";
+    const STORAGE_KEY = "nv_ts10_langson_cloud_v9";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
@@ -1458,6 +1487,14 @@
       if (shouldSyncCloud) {
         syncCurrentStudentAchievementToCloud();
       }
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
     function getStudentEssayCount() {
@@ -2028,12 +2065,13 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "API_ERROR");
         r = data.result;
-        statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
+        statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo và toàn văn bài làm đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
       } catch (err) {
         r = evaluateEssayLocally(promptTitle, essayText);
-        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn! Kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
+        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn! Toàn văn bài làm và kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
       }
 
+      const safeImageForFirestore = uploadedImageBase64 && uploadedImageBase64.length < 750000 ? uploadedImageBase64 : "";
       const submissionObj = {
         id: "SUB_" + Date.now(),
         createdAt: Date.now(),
@@ -2043,6 +2081,7 @@
         studentCode: state.student ? state.student.code : "N/A",
         promptTitle,
         essayText: essayText || "[Bài nộp qua ảnh chụp chữ viết]",
+        imageBase64: safeImageForFirestore,
         aiScore: r.total_score,
         teacherScore: r.total_score,
         status: "Chờ GV xác nhận",
@@ -2643,24 +2682,105 @@
       }
     }
 
+    function countWordsHelper(str) {
+      const clean = (str || "").trim();
+      if (!clean || clean === "[Bài nộp qua ảnh chụp chữ viết]") return 0;
+      return clean.split(/\s+/).length;
+    }
+
     function renderTeacherSubmissions() {
       const tbody = document.getElementById("teacherSubmissionsBody");
       if (!tbody) return;
       if (!state.submissions.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
         return;
       }
-      tbody.innerHTML = state.submissions.map((s, idx) => `
-        <tr>
-          <td><strong>${s.studentName}</strong><br/><small>${s.date}</small></td>
-          <td>${s.className} / ${s.studentCode}</td>
-          <td>${s.promptTitle}</td>
-          <td>${s.aiScore}</td>
-          <td><input type="number" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:78px; margin:0;" onchange="updateTeacherScore(${idx}, this.value)" /></td>
-          <td><span class="stage-num">${s.status}</span></td>
-          <td><button class="btn btn-success btn-sm" onclick="confirmSubmission(${idx})">✔ Xác nhận điểm</button></td>
-        </tr>
-      `).join("");
+      tbody.innerHTML = state.submissions.map((s, idx) => {
+        const wCount = countWordsHelper(s.essayText);
+        const lengthLabel = s.imageBase64
+          ? (wCount > 0 ? `${wCount} từ + Ảnh` : "Ảnh viết tay")
+          : (wCount > 0 ? `${wCount} từ` : "N/A");
+        return `
+          <tr>
+            <td><strong>${escapeHtml(s.studentName)}</strong><br/><small>${escapeHtml(s.date)}</small></td>
+            <td>${escapeHtml(s.className)} / ${escapeHtml(s.studentCode)}</td>
+            <td>${escapeHtml(s.promptTitle)}</td>
+            <td><span style="font-size:0.84rem; color:var(--text-muted);">${lengthLabel}</span></td>
+            <td>${s.aiScore}</td>
+            <td><input type="number" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:76px; margin:0;" onchange="updateTeacherScore(${idx}, this.value)" /></td>
+            <td><span class="stage-num">${escapeHtml(s.status)}</span></td>
+            <td>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-primary btn-sm" onclick="openSubmissionEssayModal(${idx})">📄 Xem bài làm</button>
+                <button class="btn btn-success btn-sm" onclick="confirmSubmission(${idx})">✔ Xác nhận</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function openSubmissionEssayModal(idx) {
+      const s = state.submissions[idx];
+      if (!s) return;
+      const wCount = countWordsHelper(s.essayText);
+      const fb = s.aiFeedback || {};
+      const criteriaHtml = Array.isArray(fb.criteria_scores) && fb.criteria_scores.length
+        ? `
+          <h3 style="margin-top:14px;">📊 Bảng điểm thành phần AI gợi ý (Tổng: ${s.aiScore} / 10 điểm)</h3>
+          <table>
+            <thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Nhận xét AI</th></tr></thead>
+            <tbody>
+              ${fb.criteria_scores.map(c => `<tr><td>${escapeHtml(c.name)}</td><td><strong>${c.score}/${c.max}</strong></td><td>${escapeHtml(c.reason)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+        `
+        : "";
+
+      const imageHtml = s.imageBase64
+        ? `<div style="margin:10px 0;"><p style="font-weight:700; margin-bottom:6px;">📷 Ảnh chụp bài làm viết tay của học sinh:</p><img src="${s.imageBase64}" alt="Ảnh bài viết học sinh" style="max-width:100%; border-radius:12px; border:1px solid #cbd5e0;" /></div>`
+        : "";
+
+      const body = document.getElementById("essayViewModalBody");
+      body.innerHTML = `
+        <div class="notice-box" style="margin-top:0;">
+          <div><strong>👤 Học sinh:</strong> ${escapeHtml(s.studentName)} &nbsp;|&nbsp; <strong>Lớp / SBD:</strong> ${escapeHtml(s.className)} / ${escapeHtml(s.studentCode)}</div>
+          <div style="margin-top:4px;"><strong>🕒 Thời gian nộp:</strong> ${escapeHtml(s.date)} &nbsp;|&nbsp; <strong>Trạng thái:</strong> <span class="stage-num" style="margin:0;">${escapeHtml(s.status)}</span></div>
+        </div>
+
+        <h3>📌 Đề bài:</h3>
+        <div style="background:#f8fafc; padding:10px 14px; border-radius:10px; border:1px solid #e2e8f0; font-weight:600;">${escapeHtml(s.promptTitle)}</div>
+
+        <h3>✍️ Toàn văn bài làm của học sinh ${wCount > 0 ? `(${wCount} từ)` : ""}:</h3>
+        <div class="essay-full-reader">${escapeHtml(s.essayText || "(Không có nội dung văn bản)")}</div>
+        ${imageHtml}
+        ${criteriaHtml}
+
+        <div class="stage-card" style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="modalTeacherScoreInput" style="margin:0;">Điểm GV xác nhận (Thang 10):</label>
+            <input type="number" id="modalTeacherScoreInput" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:90px; margin:0;" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-success" onclick="confirmSubmissionFromModal(${idx})">✔ Lưu điểm &amp; Xác nhận chính thức</button>
+            <button class="btn btn-secondary" onclick="closeEssayViewModal()">Đóng</button>
+          </div>
+        </div>
+      `;
+      document.getElementById("essayViewModal").classList.add("open");
+    }
+
+    function closeEssayViewModal() {
+      document.getElementById("essayViewModal").classList.remove("open");
+    }
+
+    async function confirmSubmissionFromModal(idx) {
+      const inputEl = document.getElementById("modalTeacherScoreInput");
+      if (inputEl) {
+        await updateTeacherScore(idx, inputEl.value);
+      }
+      await confirmSubmission(idx);
+      closeEssayViewModal();
     }
 
     async function updateTeacherScore(idx, val) {
@@ -2708,15 +2828,15 @@
         return `
           <tr>
             <td><strong>${medal}</strong></td>
-            <td><strong>${item.studentName || ""}</strong></td>
-            <td>${item.className || ""} / ${item.studentCode || ""}</td>
+            <td><strong>${escapeHtml(item.studentName || "")}</strong></td>
+            <td>${escapeHtml(item.className || "")} / ${escapeHtml(item.studentCode || "")}</td>
             <td><strong style="color:#5b3cc4;">${item.points || 0}</strong></td>
-            <td><span class="stage-num">${item.rankTitle || getRank(item.points || 0)}</span></td>
+            <td><span class="stage-num">${escapeHtml(item.rankTitle || getRank(item.points || 0))}</span></td>
             <td>${item.readingCount || 0} bài</td>
             <td>${item.arenaBest || 0} đ</td>
             <td>${item.essayCount || 0} bài</td>
             <td>${item.badgesUnlocked || 0} / 4</td>
-            <td><small>${item.updatedDate || ""}</small></td>
+            <td><small>${escapeHtml(item.updatedDate || "")}</small></td>
           </tr>
         `;
       }).join("");
@@ -2750,9 +2870,9 @@
     }
 
     function exportCsvReport() {
-      const rows = [["Ho ten", "Lop", "Ma ho so/SBD", "Thoi gian", "De bai", "Diem AI", "Diem GV xac nhan", "Trang thai"]];
+      const rows = [["Ho ten", "Lop", "Ma ho so/SBD", "Thoi gian", "De bai", "So tu", "Diem AI", "Diem GV xac nhan", "Trang thai"]];
       state.submissions.forEach(s => {
-        rows.push([s.studentName, s.className, s.studentCode, s.date, `"${s.promptTitle.replace(/"/g, '""')}"`, s.aiScore, s.teacherScore, s.status]);
+        rows.push([s.studentName, s.className, s.studentCode, s.date, `"${s.promptTitle.replace(/"/g, '""')}"`, countWordsHelper(s.essayText), s.aiScore, s.teacherScore, s.status]);
       });
       const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
