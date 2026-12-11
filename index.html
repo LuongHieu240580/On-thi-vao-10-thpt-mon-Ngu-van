@@ -868,4 +868,293 @@
               <label for="newReadingQ2">Câu 2 (Thông hiểu) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
               <input type="text" id="newReadingQ2" placeholder="Ví dụ: Ý nghĩa hình ảnh...? | Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D" />
 
-              <label for="
+              <label for="newReadingQ3">Câu 3 (Vận dụng) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
+              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Đáp án B | *Đáp án C đúng | Đáp án D" />
+
+              <button class="btn btn-primary btn-sm" onclick="addNewReadingByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Phòng Đọc hiểu</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 2: GIAO ĐỀ LUYỆN VIẾT MỚI -->
+        <div class="card">
+          <h3>2. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
+          <div class="grid-2">
+            <div>
+              <label for="newPromptTitle">Đề bài mới:</label>
+              <input type="text" id="newPromptTitle" placeholder="Nhập đề bài ôn thi vào 10..." />
+              <label for="newPromptOutline">Dàn ý gợi mở cho học sinh:</label>
+              <textarea id="newPromptOutline" rows="3" placeholder="Các ý chính gợi mở..."></textarea>
+            </div>
+            <div>
+              <label for="newPromptRubric">Tiêu chí &amp; Hướng dẫn chấm (Thang 10):</label>
+              <textarea id="newPromptRubric" rows="5" placeholder="Nhập thang điểm thành phần để AI và giáo viên chấm..."></textarea>
+              <button class="btn btn-primary btn-sm" onclick="addNewPromptByTeacher()">☁️ Lưu lên đám mây &amp; Giao cho học sinh</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 3: QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3>3. Quản lý &amp; Xóa đề đã tạo (Đồng bộ tức thì trên mọi thiết bị)</h3>
+            <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ đề mẫu lên Firebase</button>
+          </div>
+
+          <h4 style="margin-top:14px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th style="width:220px;">Thư mục chủ đề</th>
+                  <th>Tiêu đề đề đọc hiểu</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageReadingListBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:18px; color:#2d3748;">✍️ Danh sách đề Xưởng viết văn</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th>Nội dung đề luyện viết</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageWritingListBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MỤC 4: QUẢN LÝ BÀI NỘP -->
+        <div class="card">
+          <h3>4. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <div style="overflow-x:auto;">
+            <table id="teacherSubmissionsTable">
+              <thead>
+                <tr>
+                  <th>Học sinh</th>
+                  <th>Lớp / SBD</th>
+                  <th>Đề bài</th>
+                  <th>Điểm AI</th>
+                  <th>Điểm GV xác nhận</th>
+                  <th>Trạng thái</th>
+                  <th>Thao tác sư phạm</th>
+                </tr>
+              </thead>
+              <tbody id="teacherSubmissionsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL ĐĂNG NHẬP HỌC SINH -->
+  <div id="loginModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 style="margin-bottom:8px;">👤 Đăng nhập Học sinh</h2>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và gửi bài viết về Góc giáo viên.</p>
+      <label for="stuName">Họ và tên học sinh:</label>
+      <input type="text" id="stuName" placeholder="Ví dụ: Nông Minh Anh" />
+      <label for="stuClass">Lớp:</label>
+      <input type="text" id="stuClass" placeholder="Ví dụ: 9A1" />
+      <label for="stuCode">Mã hồ sơ / Số báo danh:</label>
+      <input type="text" id="stuCode" placeholder="Ví dụ: LS20260901" />
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+        <button class="btn btn-secondary" onclick="closeLoginModal()">Đóng</button>
+        <button class="btn btn-primary" onclick="saveStudentLogin()">Lưu thông tin</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIREBASE SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyADulGo3OJtwwwm-PMiUIxinUp3XmvLckU",
+      authDomain: "on-thi-vao-10-thpt-mon-ngu-van.firebaseapp.com",
+      projectId: "on-thi-vao-10-thpt-mon-ngu-van",
+      storageBucket: "on-thi-vao-10-thpt-mon-ngu-van.firebasestorage.app",
+      messagingSenderId: "837665748034",
+      appId: "1:837665748034:web:26414a02f9819476f829db"
+    };
+
+    let db = null;
+    let isCloudConnected = false;
+
+    function initFirebaseCloud() {
+      const badge = document.getElementById("cloudSyncStatus");
+      try {
+        firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+        isCloudConnected = true;
+        badge.textContent = "☁️ Đã đồng bộ đám mây Firebase";
+        startRealtimeCloudListeners();
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        badge.textContent = "⚠️ Lỗi kết nối Firebase: " + err.message;
+      }
+    }
+
+    function startRealtimeCloudListeners() {
+      if (!db) return;
+
+      db.collection("bai_doc_hieu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.readingExercises = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          filterReadingByTopic();
+          renderManagePromptsLists();
+        }
+      });
+
+      db.collection("de_luyen_viet").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.prompts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          syncPromptsToDropdowns();
+          renderManagePromptsLists();
+        }
+      });
+
+      db.collection("ket_qua_hoc_sinh").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.submissions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          renderTeacherSubmissions();
+        }
+      });
+    }
+
+    window.APP_DATA = {
+      library: [
+        {
+          id: "tv1",
+          category: "Kĩ năng Đọc hiểu ngữ liệu ngoài SGK",
+          grade: "Lớp 9 - Ôn thi 10",
+          title: "Chiến thuật xử lý 3 mức độ câu hỏi Đọc hiểu (GDPT 2018)",
+          summary: "Cách nhận diện phương thức biểu đạt, ngôi kể, biện pháp tu từ và trả lời câu hỏi vận dụng rút ra thông điệp.",
+          content: "1. Mức độ Nhận biết: Đọc kĩ yêu cầu đề, gạch chân từ khóa (xác định ngôi kể, thể thơ, biện pháp tu từ, chi tiết tiêu biểu). Trả lời trực tiếp, ngắn gọn, trích đúng từ ngữ trong văn bản.\n2. Mức độ Thông hiểu: Giải thích ý nghĩa chi tiết/hình ảnh, phân tích tác dụng biện pháp tu từ theo 3 bước (Chỉ ra từ ngữ/hình ảnh -> Tác dụng nghệ thuật -> Tác dụng nội dung).\n3. Mức độ Vận dụng: Nêu thông điệp tâm đắc nhất hoặc bài học nhận thức – hành động (3–5 câu, diễn đạt chân thành, gắn với thực tiễn)."
+        },
+        {
+          id: "tv2",
+          category: "Nghị luận xã hội",
+          grade: "Lớp 9 - Ôn thi 10",
+          title: "Cấu trúc đoạn văn/bài văn Nghị luận về một vấn đề đời sống",
+          summary: "Khung lập luận 4 bước: Giải thích – Phân tích & Bàn luận – Dẫn chứng thực tế – Phản đề & Bài học.",
+          content: "- Mở đoạn/Mở bài: Dẫn dắt tự nhiên và nêu trúng vấn đề nghị luận.\n- Giải thích: Làm rõ khái niệm/từ khóa cốt lõi bằng ngôn ngữ súc tích.\n- Bàn luận (Trọng tâm): Trả lời câu hỏi Vì sao vấn đề đó quan trọng/cần thiết? Biểu hiện cụ thể ra sao?\n- Dẫn chứng: Chọn nhân vật/sự việc xác thực, tiêu biểu, tránh kể lể dài dòng.\n- Phản đề & Liên hệ: Phê phán biểu hiện trái chiều, rút ra bài học nhận thức và hành động."
+        },
+        {
+          id: "tv3",
+          category: "Nghị luận văn học",
+          grade: "Lớp 9 - Ôn thi 10",
+          title: "Kĩ năng phân tích nhân vật truyện và đoạn thơ ngoài SGK",
+          summary: "Kết hợp hài hòa giữa phân tích nội dung chủ đề và đặc sắc nghệ thuật (ngôn ngữ, hình ảnh, giọng điệu, tình huống).",
+          content: "Khi tiếp cận ngữ liệu văn học mới trong đề tuyển sinh 10:\n1. Xác định đề tài, chủ đề và cảm hứng chủ đạo của văn bản.\n2. Với thơ: Bám sát hệ thống hình ảnh, từ láy, biện pháp tu từ, nhịp điệu và mạch cảm xúc.\n3. Với truyện: Bám sát tình huống truyện, diễn biến tâm lí, lời thoại, hành động nhân vật và điểm nhìn trần thuật.\n4. Luôn trích dẫn chính xác câu thơ/chi tiết văn bản làm điểm tựa cho lí lẽ."
+        },
+        {
+          id: "tv4",
+          category: "Kiến thức Tiếng Việt",
+          grade: "Lớp 6–9",
+          title: "Hệ thống các biện pháp tu từ và cách phân tích tác dụng ăn điểm tối đa",
+          summary: "So sánh, ẩn dụ, hoán dụ, nhân hóa, điệp ngữ, liệt kê, nói giảm nói tránh, câu hỏi tu từ.",
+          content: "Công thức trả lời câu hỏi về biện pháp tu từ:\n- Bước 1: Gọi đúng tên biện pháp tu từ và chỉ rõ từ ngữ/hình ảnh thể hiện.\n- Bước 2: Nêu tác dụng về hình thức nghệ thuật (tạo nhịp điệu, tăng sức gợi hình, gợi cảm, sinh động, hàm súc...).\n- Bước 3: Nêu tác dụng biểu đạt nội dung (nhấn mạnh phẩm chất, tình cảm của tác giả hoặc tư tưởng của văn bản)."
+        }
+      ],
+      readingExercises: [
+        {
+          id: "dh_ts10_01",
+          topic: "Văn bản truyện ngắn",
+          title: "Đề luyện đọc hiểu số 01: Ngọn đèn trên đèo núi Lạng Sơn",
+          genre: "Văn bản truyện ngắn (Ngữ liệu ngoài SGK)",
+          passage: "Mùa đông năm ấy, sương mù phủ trắng con dốc đá dẫn lên điểm trường vùng cao. Mới năm giờ sáng, căn bếp nhỏ của cô giáo trẻ đã đỏ lửa. Trên chiếc bàn gỗ mộc, ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án viết tay ngay ngắn. Ngoài hiên, tiếng guốc mộc lẹp kẹp của mấy đứa học trò người Tày, người Nùng đã vang lên lanh lảnh trong màn sương lạnh. Chúng đi bộ gần năm cây số đường rừng để kịp giờ học buổi sáng. Cô giáo vội mở cửa, đón lấy những bàn tay nhỏ bé đang tím tái vì gió rét, hơ ấm bên bếp than hồng rồi mới bắt đầu bài học đầu tiên về những con chữ gieo mầm hi vọng.",
+          questions: [
+            {
+              level: "Nhận biết",
+              q: "Xác định ngôi kể của đoạn trích trên.",
+              options: ["Ngôi thứ nhất", "Ngôi thứ ba", "Ngôi thứ hai", "Kết hợp ngôi thứ nhất và thứ hai"],
+              answer: 1,
+              explanation: "Người kể chuyện giấu mình, gọi nhân vật là 'cô giáo trẻ', 'mấy đứa học trò' nên đây là ngôi kể thứ ba."
+            },
+            {
+              level: "Thông hiểu",
+              q: "Hình ảnh 'ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án' mang ý nghĩa biểu tượng gì?",
+              options: [
+                "Chỉ sự thiếu thốn điện sinh hoạt ở vùng cao",
+                "Biểu tượng cho tâm huyết, tình yêu nghề và ánh sáng tri thức sưởi ấm vùng cao",
+                "Gợi tả khung cảnh buổi tối yên tĩnh",
+                "Thể hiện thói quen thức khuya của nhân vật"
+              ],
+              answer: 1,
+              explanation: "Ngọn đèn dầu tượng trưng cho ngọn lửa tâm huyết và ánh sáng tri thức mà người thầy mang tới cho học trò."
+            },
+            {
+              level: "Vận dụng",
+              q: "Thông điệp sâu sắc nhất rút ra từ đoạn trích trên là gì?",
+              options: [
+                "Cần đầu tư xây dựng đường giao thông miền núi",
+                "Trân trọng sự hi sinh thầm lặng của người thầy và nghị lực vượt khó vươn lên trong học tập",
+                "Mùa đông ở vùng cao rất khắc nghiệt",
+                "Học sinh nên đi học đúng giờ quy định"
+              ],
+              answer: 1,
+              explanation: "Đoạn trích ca ngợi tấm lòng tận tụy của người giáo viên vùng cao và tinh thần hiếu học vượt qua gian khó của học trò."
+            }
+          ]
+        },
+        {
+          id: "dh_ts10_02",
+          topic: "Văn bản nghị luận xã hội",
+          title: "Đề luyện đọc hiểu số 02: Sức mạnh của sự kiên trì",
+          genre: "Văn bản nghị luận xã hội",
+          passage: "Không có đỉnh núi nào tự thấp xuống để chào đón bước chân người lữ hành, chỉ có ý chí bền bỉ mới giúp con người chạm tới mây xanh. Trong hành trình trưởng thành, thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình. Những người thành công không phải là người chưa từng vấp ngã, mà là người biết đứng dậy sau mỗi lần trượt ngã với một bài học sâu sắc hơn. Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ.",
+          questions: [
+            {
+              level: "Nhận biết",
+              q: "Câu văn 'Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ' sử dụng biện pháp tu từ nào?",
+              options: ["So sánh", "Ẩn dụ", "Hoán dụ", "Nói quá"],
+              answer: 1,
+              explanation: "Tác giả gọi 'kiên trì' là 'chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ' -> Biện pháp ẩn dụ."
+            },
+            {
+              level: "Thông hiểu",
+              q: "Theo tác giả, thất bại có vai trò như thế nào trên hành trình trưởng thành?",
+              options: [
+                "Là dấu chấm hết cho mọi nỗ lực",
+                "Là trạm dừng chân để ta tự soi chiếu, điều chỉnh hướng đi và rút ra bài học",
+                "Là điều cần tuyệt đối né tránh bằng mọi giá",
+                "Là nguyên nhân khiến con người từ bỏ ước mơ"
+              ],
+              answer: 1,
+              explanation: "Văn bản nêu rõ: 'thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình'."
+            },
+            {
+              level: "Vận dụng",
+              q: "Cách ứng xử nào phù hợp nhất với tinh thần của đoạn trích khi học sinh lớp 9 gặp điểm số chưa như ý trong kì thi thử?",
+              options: [
+                "Chán nản, buông xuôi vì cho rằng mình không có năng khiếu",
+                "Bình tĩnh phân tích lỗi sai, điều chỉnh phương pháp ôn tập và kiên trì luyện tập từng ngày",
+                "Đổ lỗi cho đề thi quá khó",
+                "Học thuộc lòng máy móc các bài văn mẫu"
+              ],
+              answer: 1,
+              explanation: "Kiên trì gắn với việc tự điều chỉnh ('kiểm tra lại la bàn') để tiến bộ thực chất sau mỗi lần chưa thành công."
+            }
+          ]
+        }
+      ],
+      writingPrompts: [
+        {
+          id: "de_ts10_01",
+          title: "Đề 01 (NLXH): Viết đoạn văn (khoảng 200 chữ) trình bày suy nghĩ của em về ý nghĩa của tinh thần tự học đối với học sinh trong kỉ nguyên số.",
+          outline: "1. Mở đoạn: Dẫn dắt bối cảnh bùng nổ tri thức và khẳng định vai trò then chốt của tinh thần tự học.\n2. Giải thích: Tự học là chủ động tìm tòi, khám phá, chiếm lĩnh tri thức bằng nỗ lực của bản thân.\n3. Bàn luận ý nghĩa:\n   - Giúp nắm chắc kiến thức, biến tri thức nhân loại thành vốn sống riêng.\n   - Rèn tư duy độc lập, khả năng thích ứng trước công nghệ và AI.\n4. Dẫn chứng: Tấm gương tự học tiêu biểu (Chủ tịch Hồ Chí Minh, Mạc Đĩnh Chi...).\n5. Phản đề & Liên hệ: Phê phán lối học thụ động, ỷ lại AI làm bài hộ; rút ra hành động cụ thể.",
+          rubric: "Thang 10: Đảm bảo
