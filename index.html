@@ -288,6 +288,7 @@
     .btn-primary { background: var(--gradient-hero); color: #fff; box-shadow: 0 6px 16px rgba(43,108,176,0.25); }
     .btn-secondary { background: #edf2f7; color: #2d3748; }
     .btn-success { background: #2f855a; color: #fff; }
+    .btn-danger { background: #e53e3e; color: #fff; }
     .btn-sm { padding: 6px 14px; font-size: 0.83rem; }
 
     input, select, textarea {
@@ -680,7 +681,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 4: ĐÃ NÂNG CẤP 2 Ô CHỌN LIÊN KẾT THEO THƯ MỤC CHỦ ĐỀ -->
+    <!-- KHU VỰC 4: PHÒNG LUYỆN ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ -->
     <section id="kv4" class="section-panel">
       <div class="card">
         <h2>📖 Phòng luyện Đọc hiểu ngữ liệu ngoài SGK (Phân hóa 3 mức độ)</h2>
@@ -844,7 +845,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 10: ĐÃ BỔ SUNG GIAO ĐỀ ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ -->
+    <!-- KHU VỰC 10: GÓC GIÁO VIÊN (THÊM + QUẢN LÝ & XÓA ĐỀ + CHẤM BÀI) -->
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
@@ -919,9 +920,46 @@
           </div>
         </div>
 
-        <!-- MỤC 3: QUẢN LÝ BÀI NỘP -->
+        <!-- MỤC 3: QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO -->
         <div class="card">
-          <h3>3. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3>3. Quản lý &amp; Xóa đề đã tạo (Tự động đồng bộ Phòng Đọc hiểu &amp; Xưởng viết văn)</h3>
+            <button class="btn btn-secondary btn-sm" onclick="resetAllPromptsToDefault()">🔄 Khôi phục toàn bộ đề gốc mặc định</button>
+          </div>
+
+          <h4 style="margin-top:14px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th style="width:220px;">Thư mục chủ đề</th>
+                  <th>Tiêu đề đề đọc hiểu</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageReadingListBody"></tbody>
+            </table>
+          </div>
+
+          <h4 style="margin-top:18px; color:#2d3748;">✍️ Danh sách đề Xưởng viết văn</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th>Nội dung đề luyện viết</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageWritingListBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- MỤC 4: QUẢN LÝ BÀI NỘP -->
+        <div class="card">
+          <h3>4. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1162,8 +1200,8 @@
         return {
           ...DEFAULT_STATE,
           ...saved,
-          readingExercises: saved.readingExercises && saved.readingExercises.length ? saved.readingExercises : [...window.APP_DATA.readingExercises],
-          prompts: saved.prompts && saved.prompts.length ? saved.prompts : [...window.APP_DATA.writingPrompts]
+          readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
+          prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts]
         };
       } catch (e) {
         return { ...DEFAULT_STATE };
@@ -1188,7 +1226,10 @@
         if (btns[idx]) btns[idx].classList.add("active");
       }
       if (tabId === "kv9") renderAchievements();
-      if (tabId === "kv10") renderTeacherSubmissions();
+      if (tabId === "kv10") {
+        renderManagePromptsLists();
+        renderTeacherSubmissions();
+      }
       const nav = document.querySelector(".nav-bar");
       if (nav) nav.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -1428,9 +1469,9 @@
       state.readingExercises.unshift(newExercise);
       saveState();
 
-      // Đồng bộ chọn đúng thư mục vừa thêm sang Phòng luyện Đọc hiểu
       document.getElementById("readingTopicSelect").value = topic;
       filterReadingByTopic();
+      renderManagePromptsLists();
 
       document.getElementById("newReadingTitle").value = "";
       document.getElementById("newReadingPassage").value = "";
@@ -1443,6 +1484,12 @@
     function syncPromptsToDropdowns() {
       const wSel = document.getElementById("workshopPromptSelect");
       const gSel = document.getElementById("graderPromptSelect");
+      if (!state.prompts.length) {
+        wSel.innerHTML = `<option value="-1">(Chưa có đề luyện viết nào)</option>`;
+        gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>`;
+        document.getElementById("workshopOutlineBox").textContent = "Chưa có đề luyện viết. Giáo viên có thể thêm đề tại Mục 10 (Góc giáo viên).";
+        return;
+      }
       const opts = state.prompts.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
       wSel.innerHTML = opts;
       gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>` + opts;
@@ -1537,7 +1584,7 @@
 
     function loadSampleForTesting() {
       const sample = window.APP_DATA.sampleTestSubmission;
-      const p = state.prompts.find(x => x.id === sample.promptId) || state.prompts[0];
+      const p = state.prompts.find(x => x.id === sample.promptId) || state.prompts[0] || { title: "Bàn về giá trị của lòng biết ơn trong cuộc sống.", rubric: "Thang điểm 10." };
       document.getElementById("graderPromptTitle").value = p.title;
       document.getElementById("graderRubric").value = p.rubric;
       document.getElementById("graderEssayText").value = sample.essay;
@@ -1853,6 +1900,7 @@
       if (pin === "201810") {
         document.getElementById("teacherLockCard").style.display = "none";
         document.getElementById("teacherDashboard").style.display = "block";
+        renderManagePromptsLists();
         renderTeacherSubmissions();
       } else {
         document.getElementById("teacherPinError").innerHTML = `<div class="error-box">Mã PIN chưa chính xác.</div>`;
@@ -1872,10 +1920,74 @@
       });
       saveState();
       syncPromptsToDropdowns();
+      renderManagePromptsLists();
       document.getElementById("newPromptTitle").value = "";
       document.getElementById("newPromptOutline").value = "";
       document.getElementById("newPromptRubric").value = "";
       alert("Đã thêm đề mới và đồng bộ trực tiếp sang Xưởng viết văn của học sinh!");
+    }
+
+    /* QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO */
+    function renderManagePromptsLists() {
+      const rBody = document.getElementById("manageReadingListBody");
+      const wBody = document.getElementById("manageWritingListBody");
+      if (!rBody || !wBody) return;
+
+      if (!state.readingExercises.length) {
+        rBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề đọc hiểu nào trong danh sách.</td></tr>`;
+      } else {
+        rBody.innerHTML = state.readingExercises.map((ex, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><span class="stage-num">${ex.topic || "Văn bản truyện ngắn"}</span></td>
+            <td><strong>${ex.title}</strong></td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteReadingExercise(${idx})">🗑️ Xóa đề</button></td>
+          </tr>
+        `).join("");
+      }
+
+      if (!state.prompts.length) {
+        wBody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Chưa có đề luyện viết nào trong danh sách.</td></tr>`;
+      } else {
+        wBody.innerHTML = state.prompts.map((p, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${p.title}</strong></td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteWritingPrompt(${idx})">🗑️ Xóa đề</button></td>
+          </tr>
+        `).join("");
+      }
+    }
+
+    function deleteReadingExercise(idx) {
+      const item = state.readingExercises[idx];
+      if (!item) return;
+      if (!confirm(`Cô có chắc chắn muốn xóa đề đọc hiểu:\n"${item.title}" không?`)) return;
+      state.readingExercises.splice(idx, 1);
+      saveState();
+      filterReadingByTopic();
+      renderManagePromptsLists();
+    }
+
+    function deleteWritingPrompt(idx) {
+      const item = state.prompts[idx];
+      if (!item) return;
+      if (!confirm(`Cô có chắc chắn muốn xóa đề luyện viết:\n"${item.title}" không?`)) return;
+      state.prompts.splice(idx, 1);
+      saveState();
+      syncPromptsToDropdowns();
+      renderManagePromptsLists();
+    }
+
+    function resetAllPromptsToDefault() {
+      if (!confirm("Khôi phục lại toàn bộ danh sách đề Đọc hiểu và Luyện viết gốc ban đầu?")) return;
+      state.readingExercises = [...window.APP_DATA.readingExercises];
+      state.prompts = [...window.APP_DATA.writingPrompts];
+      saveState();
+      filterReadingByTopic();
+      syncPromptsToDropdowns();
+      renderManagePromptsLists();
+      alert("Đã khôi phục toàn bộ đề gốc mặc định!");
     }
 
     function renderTeacherSubmissions() {
