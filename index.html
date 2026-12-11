@@ -609,7 +609,7 @@
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
           <strong>Bước 5:</strong> Trả bảng điểm &amp; nhận xét chi tiết →
           <strong>Bước 6:</strong> Giáo viên kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức →
-          <strong>Bước 7:</strong> Lưu kết quả theo dõi tiến bộ.
+          <strong>Bước 7:</strong> Tự động tổng hợp thành tích &amp; bảng xếp hạng toàn lớp.
         </div>
       </div>
     </section>
@@ -725,7 +725,7 @@
       <div class="card">
         <h2>🎯 AI Đánh giá bài viết chuẩn Rubric Ngữ văn THCS (Thang 10)</h2>
         <div class="notice-box">
-          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ bài nộp về Góc giáo viên trên Firebase Firestore.
+          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ bài nộp và điểm thành tích về Góc giáo viên trên Firebase Firestore.
         </div>
 
         <div class="grid-2">
@@ -797,10 +797,14 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 9 -->
+    <!-- KHU VỰC 9: BẢNG THÀNH TÍCH & XẾP HẠNG -->
     <section id="kv9" class="section-panel">
       <div class="card">
         <h2>🏆 Bảng thành tích &amp; Biểu đồ tiến bộ học tập</h2>
+        <div class="notice-box">
+          <strong>Đồng bộ tự động:</strong> Toàn bộ điểm tích lũy, danh hiệu, số bài đọc hiểu, điểm Đấu trường tri thức và số bài viết của em đều tự động cập nhật về <strong>Bảng xếp hạng toàn lớp</strong> trong Góc giáo viên.
+        </div>
+
         <div class="grid-3">
           <div class="stage-card">
             <div style="font-size:0.85rem; color:var(--text-muted);">Tổng điểm tích lũy</div>
@@ -828,7 +832,7 @@
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài, câu hỏi Đấu trường, đề Thi thử lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI, xem Bảng xếp hạng thành tích toàn lớp và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -842,9 +846,9 @@
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <h2>👩‍🏫 Bảng điều khiển Nhóm GV Ngữ văn THCS</h2>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-success btn-sm" onclick="exportCsvReport()">📊 Xuất báo cáo Excel (CSV)</button>
+              <button class="btn btn-success btn-sm" onclick="exportAchievementsCsvReport()">🏆 Xuất Excel Tổng hợp Thành tích (CSV)</button>
+              <button class="btn btn-primary btn-sm" onclick="exportCsvReport()">📊 Xuất Excel Bài nộp chi tiết (CSV)</button>
               <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ In báo cáo</button>
-              <button class="btn btn-secondary btn-sm" onclick="exportHtmlSnapshot()">💾 Xuất tệp HTML</button>
             </div>
           </div>
 
@@ -943,7 +947,7 @@
           </div>
         </div>
 
-        <!-- MỤC 5: GIAO ĐỀ THI THỬ VÀO LỚP 10 MỚI (ĐỒNG BỘ SANG PHÒNG THI THỬ) -->
+        <!-- MỤC 5: GIAO ĐỀ THI THỬ VÀO LỚP 10 MỚI -->
         <div class="card">
           <h3>5. Giao đề Thi thử vào lớp 10 mới (Đồng bộ trực tiếp sang Phòng thi thử)</h3>
           <div class="grid-2">
@@ -1075,6 +1079,45 @@
             </table>
           </div>
         </div>
+
+        <!-- MỤC 8: BẢNG XẾP HẠNG & TỔNG HỢP THÀNH TÍCH TOÀN LỚP (ĐỒNG BỘ FIREBASE) -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h3>8. Bảng xếp hạng &amp; Tổng hợp thành tích toàn lớp (Đồng bộ Firebase)</h3>
+            <button class="btn btn-success btn-sm" onclick="exportAchievementsCsvReport()">📊 Xuất Excel Tổng hợp Thành tích (CSV)</button>
+          </div>
+
+          <div class="grid-2" style="margin-top:10px;">
+            <div>
+              <label for="achSearchInput">Tìm kiếm theo họ tên hoặc SBD học sinh:</label>
+              <input type="text" id="achSearchInput" placeholder="Ví dụ: Minh Anh hoặc LS2026..." oninput="renderTeacherAchievementsBoard()" />
+            </div>
+            <div>
+              <label for="achClassFilter">Lọc theo lớp:</label>
+              <input type="text" id="achClassFilter" placeholder="Ví dụ: 9A1 (để trống để xem tất cả lớp)..." oninput="renderTeacherAchievementsBoard()" />
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:70px;">Hạng</th>
+                  <th>Họ và tên học sinh</th>
+                  <th>Lớp / SBD</th>
+                  <th>Tổng điểm</th>
+                  <th>Danh hiệu hiện tại</th>
+                  <th>Số bài Đọc hiểu</th>
+                  <th>Điểm Đấu trường</th>
+                  <th>Số bài viết</th>
+                  <th>Huy hiệu</th>
+                  <th>Cập nhật</th>
+                </tr>
+              </thead>
+              <tbody id="teacherAchievementsBody"></tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1084,7 +1127,7 @@
   <div id="loginModal" class="modal-backdrop">
     <div class="modal-box">
       <h2 style="margin-bottom:8px;">👤 Đăng nhập Học sinh</h2>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và gửi bài viết về Góc giáo viên.</p>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và đồng bộ Bảng thành tích về Góc giáo viên.</p>
       <label for="stuName">Họ và tên học sinh:</label>
       <input type="text" id="stuName" placeholder="Ví dụ: Nông Minh Anh" />
       <label for="stuClass">Lớp:</label>
@@ -1135,7 +1178,7 @@
       db.collection("thu_vien_ngu_van").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.library = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           renderLibrary();
           renderManagePromptsLists();
         }
@@ -1144,7 +1187,7 @@
       db.collection("bai_doc_hieu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.readingExercises = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           filterReadingByTopic();
           renderManagePromptsLists();
         }
@@ -1153,7 +1196,7 @@
       db.collection("de_luyen_viet").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.prompts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           syncPromptsToDropdowns();
           renderManagePromptsLists();
         }
@@ -1162,7 +1205,7 @@
       db.collection("dau_truong_tri_thuc").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.arenaQuestions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           updateArenaStatsUI();
           renderManagePromptsLists();
         }
@@ -1171,7 +1214,7 @@
       db.collection("de_thi_thu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.mockExams = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           initMockExamSelect();
           renderManagePromptsLists();
         }
@@ -1180,8 +1223,17 @@
       db.collection("ket_qua_hoc_sinh").orderBy("createdAt", "desc").onSnapshot(snapshot => {
         if (!snapshot.empty) {
           state.submissions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState();
+          saveState(false);
           renderTeacherSubmissions();
+          syncCurrentStudentAchievementToCloud();
+        }
+      });
+
+      db.collection("bang_thanh_tich").orderBy("points", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.classAchievements = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState(false);
+          renderTeacherAchievementsBoard();
         }
       });
     }
@@ -1361,7 +1413,7 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v7";
+    const STORAGE_KEY = "nv_ts10_langson_cloud_v8";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
@@ -1371,6 +1423,7 @@
       arenaQuestions: [...window.APP_DATA.arenaQuestions],
       mockExams: [...window.APP_DATA.mockExams],
       submissions: [],
+      classAchievements: [],
       arenaBest: 0,
       readingCompleted: []
     };
@@ -1391,16 +1444,68 @@
           readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
           prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts],
           arenaQuestions: Array.isArray(saved.arenaQuestions) ? saved.arenaQuestions : [...window.APP_DATA.arenaQuestions],
-          mockExams: Array.isArray(saved.mockExams) ? saved.mockExams : [...window.APP_DATA.mockExams]
+          mockExams: Array.isArray(saved.mockExams) ? saved.mockExams : [...window.APP_DATA.mockExams],
+          classAchievements: Array.isArray(saved.classAchievements) ? saved.classAchievements : []
         };
       } catch (e) {
         return { ...DEFAULT_STATE };
       }
     }
 
-    function saveState() {
+    function saveState(shouldSyncCloud = true) {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateHeaderAndStats();
+      if (shouldSyncCloud) {
+        syncCurrentStudentAchievementToCloud();
+      }
+    }
+
+    function getStudentEssayCount() {
+      if (!state.student) return state.submissions.length;
+      const myCode = (state.student.code || "").trim().toLowerCase();
+      const myName = (state.student.name || "").trim().toLowerCase();
+      const matched = state.submissions.filter(s =>
+        (myCode && (s.studentCode || "").trim().toLowerCase() === myCode) ||
+        (myName && (s.studentName || "").trim().toLowerCase() === myName)
+      );
+      return matched.length;
+    }
+
+    function getUnlockedBadgeCount() {
+      let count = 0;
+      if (state.points >= 10) count++;
+      if (state.readingCompleted.length >= 1) count++;
+      if (getStudentEssayCount() >= 1) count++;
+      if (state.arenaBest >= 50) count++;
+      return count;
+    }
+
+    async function syncCurrentStudentAchievementToCloud() {
+      if (!isCloudConnected || !db || !state.student) return;
+      const rawKey = `${state.student.code}_${state.student.name}`
+        .toLowerCase()
+        .replace(/[^a-z0-9_-]/g, "_");
+      const docId = "HS_" + rawKey;
+      const essayCount = getStudentEssayCount();
+      const record = {
+        id: docId,
+        studentName: state.student.name,
+        className: state.student.className,
+        studentCode: state.student.code,
+        points: Number(state.points || 0),
+        rankTitle: getRank(Number(state.points || 0)),
+        readingCount: Array.isArray(state.readingCompleted) ? state.readingCompleted.length : 0,
+        arenaBest: Number(state.arenaBest || 0),
+        essayCount: essayCount,
+        badgesUnlocked: getUnlockedBadgeCount(),
+        updatedAt: Date.now(),
+        updatedDate: new Date().toLocaleString("vi-VN")
+      };
+      try {
+        await db.collection("bang_thanh_tich").doc(docId).set(record, { merge: true });
+      } catch (e) {
+        console.warn("Sync achievement error:", e);
+      }
     }
 
     function switchTab(tabId, btnEl) {
@@ -1421,6 +1526,7 @@
       if (tabId === "kv10") {
         renderManagePromptsLists();
         renderTeacherSubmissions();
+        renderTeacherAchievementsBoard();
       }
       const nav = document.querySelector(".nav-bar");
       if (nav) nav.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -1444,7 +1550,7 @@
         return;
       }
       state.student = { name, className, code };
-      saveState();
+      saveState(true);
       closeLoginModal();
     }
 
@@ -1520,7 +1626,7 @@
         }
       } else {
         state.library.unshift(newLibItem);
-        saveState();
+        saveState(false);
         renderLibrary();
         renderManagePromptsLists();
       }
@@ -1576,7 +1682,7 @@
         box.textContent = buildLocalPedagogicalTutorReply(question, context);
       } finally {
         state.points += 10;
-        saveState();
+        saveState(true);
         btn.disabled = false;
       }
     }
@@ -1644,7 +1750,7 @@
       const earned = correct * 15;
       state.points += earned;
       if (!state.readingCompleted.includes(ex.id)) state.readingCompleted.push(ex.id);
-      saveState();
+      saveState(true);
       document.getElementById("readingResultBox").innerHTML = `
         <div class="notice-box"><strong>Kết quả: Đúng ${correct}/${ex.questions.length} câu (+${earned} điểm thưởng)</strong></div>
         ${details}
@@ -1708,7 +1814,7 @@
         }
       } else {
         state.readingExercises.unshift(newExercise);
-        saveState();
+        saveState(false);
         filterReadingByTopic();
         renderManagePromptsLists();
       }
@@ -1944,17 +2050,16 @@
       };
 
       state.points += 30;
+      state.submissions.unshift(submissionObj);
       if (isCloudConnected && db) {
         try {
           await db.collection("ket_qua_hoc_sinh").doc(submissionObj.id).set(submissionObj);
         } catch (e) {
-          state.submissions.unshift(submissionObj);
+          console.warn("Save submission error:", e);
         }
-      } else {
-        state.submissions.unshift(submissionObj);
       }
 
-      saveState();
+      saveState(true);
       renderAiFeedbackCard(r, resultContainer);
       btn.disabled = false;
     }
@@ -2068,7 +2173,7 @@
         }
       } else {
         state.arenaQuestions.unshift(newArenaItem);
-        saveState();
+        saveState(false);
         updateArenaStatsUI();
         renderManagePromptsLists();
       }
@@ -2096,11 +2201,11 @@
       if (arenaIdx >= list.length) {
         state.points += arenaScore;
         if (arenaScore > state.arenaBest) state.arenaBest = arenaScore;
-        saveState();
+        saveState(true);
         document.getElementById("arenaArea").innerHTML = `
           <div class="success-box">
             <h3>🎉 Hoàn thành Đấu trường tri thức!</h3>
-            <p>Tổng điểm đạt được: <strong>${arenaScore} điểm</strong> (Đã cộng vào Bảng thành tích).</p>
+            <p>Tổng điểm đạt được: <strong>${arenaScore} điểm</strong> (Đã cộng vào Bảng thành tích &amp; đồng bộ về Góc giáo viên).</p>
           </div>
           <button class="btn btn-primary" onclick="startArena()">Chơi lại vòng mới</button>
         `;
@@ -2238,7 +2343,7 @@
         }
       } else {
         state.mockExams.unshift(newMock);
-        saveState();
+        saveState(false);
         initMockExamSelect();
         renderManagePromptsLists();
       }
@@ -2254,7 +2359,7 @@
     function renderAchievements() {
       document.getElementById("statTotalPoints").textContent = state.points;
       document.getElementById("statRankTitle").textContent = getRank(state.points);
-      document.getElementById("statEssayCount").textContent = state.submissions.length;
+      document.getElementById("statEssayCount").textContent = getStudentEssayCount();
 
       const chart = document.getElementById("progressBarChart");
       const recent = [...state.submissions].slice(0, 8).reverse();
@@ -2277,7 +2382,7 @@
       const badges = [
         { icon: "🌱", name: "Khởi hành Tri thức", desc: "Đăng nhập hoặc đạt 10 điểm đầu tiên", unlocked: state.points >= 10 },
         { icon: "📖", name: "Chuyên gia Đọc hiểu", desc: "Hoàn thành bài luyện đọc hiểu", unlocked: state.readingCompleted.length >= 1 },
-        { icon: "✍️", name: "Cây bút Chăm chỉ", desc: "Có ít nhất 1 bài viết được AI chấm", unlocked: state.submissions.length >= 1 },
+        { icon: "✍️", name: "Cây bút Chăm chỉ", desc: "Có ít nhất 1 bài viết được AI chấm", unlocked: getStudentEssayCount() >= 1 },
         { icon: "⚡", name: "Chiến thần Tốc độ", desc: "Đạt từ 50 điểm tại Đấu trường tri thức", unlocked: state.arenaBest >= 50 }
       ];
       document.getElementById("badgesGrid").innerHTML = badges.map(b => `
@@ -2297,6 +2402,7 @@
         document.getElementById("teacherDashboard").style.display = "block";
         renderManagePromptsLists();
         renderTeacherSubmissions();
+        renderTeacherAchievementsBoard();
       } else {
         document.getElementById("teacherPinError").innerHTML = `<div class="error-box">Mã PIN chưa chính xác.</div>`;
       }
@@ -2325,7 +2431,7 @@
         }
       } else {
         state.prompts.unshift(newPrompt);
-        saveState();
+        saveState(false);
         syncPromptsToDropdowns();
         renderManagePromptsLists();
       }
@@ -2423,7 +2529,7 @@
         }
       }
       state.library.splice(idx, 1);
-      saveState();
+      saveState(false);
       renderLibrary();
       renderManagePromptsLists();
     }
@@ -2442,7 +2548,7 @@
         }
       }
       state.readingExercises.splice(idx, 1);
-      saveState();
+      saveState(false);
       filterReadingByTopic();
       renderManagePromptsLists();
     }
@@ -2461,7 +2567,7 @@
         }
       }
       state.prompts.splice(idx, 1);
-      saveState();
+      saveState(false);
       syncPromptsToDropdowns();
       renderManagePromptsLists();
     }
@@ -2480,7 +2586,7 @@
         }
       }
       state.arenaQuestions.splice(idx, 1);
-      saveState();
+      saveState(false);
       updateArenaStatsUI();
       renderManagePromptsLists();
     }
@@ -2499,7 +2605,7 @@
         }
       }
       state.mockExams.splice(idx, 1);
-      saveState();
+      saveState(false);
       initMockExamSelect();
       renderManagePromptsLists();
     }
@@ -2539,6 +2645,7 @@
 
     function renderTeacherSubmissions() {
       const tbody = document.getElementById("teacherSubmissionsBody");
+      if (!tbody) return;
       if (!state.submissions.length) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
         return;
@@ -2563,7 +2670,7 @@
       if (isCloudConnected && db && (s.docId || s.id)) {
         await db.collection("ket_qua_hoc_sinh").doc(s.docId || s.id).update({ teacherScore: s.teacherScore });
       }
-      saveState();
+      saveState(false);
     }
 
     async function confirmSubmission(idx) {
@@ -2573,8 +2680,73 @@
       if (isCloudConnected && db && (s.docId || s.id)) {
         await db.collection("ket_qua_hoc_sinh").doc(s.docId || s.id).update({ status: "GV đã xác nhận", teacherScore: s.teacherScore });
       }
-      saveState();
+      saveState(false);
       renderTeacherSubmissions();
+    }
+
+    function getFilteredAchievements() {
+      const kw = (document.getElementById("achSearchInput")?.value || "").trim().toLowerCase();
+      const cls = (document.getElementById("achClassFilter")?.value || "").trim().toLowerCase();
+      return [...state.classAchievements]
+        .sort((a, b) => Number(b.points || 0) - Number(a.points || 0))
+        .filter(item =>
+          (!kw || (item.studentName || "").toLowerCase().includes(kw) || (item.studentCode || "").toLowerCase().includes(kw)) &&
+          (!cls || (item.className || "").toLowerCase().includes(cls))
+        );
+    }
+
+    function renderTeacherAchievementsBoard() {
+      const tbody = document.getElementById("teacherAchievementsBody");
+      if (!tbody) return;
+      const list = getFilteredAchievements();
+      if (!list.length) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;">Chưa có dữ liệu thành tích học sinh đồng bộ từ Firebase (Học sinh cần bấm "Đăng nhập / Đổi HS" và làm bài để hệ thống tự động ghi nhận).</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = list.map((item, idx) => {
+        const medal = idx === 0 ? "🥇 1" : (idx === 1 ? "🥈 2" : (idx === 2 ? "🥉 3" : `${idx + 1}`));
+        return `
+          <tr>
+            <td><strong>${medal}</strong></td>
+            <td><strong>${item.studentName || ""}</strong></td>
+            <td>${item.className || ""} / ${item.studentCode || ""}</td>
+            <td><strong style="color:#5b3cc4;">${item.points || 0}</strong></td>
+            <td><span class="stage-num">${item.rankTitle || getRank(item.points || 0)}</span></td>
+            <td>${item.readingCount || 0} bài</td>
+            <td>${item.arenaBest || 0} đ</td>
+            <td>${item.essayCount || 0} bài</td>
+            <td>${item.badgesUnlocked || 0} / 4</td>
+            <td><small>${item.updatedDate || ""}</small></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function exportAchievementsCsvReport() {
+      const list = getFilteredAchievements();
+      const rows = [["Hang", "Ho va ten", "Lop", "Ma ho so / SBD", "Tong diem tich luy", "Danh hieu", "So bai Doc hieu", "Diem cao nhat Dau truong", "So bai viet da cham", "So huy hieu", "Cap nhat lan cuoi"]];
+      list.forEach((item, idx) => {
+        rows.push([
+          idx + 1,
+          `"${(item.studentName || "").replace(/"/g, '""')}"`,
+          `"${(item.className || "").replace(/"/g, '""')}"`,
+          `"${(item.studentCode || "").replace(/"/g, '""')}"`,
+          item.points || 0,
+          `"${(item.rankTitle || getRank(item.points || 0)).replace(/"/g, '""')}"`,
+          item.readingCount || 0,
+          item.arenaBest || 0,
+          item.essayCount || 0,
+          `${item.badgesUnlocked || 0}/4`,
+          `"${(item.updatedDate || "").replace(/"/g, '""')}"`
+        ]);
+      });
+      const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Tong_hop_thanh_tich_lop_Ngu_van_10.csv";
+      a.click();
     }
 
     function exportCsvReport() {
@@ -2587,16 +2759,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Bao_cao_on_thi_Ngu_van_10.csv";
-      a.click();
-    }
-
-    function exportHtmlSnapshot() {
-      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
+      a.download = "Bao_cao_bai_nop_Ngu_van_10.csv";
       a.click();
     }
 
