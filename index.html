@@ -603,7 +603,7 @@
       <div class="card">
         <h3>📋 Quy trình 7 bước đánh giá bài làm khép kín</h3>
         <div class="notice-box">
-          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu &amp; đề bài lên đám mây Firebase →
+          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu, đề bài &amp; câu hỏi Đấu trường lên đám mây Firebase →
           <strong>Bước 2:</strong> Học sinh đăng nhập trên mọi thiết bị, chọn đề &amp; nộp bài →
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
@@ -768,7 +768,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 7 -->
+    <!-- KHU VỰC 7: ĐẤU TRƯỜNG TRI THỨC ĐỒNG BỘ FIREBASE -->
     <section id="kv7" class="section-panel">
       <div class="card">
         <h2>⚡ Đấu trường tri thức (Tốc độ 15 giây/câu – Nhân điểm Combo)</h2>
@@ -776,9 +776,10 @@
           <span class="pill-stat" style="background:#ebf8ff; color:#2b6cb0;">⏳ Thời gian câu: <strong id="arenaTimer">15</strong>s</span>
           <span class="pill-stat" style="background:#faf5ff; color:#6b46c1;">🔥 Chuỗi Combo: <strong id="arenaCombo">0</strong>x</span>
           <span class="pill-stat" style="background:#f0fff4; color:#2f855a;">🏆 Điểm trận: <strong id="arenaScore">0</strong></span>
+          <span class="pill-stat" style="background:#fffaf0; color:#c05621;">📚 Ngân hàng câu hỏi: <strong id="arenaTotalCount">8</strong> câu</span>
         </div>
         <div id="arenaArea">
-          <p>Sẵn sàng chinh phục 8 câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?</p>
+          <p id="arenaIntroText">Sẵn sàng chinh phục 8 câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?</p>
           <button class="btn btn-primary" style="margin-top:12px;" onclick="startArena()">🎮 Bắt đầu đấu trường</button>
         </div>
       </div>
@@ -823,7 +824,7 @@
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài, câu hỏi Đấu trường lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -922,10 +923,26 @@
           </div>
         </div>
 
-        <!-- MỤC 4: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
+        <!-- MỤC 4: THÊM CÂU HỎI MỚI VÀO ĐẤU TRƯỜNG TRI THỨC -->
+        <div class="card">
+          <h3>4. Thêm câu hỏi trắc nghiệm mới vào Đấu trường tri thức (Đồng bộ Firebase)</h3>
+          <div class="grid-2">
+            <div>
+              <label for="newArenaQuestion">Nội dung câu hỏi trắc nghiệm nhanh:</label>
+              <textarea id="newArenaQuestion" rows="3" placeholder="Ví dụ: Biện pháp tu từ nào dùng tên bộ phận để gọi toàn thể (như 'bàn tay ta làm nên tất cả')?"></textarea>
+            </div>
+            <div>
+              <label for="newArenaOptions">Nhập 4 phương án trả lời cách nhau bởi dấu | (Đặt dấu * ở đầu đáp án đúng):</label>
+              <input type="text" id="newArenaOptions" placeholder="Ví dụ: Ẩn dụ | *Hoán dụ | So sánh | Nhân hóa" />
+              <button class="btn btn-primary btn-sm" onclick="addNewArenaQuestionByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Đấu trường tri thức</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 5: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>4. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo (Đồng bộ tức thì)</h3>
+            <h3>5. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo &amp; Câu hỏi Đấu trường</h3>
             <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ tài liệu &amp; đề mẫu lên Firebase</button>
           </div>
 
@@ -972,11 +989,26 @@
               <tbody id="manageWritingListBody"></tbody>
             </table>
           </div>
+
+          <h4 style="margin-top:18px; color:#2d3748;">⚡ Danh sách câu hỏi Đấu trường tri thức</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th>Nội dung câu hỏi trắc nghiệm</th>
+                  <th style="width:220px;">Đáp án đúng</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageArenaListBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- MỤC 5: QUẢN LÝ BÀI NỘP -->
+        <!-- MỤC 6: QUẢN LÝ BÀI NỘP -->
         <div class="card">
-          <h3>5. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>6. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1074,6 +1106,15 @@
           state.prompts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
           saveState();
           syncPromptsToDropdowns();
+          renderManagePromptsLists();
+        }
+      });
+
+      db.collection("dau_truong_tri_thuc").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.arenaQuestions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          updateArenaStatsUI();
           renderManagePromptsLists();
         }
       });
@@ -1229,14 +1270,14 @@
         essay: "Trong hành trình khôn lớn của mỗi con người, lòng biết ơn chính là ngọn nguồn nuôi dưỡng nhân cách và kết nối yêu thương giữa người với người. Lòng biết ơn là sự trân trọng, khắc ghi những công lao, sự giúp đỡ mà gia đình, thầy cô và xã hội đã dành cho ta. Khi biết sống tri ân, ta sẽ nhận ra mình không hề đơn độc: phía sau mỗi bước trưởng thành luôn có giọt mồ hôi thầm lặng của cha mẹ, sự tận tụy dìu dắt của thầy cô và sự sẻ chia của cộng đồng. Từ đó, con người biết sống khiêm nhường, nhân ái và có trách nhiệm hơn để đền đáp những ân tình ấy. Truyền thống \"Uống nước nhớ nguồn\" của dân tộc Việt Nam hay những ngày tri ân thầy cô, thương binh liệt sĩ chính là minh chứng đẹp đẽ cho đạo lí sống biết ơn bền vững qua bao thế hệ. Trái lại, lối sống vô ơn, thờ ơ trước sự hi sinh của người khác sẽ khiến tâm hồn trở nên khô cằn, ích kỉ. Là học sinh lớp 9 đang đứng trước ngưỡng cửa kì thi tuyển sinh vào lớp 10, em hiểu rằng cách thể hiện lòng biết ơn thiết thực nhất với cha mẹ và thầy cô chính là nỗ lực tự học, rèn luyện mỗi ngày để xứng đáng với niềm tin yêu mà mọi người gửi gắm."
       },
       arenaQuestions: [
-        { q: "Trong bài thơ 'Đồng chí' (Chính Hữu), hình ảnh nào kết tinh vẻ đẹp tình đồng chí giữa chiến trường giá rét?", options: ["Ánh trăng đầu súng", "Đầu súng trăng treo", "Giếng nước gốc đa", "Mảnh trăng cuối rừng"], answer: 1 },
-        { q: "Biện pháp tu từ nào gọi sự vật bằng tên sự vật khác có quan hệ gần gũi (như bộ phận – toàn thể)?", options: ["Ẩn dụ", "Hoán dụ", "So sánh", "Nhân hóa"], answer: 1 },
-        { q: "Thành phần biệt lập nào dùng để bộc lộ tâm lí, cảm xúc của người nói (như: ôi, chao ơi, trời ơi)?", options: ["Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp", "Thành phần phụ chú"], answer: 1 },
-        { q: "Trong Chương trình GDPT 2018 môn Ngữ văn, văn bản nghị luận xã hội yêu cầu cốt lõi điều gì?", options: ["Kể lại một kỉ niệm tuổi thơ", "Nêu rõ ý kiến, lí lẽ sắc bén và bằng chứng xác thực", "Miêu tả cảnh đẹp quê hương", "Tóm tắt cốt truyện dân gian"], answer: 1 },
-        { q: "Câu ghép có hai vế nối với nhau bằng cặp quan hệ từ 'Tuy ... nhưng ...' biểu thị quan hệ ý nghĩa gì?", options: ["Nguyên nhân – kết quả", "Điều kiện – kết quả", "Tương phản", "Tăng tiến"], answer: 2 },
-        { q: "Từ 'xuân' trong câu 'Mùa xuân là Tết trồng cây / Làm cho đất nước càng ngày càng xuân' có hiện tượng từ vựng nào?", options: ["Từ đồng âm", "Từ nhiều nghĩa (nghĩa gốc và nghĩa chuyển)", "Từ mượn", "Từ địa phương"], answer: 1 },
-        { q: "Khi trích dẫn trực tiếp một câu thơ vào bài văn nghị luận, ta cần đặt câu thơ trong dấu câu nào?", options: ["Dấu ngoặc đơn", "Dấu ngoặc kép", "Dấu chấm lửng", "Dấu gạch ngang"], answer: 1 },
-        { q: "Yếu tố nào KHÔNG thuộc đặc trưng cơ bản của văn bản truyện?", options: ["Cốt truyện", "Nhân vật", "Người kể chuyện", "Vần và nhịp thơ"], answer: 3 }
+        { id: "ar_01", q: "Trong bài thơ 'Đồng chí' (Chính Hữu), hình ảnh nào kết tinh vẻ đẹp tình đồng chí giữa chiến trường giá rét?", options: ["Ánh trăng đầu súng", "Đầu súng trăng treo", "Giếng nước gốc đa", "Mảnh trăng cuối rừng"], answer: 1 },
+        { id: "ar_02", q: "Biện pháp tu từ nào gọi sự vật bằng tên sự vật khác có quan hệ gần gũi (như bộ phận – toàn thể)?", options: ["Ẩn dụ", "Hoán dụ", "So sánh", "Nhân hóa"], answer: 1 },
+        { id: "ar_03", q: "Thành phần biệt lập nào dùng để bộc lộ tâm lí, cảm xúc của người nói (như: ôi, chao ơi, trời ơi)?", options: ["Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp", "Thành phần phụ chú"], answer: 1 },
+        { id: "ar_04", q: "Trong Chương trình GDPT 2018 môn Ngữ văn, văn bản nghị luận xã hội yêu cầu cốt lõi điều gì?", options: ["Kể lại một kỉ niệm tuổi thơ", "Nêu rõ ý kiến, lí lẽ sắc bén và bằng chứng xác thực", "Miêu tả cảnh đẹp quê hương", "Tóm tắt cốt truyện dân gian"], answer: 1 },
+        { id: "ar_05", q: "Câu ghép có hai vế nối với nhau bằng cặp quan hệ từ 'Tuy ... nhưng ...' biểu thị quan hệ ý nghĩa gì?", options: ["Nguyên nhân – kết quả", "Điều kiện – kết quả", "Tương phản", "Tăng tiến"], answer: 2 },
+        { id: "ar_06", q: "Từ 'xuân' trong câu 'Mùa xuân là Tết trồng cây / Làm cho đất nước càng ngày càng xuân' có hiện tượng từ vựng nào?", options: ["Từ đồng âm", "Từ nhiều nghĩa (nghĩa gốc và nghĩa chuyển)", "Từ mượn", "Từ địa phương"], answer: 1 },
+        { id: "ar_07", q: "Khi trích dẫn trực tiếp một câu thơ vào bài văn nghị luận, ta cần đặt câu thơ trong dấu câu nào?", options: ["Dấu ngoặc đơn", "Dấu ngoặc kép", "Dấu chấm lửng", "Dấu gạch ngang"], answer: 1 },
+        { id: "ar_08", q: "Yếu tố nào KHÔNG thuộc đặc trưng cơ bản của văn bản truyện?", options: ["Cốt truyện", "Nhân vật", "Người kể chuyện", "Vần và nhịp thơ"], answer: 3 }
       ],
       mockExams: [
         {
@@ -1262,13 +1303,14 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v5";
+    const STORAGE_KEY = "nv_ts10_langson_cloud_v6";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
       library: [...window.APP_DATA.library],
       readingExercises: [...window.APP_DATA.readingExercises],
       prompts: [...window.APP_DATA.writingPrompts],
+      arenaQuestions: [...window.APP_DATA.arenaQuestions],
       submissions: [],
       arenaBest: 0,
       readingCompleted: []
@@ -1288,7 +1330,8 @@
           ...saved,
           library: Array.isArray(saved.library) ? saved.library : [...window.APP_DATA.library],
           readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
-          prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts]
+          prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts],
+          arenaQuestions: Array.isArray(saved.arenaQuestions) ? saved.arenaQuestions : [...window.APP_DATA.arenaQuestions]
         };
       } catch (e) {
         return { ...DEFAULT_STATE };
@@ -1312,6 +1355,7 @@
         const btns = document.querySelectorAll(".nav-btn");
         if (btns[idx]) btns[idx].classList.add("active");
       }
+      if (tabId === "kv7") updateArenaStatsUI();
       if (tabId === "kv9") renderAchievements();
       if (tabId === "kv10") {
         renderManagePromptsLists();
@@ -1912,9 +1956,73 @@
       `;
     }
 
+    // KHU VỰC 7: ĐẤU TRƯỜNG TRI THỨC ĐỒNG BỘ FIREBASE
     let arenaIdx = 0, arenaScore = 0, arenaCombo = 0, arenaTimeLeft = 15, arenaTimerId = null;
 
+    function updateArenaStatsUI() {
+      const countEl = document.getElementById("arenaTotalCount");
+      const introEl = document.getElementById("arenaIntroText");
+      const total = state.arenaQuestions.length;
+      if (countEl) countEl.textContent = total;
+      if (introEl) introEl.textContent = `Sẵn sàng chinh phục ${total} câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?`;
+    }
+
+    async function addNewArenaQuestionByTeacher() {
+      const qText = document.getElementById("newArenaQuestion").value.trim();
+      const rawOptsStr = document.getElementById("newArenaOptions").value.trim();
+      if (!qText || !rawOptsStr) {
+        alert("Vui lòng nhập đầy đủ Nội dung câu hỏi và 4 phương án trả lời.");
+        return;
+      }
+
+      const rawOpts = rawOptsStr.split("|").map(s => s.trim()).filter(Boolean);
+      if (rawOpts.length < 2) {
+        alert("Vui lòng nhập ít nhất 2 phương án trả lời cách nhau bởi dấu | (ví dụ: Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D).");
+        return;
+      }
+
+      let answerIdx = 0;
+      const cleanOpts = rawOpts.map((opt, i) => {
+        if (opt.startsWith("*")) {
+          answerIdx = i;
+          return opt.slice(1).trim();
+        }
+        return opt;
+      });
+
+      const newArenaItem = {
+        id: "ar_gv_" + Date.now(),
+        q: qText,
+        options: cleanOpts,
+        answer: answerIdx,
+        createdAt: Date.now()
+      };
+
+      if (isCloudConnected && db) {
+        try {
+          await db.collection("dau_truong_tri_thuc").doc(newArenaItem.id).set(newArenaItem);
+        } catch (e) {
+          alert("Lỗi lưu lên Firebase: " + e.message);
+          return;
+        }
+      } else {
+        state.arenaQuestions.unshift(newArenaItem);
+        saveState();
+        updateArenaStatsUI();
+        renderManagePromptsLists();
+      }
+
+      document.getElementById("newArenaQuestion").value = "";
+      document.getElementById("newArenaOptions").value = "";
+      alert("Đã lưu câu hỏi mới lên đám mây và đồng bộ sang Đấu trường tri thức cho toàn bộ học sinh!");
+    }
+
     function startArena() {
+      const list = state.arenaQuestions;
+      if (!list || !list.length) {
+        alert("Hiện chưa có câu hỏi nào trong Đấu trường tri thức. Giáo viên có thể thêm câu hỏi tại Góc giáo viên.");
+        return;
+      }
       arenaIdx = 0; arenaScore = 0; arenaCombo = 0;
       document.getElementById("arenaScore").textContent = "0";
       document.getElementById("arenaCombo").textContent = "0";
@@ -1923,7 +2031,7 @@
 
     function showArenaQuestion() {
       clearInterval(arenaTimerId);
-      const list = window.APP_DATA.arenaQuestions;
+      const list = state.arenaQuestions;
       if (arenaIdx >= list.length) {
         state.points += arenaScore;
         if (arenaScore > state.arenaBest) state.arenaBest = arenaScore;
@@ -1944,9 +2052,9 @@
       document.getElementById("arenaArea").innerHTML = `
         <div class="stage-card">
           <span class="stage-num">Câu ${arenaIdx + 1} / ${list.length}</span>
-          <h3 style="margin:8px 0;">${item.q}</h3>
+          <h3 style="margin:8px 0;">${(item.q || "").normalize("NFC")}</h3>
           <div class="grid-2" style="margin-top:10px;">
-            ${item.options.map((opt, i) => `<button class="btn btn-secondary" style="justify-content:flex-start; text-align:left;" onclick="answerArena(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join("")}
+            ${item.options.map((opt, i) => `<button class="btn btn-secondary" style="justify-content:flex-start; text-align:left;" onclick="answerArena(${i})">${String.fromCharCode(65+i)}. ${(opt || "").normalize("NFC")}</button>`).join("")}
           </div>
         </div>
       `;
@@ -1966,7 +2074,7 @@
 
     function answerArena(choice) {
       clearInterval(arenaTimerId);
-      const item = window.APP_DATA.arenaQuestions[arenaIdx];
+      const item = state.arenaQuestions[arenaIdx];
       if (choice === item.answer) {
         arenaCombo++;
         arenaScore += 10 + arenaCombo * 2;
@@ -2094,7 +2202,8 @@
       const libBody = document.getElementById("manageLibraryListBody");
       const rBody = document.getElementById("manageReadingListBody");
       const wBody = document.getElementById("manageWritingListBody");
-      if (!libBody || !rBody || !wBody) return;
+      const aBody = document.getElementById("manageArenaListBody");
+      if (!libBody || !rBody || !wBody || !aBody) return;
 
       if (!state.library.length) {
         libBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có tài liệu nào trong Thư viện Ngữ văn.</td></tr>`;
@@ -2130,6 +2239,19 @@
             <td>${idx + 1}</td>
             <td><strong>${p.title}</strong></td>
             <td><button class="btn btn-danger btn-sm" onclick="deleteWritingPrompt(${idx})">🗑️ Xóa đề</button></td>
+          </tr>
+        `).join("");
+      }
+
+      if (!state.arenaQuestions.length) {
+        aBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có câu hỏi nào trong Đấu trường tri thức.</td></tr>`;
+      } else {
+        aBody.innerHTML = state.arenaQuestions.map((ar, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${ar.q}</strong></td>
+            <td><span class="stage-num">${(ar.options && ar.options[ar.answer]) || ""}</span></td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteArenaQuestion(${idx})">🗑️ Xóa câu</button></td>
           </tr>
         `).join("");
       }
@@ -2192,12 +2314,31 @@
       renderManagePromptsLists();
     }
 
+    async function deleteArenaQuestion(idx) {
+      const item = state.arenaQuestions[idx];
+      if (!item) return;
+      if (!confirm(`Cô có chắc chắn muốn xóa câu hỏi Đấu trường:\n"${item.q}" khỏi mọi thiết bị không?`)) return;
+
+      if (isCloudConnected && db && (item.docId || item.id)) {
+        try {
+          await db.collection("dau_truong_tri_thuc").doc(item.docId || item.id).delete();
+        } catch (e) {
+          alert("Lỗi xóa trên Firebase: " + e.message);
+          return;
+        }
+      }
+      state.arenaQuestions.splice(idx, 1);
+      saveState();
+      updateArenaStatsUI();
+      renderManagePromptsLists();
+    }
+
     async function seedDefaultPromptsToCloud() {
       if (!isCloudConnected || !db) {
         alert("Chưa kết nối Firebase.");
         return;
       }
-      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu & Luyện viết mẫu lên Firebase Firestore?")) return;
+      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu, Luyện viết & Câu hỏi Đấu trường mẫu lên Firebase Firestore?")) return;
       try {
         for (let k = 0; k < window.APP_DATA.library.length; k++) {
           const lib = { ...window.APP_DATA.library[k], createdAt: Date.now() - k * 1000 };
@@ -2211,7 +2352,11 @@
           const p = { ...window.APP_DATA.writingPrompts[j], createdAt: Date.now() - j * 1000 };
           await db.collection("de_luyen_viet").doc(p.id).set(p);
         }
-        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện & đề mẫu lên Firebase Firestore thành công!");
+        for (let m = 0; m < window.APP_DATA.arenaQuestions.length; m++) {
+          const ar = { ...window.APP_DATA.arenaQuestions[m], createdAt: Date.now() - m * 1000 };
+          await db.collection("dau_truong_tri_thuc").doc(ar.id).set(ar);
+        }
+        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện, đề mẫu & câu hỏi Đấu trường lên Firebase Firestore thành công!");
       } catch (e) {
         alert("Lỗi đồng bộ Firebase: " + e.message);
       }
@@ -2284,6 +2429,7 @@
     renderLibrary();
     initReadingSelect();
     syncPromptsToDropdowns();
+    updateArenaStatsUI();
     renderMockExams();
     initFirebaseCloud();
   </script>
