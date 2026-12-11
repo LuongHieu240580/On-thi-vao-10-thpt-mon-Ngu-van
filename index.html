@@ -603,7 +603,7 @@
       <div class="card">
         <h3>📋 Quy trình 7 bước đánh giá bài làm khép kín</h3>
         <div class="notice-box">
-          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu, đề bài &amp; câu hỏi Đấu trường lên đám mây Firebase →
+          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu, đề bài, câu hỏi Đấu trường &amp; đề Thi thử lên đám mây Firebase →
           <strong>Bước 2:</strong> Học sinh đăng nhập trên mọi thiết bị, chọn đề &amp; nộp bài →
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
@@ -785,10 +785,14 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 8 -->
+    <!-- KHU VỰC 8: PHÒNG THI THỬ ĐỒNG BỘ FIREBASE -->
     <section id="kv8" class="section-panel">
       <div class="card">
         <h2>📝 Phòng Thi thử vào lớp 10 THPT (Cấu trúc Sở GD&amp;ĐT Lạng Sơn)</h2>
+        <div style="margin-bottom:14px;">
+          <label for="mockExamSelect">Chọn đề thi thử từ ngân hàng đề trực tuyến (Đồng bộ từ Góc giáo viên):</label>
+          <select id="mockExamSelect" onchange="renderMockExams()"></select>
+        </div>
         <div id="mockExamContainer"></div>
       </div>
     </section>
@@ -824,7 +828,7 @@
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài, câu hỏi Đấu trường lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật tài liệu, đề bài, câu hỏi Đấu trường, đề Thi thử lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -939,10 +943,40 @@
           </div>
         </div>
 
-        <!-- MỤC 5: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
+        <!-- MỤC 5: GIAO ĐỀ THI THỬ VÀO LỚP 10 MỚI (ĐỒNG BỘ SANG PHÒNG THI THỬ) -->
+        <div class="card">
+          <h3>5. Giao đề Thi thử vào lớp 10 mới (Đồng bộ trực tiếp sang Phòng thi thử)</h3>
+          <div class="grid-2">
+            <div>
+              <label for="newMockTitle">Tên đề thi thử (Cấu trúc Sở GD&amp;ĐT Lạng Sơn):</label>
+              <input type="text" id="newMockTitle" placeholder="Ví dụ: Đề thi thử vào lớp 10 THPT số 02 – Cấu trúc Sở GD&ĐT Lạng Sơn (120 phút)" />
+
+              <label for="newMockDuration">Thời gian làm bài (phút):</label>
+              <input type="number" id="newMockDuration" value="120" min="30" max="180" />
+
+              <label for="newMockPart1Text">Phần I. Đọc hiểu (4,0 điểm) – Ngữ liệu văn bản:</label>
+              <textarea id="newMockPart1Text" rows="4" placeholder="Dán đoạn trích ngữ liệu Đọc hiểu tại đây..."></textarea>
+
+              <label for="newMockPart1Tasks">Phần I – Các câu hỏi Đọc hiểu (Mỗi câu 1 dòng):</label>
+              <textarea id="newMockPart1Tasks" rows="4" placeholder="Câu 1 (1,0 điểm): ...&#10;Câu 2 (1,0 điểm): ...&#10;Câu 3 (1,0 điểm): ...&#10;Câu 4 (1,0 điểm): ..."></textarea>
+            </div>
+
+            <div>
+              <label for="newMockPart2Q1">Phần II. Viết (6,0 điểm) – Câu 1 (2,0 điểm – Nghị luận xã hội / Văn học 200 chữ):</label>
+              <textarea id="newMockPart2Q1" rows="4" placeholder="Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 200 chữ)..."></textarea>
+
+              <label for="newMockPart2Q2">Phần II. Viết – Câu 2 (4,0 điểm – Bài văn Nghị luận):</label>
+              <textarea id="newMockPart2Q2" rows="4" placeholder="Câu 2 (4,0 điểm): Viết bài văn nghị luận phân tích..."></textarea>
+
+              <button class="btn btn-primary btn-sm" onclick="addNewMockExamByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Phòng thi thử</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- MỤC 6: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>5. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo &amp; Câu hỏi Đấu trường</h3>
+            <h3>6. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo, Đấu trường &amp; Phòng thi thử</h3>
             <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ tài liệu &amp; đề mẫu lên Firebase</button>
           </div>
 
@@ -1004,11 +1038,26 @@
               <tbody id="manageArenaListBody"></tbody>
             </table>
           </div>
+
+          <h4 style="margin-top:18px; color:#2d3748;">📝 Danh sách đề Phòng Thi thử vào lớp 10</h4>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:60px;">STT</th>
+                  <th>Tên đề thi thử</th>
+                  <th style="width:140px;">Thời gian</th>
+                  <th style="width:120px;">Thao tác</th>
+                </tr>
+              </thead>
+              <tbody id="manageMockListBody"></tbody>
+            </table>
+          </div>
         </div>
 
-        <!-- MỤC 6: QUẢN LÝ BÀI NỘP -->
+        <!-- MỤC 7: QUẢN LÝ BÀI NỘP -->
         <div class="card">
-          <h3>6. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>7. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1115,6 +1164,15 @@
           state.arenaQuestions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
           saveState();
           updateArenaStatsUI();
+          renderManagePromptsLists();
+        }
+      });
+
+      db.collection("de_thi_thu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
+        if (!snapshot.empty) {
+          state.mockExams = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
+          saveState();
+          initMockExamSelect();
           renderManagePromptsLists();
         }
       });
@@ -1303,7 +1361,7 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v6";
+    const STORAGE_KEY = "nv_ts10_langson_cloud_v7";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
@@ -1311,6 +1369,7 @@
       readingExercises: [...window.APP_DATA.readingExercises],
       prompts: [...window.APP_DATA.writingPrompts],
       arenaQuestions: [...window.APP_DATA.arenaQuestions],
+      mockExams: [...window.APP_DATA.mockExams],
       submissions: [],
       arenaBest: 0,
       readingCompleted: []
@@ -1331,7 +1390,8 @@
           library: Array.isArray(saved.library) ? saved.library : [...window.APP_DATA.library],
           readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
           prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts],
-          arenaQuestions: Array.isArray(saved.arenaQuestions) ? saved.arenaQuestions : [...window.APP_DATA.arenaQuestions]
+          arenaQuestions: Array.isArray(saved.arenaQuestions) ? saved.arenaQuestions : [...window.APP_DATA.arenaQuestions],
+          mockExams: Array.isArray(saved.mockExams) ? saved.mockExams : [...window.APP_DATA.mockExams]
         };
       } catch (e) {
         return { ...DEFAULT_STATE };
@@ -1356,6 +1416,7 @@
         if (btns[idx]) btns[idx].classList.add("active");
       }
       if (tabId === "kv7") updateArenaStatsUI();
+      if (tabId === "kv8") initMockExamSelect();
       if (tabId === "kv9") renderAchievements();
       if (tabId === "kv10") {
         renderManagePromptsLists();
@@ -2087,17 +2148,34 @@
       showArenaQuestion();
     }
 
+    // KHU VỰC 8: PHÒNG THI THỬ ĐỒNG BỘ FIREBASE
+    function initMockExamSelect() {
+      const sel = document.getElementById("mockExamSelect");
+      if (!sel) return;
+      if (!state.mockExams.length) {
+        sel.innerHTML = `<option value="-1">(Chưa có đề thi thử nào)</option>`;
+        document.getElementById("mockExamContainer").innerHTML = `<p style="color:var(--text-muted);">Hiện chưa có đề thi thử. Giáo viên có thể thêm đề tại Góc giáo viên.</p>`;
+        return;
+      }
+      sel.innerHTML = state.mockExams.map((ex, i) => `<option value="${i}">${(ex.title || "").normalize("NFC")}</option>`).join("");
+      renderMockExams();
+    }
+
     function renderMockExams() {
-      const ex = window.APP_DATA.mockExams[0];
+      const sel = document.getElementById("mockExamSelect");
+      const idx = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      const ex = state.mockExams[idx];
+      if (!ex) return;
+      const tasksText = Array.isArray(ex.part1.tasks) ? ex.part1.tasks.join("\n") : (ex.part1.tasks || "");
       document.getElementById("mockExamContainer").innerHTML = `
         <div class="stage-card">
-          <span class="stage-num">Thời gian làm bài: ${ex.durationMinutes} phút</span>
-          <h3>${ex.title}</h3>
+          <span class="stage-num">Thời gian làm bài: ${ex.durationMinutes || 120} phút</span>
+          <h3>${(ex.title || "").normalize("NFC")}</h3>
           <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${ex.part1.title}</strong>\n${ex.part1.text}\n\n${ex.part1.tasks.join("\n")}
+            <strong>${(ex.part1.title || "PHẦN I. ĐỌC HIỂU (4,0 điểm)").normalize("NFC")}</strong>\n${(ex.part1.text || "").normalize("NFC")}\n\n${tasksText.normalize("NFC")}
           </div>
           <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${ex.part2.title}</strong>\n${ex.part2.question1}\n\n${ex.part2.question2}
+            <strong>${(ex.part2.title || "PHẦN II. VIẾT (6,0 điểm)").normalize("NFC")}</strong>\n${(ex.part2.question1 || "").normalize("NFC")}\n\n${(ex.part2.question2 || "").normalize("NFC")}
           </div>
           <label for="mockAnswerBox">Bài làm thi thử của em:</label>
           <textarea id="mockAnswerBox" rows="10" placeholder="Trình bày bài làm thi thử của em tại đây..."></textarea>
@@ -2107,10 +2185,70 @@
     }
 
     function sendMockToAi() {
-      const ex = window.APP_DATA.mockExams[0];
-      document.getElementById("graderPromptTitle").value = ex.part2.question1 + " / " + ex.part2.question2;
+      const sel = document.getElementById("mockExamSelect");
+      const idx = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      const ex = state.mockExams[idx] || state.mockExams[0];
+      if (ex) {
+        document.getElementById("graderPromptTitle").value = `[${ex.title}] ${ex.part2.question1} / ${ex.part2.question2}`;
+      }
       document.getElementById("graderEssayText").value = document.getElementById("mockAnswerBox").value;
       switchTab("kv6");
+    }
+
+    async function addNewMockExamByTeacher() {
+      const title = document.getElementById("newMockTitle").value.trim();
+      const durationMinutes = parseInt(document.getElementById("newMockDuration").value, 10) || 120;
+      const part1Text = document.getElementById("newMockPart1Text").value.trim();
+      const part1TasksRaw = document.getElementById("newMockPart1Tasks").value.trim();
+      const part2Q1 = document.getElementById("newMockPart2Q1").value.trim();
+      const part2Q2 = document.getElementById("newMockPart2Q2").value.trim();
+
+      if (!title || !part1Text || (!part2Q1 && !part2Q2)) {
+        alert("Vui lòng nhập đầy đủ Tên đề thi thử, Ngữ liệu Phần I và yêu cầu Phần II.");
+        return;
+      }
+
+      const tasksArr = part1TasksRaw
+        ? part1TasksRaw.split("\n").map(line => line.trim()).filter(Boolean)
+        : ["Câu 1 (1,0 điểm): Xác định phương thức biểu đạt chính của đoạn trích.", "Câu 2 (1,0 điểm): Nêu nội dung chính của văn bản.", "Câu 3 (1,0 điểm): Phân tích tác dụng biện pháp tu từ nổi bật.", "Câu 4 (1,0 điểm): Rút ra thông điệp ý nghĩa nhất đối với bản thân."];
+
+      const newMock = {
+        id: "thi_thu_gv_" + Date.now(),
+        title,
+        durationMinutes,
+        createdAt: Date.now(),
+        part1: {
+          title: "PHẦN I. ĐỌC HIỂU (4,0 điểm)",
+          text: part1Text,
+          tasks: tasksArr
+        },
+        part2: {
+          title: "PHẦN II. VIẾT (6,0 điểm)",
+          question1: part2Q1 || "Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của em về thông điệp rút ra từ ngữ liệu Phần I.",
+          question2: part2Q2 || "Câu 2 (4,0 điểm): Viết bài văn nghị luận phân tích một tác phẩm/đoạn trích văn học hiện đại."
+        }
+      };
+
+      if (isCloudConnected && db) {
+        try {
+          await db.collection("de_thi_thu").doc(newMock.id).set(newMock);
+        } catch (e) {
+          alert("Lỗi lưu lên Firebase: " + e.message);
+          return;
+        }
+      } else {
+        state.mockExams.unshift(newMock);
+        saveState();
+        initMockExamSelect();
+        renderManagePromptsLists();
+      }
+
+      document.getElementById("newMockTitle").value = "";
+      document.getElementById("newMockPart1Text").value = "";
+      document.getElementById("newMockPart1Tasks").value = "";
+      document.getElementById("newMockPart2Q1").value = "";
+      document.getElementById("newMockPart2Q2").value = "";
+      alert("Đã lưu đề thi thử mới lên đám mây và đồng bộ sang Phòng thi thử cho toàn bộ học sinh!");
     }
 
     function renderAchievements() {
@@ -2203,7 +2341,8 @@
       const rBody = document.getElementById("manageReadingListBody");
       const wBody = document.getElementById("manageWritingListBody");
       const aBody = document.getElementById("manageArenaListBody");
-      if (!libBody || !rBody || !wBody || !aBody) return;
+      const mBody = document.getElementById("manageMockListBody");
+      if (!libBody || !rBody || !wBody || !aBody || !mBody) return;
 
       if (!state.library.length) {
         libBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có tài liệu nào trong Thư viện Ngữ văn.</td></tr>`;
@@ -2252,6 +2391,19 @@
             <td><strong>${ar.q}</strong></td>
             <td><span class="stage-num">${(ar.options && ar.options[ar.answer]) || ""}</span></td>
             <td><button class="btn btn-danger btn-sm" onclick="deleteArenaQuestion(${idx})">🗑️ Xóa câu</button></td>
+          </tr>
+        `).join("");
+      }
+
+      if (!state.mockExams.length) {
+        mBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề thi thử nào trong danh sách.</td></tr>`;
+      } else {
+        mBody.innerHTML = state.mockExams.map((ex, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${ex.title}</strong></td>
+            <td>${ex.durationMinutes || 120} phút</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteMockExam(${idx})">🗑️ Xóa đề</button></td>
           </tr>
         `).join("");
       }
@@ -2333,12 +2485,31 @@
       renderManagePromptsLists();
     }
 
+    async function deleteMockExam(idx) {
+      const item = state.mockExams[idx];
+      if (!item) return;
+      if (!confirm(`Cô có chắc chắn muốn xóa đề thi thử:\n"${item.title}" khỏi mọi thiết bị không?`)) return;
+
+      if (isCloudConnected && db && (item.docId || item.id)) {
+        try {
+          await db.collection("de_thi_thu").doc(item.docId || item.id).delete();
+        } catch (e) {
+          alert("Lỗi xóa trên Firebase: " + e.message);
+          return;
+        }
+      }
+      state.mockExams.splice(idx, 1);
+      saveState();
+      initMockExamSelect();
+      renderManagePromptsLists();
+    }
+
     async function seedDefaultPromptsToCloud() {
       if (!isCloudConnected || !db) {
         alert("Chưa kết nối Firebase.");
         return;
       }
-      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu, Luyện viết & Câu hỏi Đấu trường mẫu lên Firebase Firestore?")) return;
+      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu, Luyện viết, Câu hỏi Đấu trường & Đề Thi thử mẫu lên Firebase Firestore?")) return;
       try {
         for (let k = 0; k < window.APP_DATA.library.length; k++) {
           const lib = { ...window.APP_DATA.library[k], createdAt: Date.now() - k * 1000 };
@@ -2356,7 +2527,11 @@
           const ar = { ...window.APP_DATA.arenaQuestions[m], createdAt: Date.now() - m * 1000 };
           await db.collection("dau_truong_tri_thuc").doc(ar.id).set(ar);
         }
-        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện, đề mẫu & câu hỏi Đấu trường lên Firebase Firestore thành công!");
+        for (let n = 0; n < window.APP_DATA.mockExams.length; n++) {
+          const mk = { ...window.APP_DATA.mockExams[n], createdAt: Date.now() - n * 1000 };
+          await db.collection("de_thi_thu").doc(mk.id).set(mk);
+        }
+        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện, đề mẫu, Đấu trường & Phòng Thi thử lên Firebase Firestore thành công!");
       } catch (e) {
         alert("Lỗi đồng bộ Firebase: " + e.message);
       }
@@ -2430,7 +2605,7 @@
     initReadingSelect();
     syncPromptsToDropdowns();
     updateArenaStatsUI();
-    renderMockExams();
+    initMockExamSelect();
     initFirebaseCloud();
   </script>
 </body>
