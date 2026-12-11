@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hành trình khám phá tri thức – Nền tảng học tập tương tác Ngữ văn ôn thi vào lớp 10 THPT</title>
+  <title>Hành trình khám phá tri thức – Nền tảng học tập tương tác Ngữ văn ôn thi vào lớp 10</title>
   <style>
     :root {
       --primary-purple: #5b3cc4;
@@ -18,7 +18,6 @@
       --radius: 16px;
       --shadow: 0 10px 25px rgba(31, 45, 61, 0.08);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -27,225 +26,207 @@
       line-height: 1.6;
     }
 
-    /* FULL-BLEED COVER BANNER (NO CROPPING) */
+    /* TRANG BÌA (HERO COVER) */
     .cover-wrapper {
-      width: 100%;
       background: var(--gradient-hero);
-      color: #ffffff;
+      color: #fff;
+      padding: 28px 20px 36px;
+      text-align: center;
       position: relative;
       overflow: hidden;
-      padding: 0 0 24px 0;
     }
     .cover-top-pill {
-      max-width: 720px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, #ffffff 0%, #e6f4f1 100%);
-      color: #1e3a5f;
-      text-align: center;
-      font-weight: 800;
-      font-size: clamp(0.75rem, 1.4vw, 0.95rem);
-      padding: 8px 24px 10px;
-      border-radius: 0 0 24px 24px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
-      letter-spacing: 0.4px;
+      display: inline-block;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
     }
     .cover-hero-grid {
-      max-width: 1240px;
-      margin: 16px auto 12px;
-      padding: 0 20px;
+      max-width: 1180px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: 180px 1fr 180px;
       align-items: center;
-      gap: 12px;
-      text-align: center;
+      gap: 16px;
     }
     .cover-title-main {
-      font-size: clamp(1.65rem, 3.6vw, 2.75rem);
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
       font-weight: 900;
-      line-height: 1.15;
       text-transform: uppercase;
-      background: linear-gradient(180deg, #9be7ff 0%, #ffffff 45%, #f6ad55 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
-      margin-bottom: 6px;
+      line-height: 1.12;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 14px rgba(0,0,0,0.28);
     }
     .cover-subtitle {
-      font-size: clamp(0.88rem, 1.5vw, 1.12rem);
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 0.5px;
-      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
-      margin-bottom: 12px;
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      font-weight: 700;
+      margin-top: 10px;
+      color: #e6fffa;
     }
     .group-pinned-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(90deg, rgba(91,60,196,0.9), rgba(43,108,176,0.9), rgba(47,133,90,0.9));
-      border: 2px solid #f6e05e;
-      color: #fefcbf;
-      padding: 7px 22px;
-      border-radius: 999px;
+      background: linear-gradient(90deg, #f6e05e, #fbd38d);
+      color: #1a202c;
       font-weight: 800;
-      font-size: clamp(0.82rem, 1.3vw, 0.98rem);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
+      font-size: 0.92rem;
+      padding: 8px 22px;
+      border-radius: 999px;
+      margin-top: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
     }
 
-    /* 10 FUNCTIONAL ICONS STRIP ON COVER */
+    /* DẢI 10 ICON KHU VỰC */
     .cover-icons-strip {
-      background: rgba(255, 255, 255, 0.12);
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+      max-width: 1160px;
+      margin: 26px auto 0;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 16px 12px;
       backdrop-filter: blur(6px);
-      padding: 14px 12px;
-      margin: 10px 0 18px;
     }
     .cover-icons-inner {
-      max-width: 1240px;
-      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 8px;
     }
     .cover-icon-item {
-      background: transparent;
-      border: none;
-      color: #fff;
+      background: rgba(255,255,255,0.95);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 10px 6px;
+      text-align: center;
       cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: none;
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      text-align: center;
-      padding: 6px 4px;
-      border-radius: 12px;
-      transition: transform 0.2s, background 0.2s;
-      position: relative;
+      justify-content: center;
+      gap: 4px;
     }
     .cover-icon-item:hover {
-      transform: translateY(-3px);
-      background: rgba(255,255,255,0.16);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.22);
     }
     .icon-num-badge {
       position: absolute;
-      top: 2px;
-      left: 8px;
+      top: -6px;
+      left: -6px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: #38a169;
-      border: 1.5px solid #fff;
+      background: var(--primary-purple);
+      color: #fff;
       font-size: 0.72rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .icon-emoji-box {
-      font-size: 1.75rem;
-      margin-bottom: 4px;
-      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
-    }
-    .icon-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
+    .icon-emoji-box { font-size: 1.55rem; line-height: 1.1; }
+    .icon-label { font-size: 0.72rem; font-weight: 700; line-height: 1.2; }
 
-    /* WELCOME CARD ON COVER */
+    /* KHUNG CHÀO MỪNG */
     .cover-welcome-card {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 18px 24px;
-      background: linear-gradient(90deg, rgba(107,70,193,0.75) 0%, rgba(43,108,176,0.72) 50%, rgba(47,158,102,0.78) 100%);
-      border: 1.5px solid rgba(255,255,255,0.42);
+      max-width: 960px;
+      margin: 24px auto 0;
+      background: rgba(255,255,255,0.96);
+      color: var(--text-main);
       border-radius: 22px;
+      padding: 20px 24px;
       display: grid;
-      grid-template-columns: 130px 1fr 130px;
+      grid-template-columns: 120px 1fr 120px;
       align-items: center;
-      gap: 14px;
-      text-align: center;
-      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
     }
     .welcome-heading {
-      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
+      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
       font-weight: 900;
-      color: #f6e05e;
-      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
-      margin: 4px 0 12px;
+      color: #322659;
+      margin: 6px 0 14px;
     }
 
-    /* STUDENT STATUS BAR */
+    /* THANH TRẠNG THÁI HỌC SINH & CLOUD */
     .status-strip {
-      background: #1e293b;
-      color: #f8fafc;
-      padding: 10px 16px;
-    }
-    .status-strip-inner {
-      max-width: 1240px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+      background: #1a202c;
+      color: #edf2f7;
+      padding: 10px 20px;
       font-size: 0.88rem;
     }
-    .pill-stat {
-      background: rgba(255,255,255,0.14);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    /* STICKY MENU */
-    .nav-bar {
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      padding: 10px 16px;
-    }
-    .nav-inner {
-      max-width: 1240px;
+    .status-strip-inner {
+      max-width: 1200px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .pill-stat {
+      background: rgba(255,255,255,0.12);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .cloud-badge {
+      background: rgba(56, 161, 105, 0.25);
+      border: 1px solid #48bb78;
+      color: #c6f6d5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* MENU ĐIỀU HƯỚNG CỐ ĐỊNH */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
+      padding: 10px 12px;
+    }
+    .nav-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       justify-content: center;
     }
     .nav-btn {
       border: 1px solid #e2e8f0;
       background: #f8fafc;
       color: #2d3748;
-      padding: 8px 14px;
+      padding: 7px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s;
     }
-    .nav-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--primary-blue);
-      color: var(--primary-blue);
-    }
+    .nav-btn:hover { background: #edf2f7; }
     .nav-btn.active {
       background: var(--gradient-hero);
-      color: #fff;
+      color: #ffffff;
       border-color: transparent;
-      box-shadow: 0 6px 14px rgba(91,60,196,0.28);
     }
 
-    /* MAIN PANELS */
-    .container {
-      max-width: 1240px;
-      margin: 22px auto 48px;
-      padding: 0 16px;
-    }
-    .section-panel { display: none; animation: fadeIn 0.25s ease; }
-    .section-panel.active { display: block; }
+    /* KHUNG NỘI DUNG CHÍNH */
+    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px 60px; }
+    .section-panel { display: none; }
+    .section-panel.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
@@ -256,36 +237,29 @@
       margin-bottom: 20px;
       border: 1px solid #edf2f7;
     }
-    .card h2 {
-      font-size: 1.32rem;
-      color: #2b3a67;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .card h3 { font-size: 1.08rem; color: #2b6cb0; margin: 12px 0 8px; }
+    h2 { font-size: 1.45rem; color: #2b2163; margin-bottom: 12px; }
+    h3 { font-size: 1.12rem; color: #2b6cb0; margin: 14px 0 8px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      border: none;
-      border-radius: 999px;
       padding: 10px 20px;
-      font-size: 0.92rem;
+      border-radius: 999px;
+      border: none;
       font-weight: 700;
+      font-size: 0.92rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: opacity 0.2s, transform 0.15s;
     }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary { background: var(--gradient-hero); color: #fff; box-shadow: 0 6px 16px rgba(43,108,176,0.25); }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--gradient-hero); color: #fff; }
     .btn-secondary { background: #edf2f7; color: #2d3748; }
     .btn-success { background: #2f855a; color: #fff; }
     .btn-danger { background: #e53e3e; color: #fff; }
@@ -448,7 +422,6 @@
 </head>
 <body>
 
-  <!-- TRANG BÌA ĐỒ HỌA HOÀN CHỈNH MẶC ĐỊNH -->
   <header class="cover-wrapper">
     <div class="cover-top-pill">SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN • CHƯƠNG TRÌNH GDPT 2018</div>
 
@@ -477,7 +450,6 @@
       </svg>
     </div>
 
-    <!-- Dải 10 khu vực chức năng tương tác trực tiếp -->
     <div class="cover-icons-strip">
       <div class="cover-icons-inner">
         <button class="cover-icon-item" onclick="switchTab('kv1')">
@@ -533,7 +505,6 @@
       </div>
     </div>
 
-    <!-- Khung chào mừng -->
     <div class="cover-welcome-card">
       <svg class="hide-mobile" width="110" height="110" viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <circle cx="60" cy="40" r="22" fill="#FBD38D"/>
@@ -560,10 +531,13 @@
     </div>
   </header>
 
-  <!-- THANH TRẠNG THÁI HỌC SINH -->
+  <!-- THANH TRẠNG THÁI HỌC SINH & ĐỒNG BỘ ĐÁM MÂY -->
   <div class="status-strip">
     <div class="status-strip-inner">
-      <div>👤 <strong id="studentHeaderInfo">Khách học tập (Chưa đăng nhập HS)</strong></div>
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+        <span>👤 <strong id="studentHeaderInfo">Khách học tập (Chưa đăng nhập HS)</strong></span>
+        <span class="cloud-badge" id="cloudSyncStatus">☁️ Đang kiểm tra kết nối đám mây...</span>
+      </div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="pill-stat">⭐ <span id="hdrPoints">0</span> điểm</span>
         <span class="pill-stat">🏅 <span id="hdrRank">Tân binh Văn học</span></span>
@@ -629,8 +603,8 @@
       <div class="card">
         <h3>📋 Quy trình 7 bước đánh giá bài làm khép kín</h3>
         <div class="notice-box">
-          <strong>Bước 1:</strong> Giáo viên tạo đề &amp; nhập yêu cầu cần đạt, thang điểm, hướng dẫn chấm →
-          <strong>Bước 2:</strong> Học sinh đăng nhập, chọn đề &amp; nộp bài (gõ trực tiếp, tải tệp hoặc chụp ảnh) →
+          <strong>Bước 1:</strong> Giáo viên tạo đề &amp; đồng bộ lên đám mây Firebase →
+          <strong>Bước 2:</strong> Học sinh đăng nhập trên mọi thiết bị, chọn đề &amp; nộp bài →
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
           <strong>Bước 5:</strong> Trả bảng điểm &amp; nhận xét chi tiết →
@@ -717,7 +691,7 @@
         <h2>✍️ Xưởng viết văn tập trung</h2>
         <div class="grid-2">
           <div>
-            <label for="workshopPromptSelect">Chọn đề luyện viết (đồng bộ từ Góc giáo viên):</label>
+            <label for="workshopPromptSelect">Chọn đề luyện viết (đồng bộ trực tuyến từ Góc giáo viên):</label>
             <select id="workshopPromptSelect" onchange="syncWorkshopPrompt()"></select>
           </div>
           <div style="display:flex; align-items:flex-end; gap:10px; padding-bottom:12px;">
@@ -751,7 +725,7 @@
       <div class="card">
         <h2>🎯 AI Đánh giá bài viết chuẩn Rubric Ngữ văn THCS (Thang 10)</h2>
         <div class="notice-box">
-          <strong>Cơ chế hoạt động:</strong> Khi triển khai trực tuyến cùng Cloudflare Workers + Gemini API, hệ thống gọi AI thực tế để chấm cả văn bản lẫn ảnh chụp chữ viết tay. Khi mở thử nghiệm trực tiếp từ tệp trên máy tính, hệ thống tự động kích hoạt bộ phân tích Rubric cục bộ để cô kiểm thử trọn vẹn quy trình.
+          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ bài nộp về Góc giáo viên trên Firebase Firestore.
         </div>
 
         <div class="grid-2">
@@ -845,11 +819,11 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 10: GÓC GIÁO VIÊN (THÊM + QUẢN LÝ & XÓA ĐỀ + CHẤM BÀI) -->
+    <!-- KHU VỰC 10: GÓC GIÁO VIÊN -->
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật đề bài (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -869,7 +843,7 @@
             </div>
           </div>
 
-          <h3>1. Giao đề Đọc hiểu mới theo thư mục chủ đề (Đồng bộ sang Phòng luyện Đọc hiểu)</h3>
+          <h3>1. Giao đề Đọc hiểu mới theo thư mục chủ đề (Tự động đồng bộ cho toàn bộ HS)</h3>
           <div class="grid-2">
             <div>
               <label for="newReadingTopic">Chọn thư mục chủ đề (Thể loại):</label>
@@ -894,1160 +868,4 @@
               <label for="newReadingQ2">Câu 2 (Thông hiểu) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
               <input type="text" id="newReadingQ2" placeholder="Ví dụ: Ý nghĩa hình ảnh...? | Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D" />
 
-              <label for="newReadingQ3">Câu 3 (Vận dụng) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
-              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Đáp án B | *Đáp án C đúng | Đáp án D" />
-
-              <button class="btn btn-primary btn-sm" onclick="addNewReadingByTeacher()">📁 Lưu đề vào thư mục &amp; Đồng bộ sang Phòng Đọc hiểu</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MỤC 2: GIAO ĐỀ LUYỆN VIẾT MỚI -->
-        <div class="card">
-          <h3>2. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
-          <div class="grid-2">
-            <div>
-              <label for="newPromptTitle">Đề bài mới:</label>
-              <input type="text" id="newPromptTitle" placeholder="Nhập đề bài ôn thi vào 10..." />
-              <label for="newPromptOutline">Dàn ý gợi mở cho học sinh:</label>
-              <textarea id="newPromptOutline" rows="3" placeholder="Các ý chính gợi mở..."></textarea>
-            </div>
-            <div>
-              <label for="newPromptRubric">Tiêu chí &amp; Hướng dẫn chấm (Thang 10):</label>
-              <textarea id="newPromptRubric" rows="5" placeholder="Nhập thang điểm thành phần để AI và giáo viên chấm..."></textarea>
-              <button class="btn btn-primary btn-sm" onclick="addNewPromptByTeacher()">➕ Thêm đề &amp; Giao cho học sinh</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MỤC 3: QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>3. Quản lý &amp; Xóa đề đã tạo (Tự động đồng bộ Phòng Đọc hiểu &amp; Xưởng viết văn)</h3>
-            <button class="btn btn-secondary btn-sm" onclick="resetAllPromptsToDefault()">🔄 Khôi phục toàn bộ đề gốc mặc định</button>
-          </div>
-
-          <h4 style="margin-top:14px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th style="width:220px;">Thư mục chủ đề</th>
-                  <th>Tiêu đề đề đọc hiểu</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageReadingListBody"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin-top:18px; color:#2d3748;">✍️ Danh sách đề Xưởng viết văn</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th>Nội dung đề luyện viết</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageWritingListBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- MỤC 4: QUẢN LÝ BÀI NỘP -->
-        <div class="card">
-          <h3>4. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
-          <div style="overflow-x:auto;">
-            <table id="teacherSubmissionsTable">
-              <thead>
-                <tr>
-                  <th>Học sinh</th>
-                  <th>Lớp / SBD</th>
-                  <th>Đề bài</th>
-                  <th>Điểm AI</th>
-                  <th>Điểm GV xác nhận</th>
-                  <th>Trạng thái</th>
-                  <th>Thao tác sư phạm</th>
-                </tr>
-              </thead>
-              <tbody id="teacherSubmissionsBody"></tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- MODAL ĐĂNG NHẬP HỌC SINH -->
-  <div id="loginModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h2 style="margin-bottom:8px;">👤 Đăng nhập Học sinh</h2>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và gửi bài viết về Góc giáo viên.</p>
-      <label for="stuName">Họ và tên học sinh:</label>
-      <input type="text" id="stuName" placeholder="Ví dụ: Nông Minh Anh" />
-      <label for="stuClass">Lớp:</label>
-      <input type="text" id="stuClass" placeholder="Ví dụ: 9A1" />
-      <label for="stuCode">Mã hồ sơ / Số báo danh:</label>
-      <input type="text" id="stuCode" placeholder="Ví dụ: LS20260901" />
-      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
-        <button class="btn btn-secondary" onclick="closeLoginModal()">Đóng</button>
-        <button class="btn btn-primary" onclick="saveStudentLogin()">Lưu thông tin</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    /* DỮ LIỆU TÍCH HỢP SẴN TRONG TỆP HTML */
-    window.APP_DATA = {
-      library: [
-        {
-          id: "tv1",
-          category: "Kĩ năng Đọc hiểu ngữ liệu ngoài SGK",
-          grade: "Lớp 9 - Ôn thi 10",
-          title: "Chiến thuật xử lý 3 mức độ câu hỏi Đọc hiểu (GDPT 2018)",
-          summary: "Cách nhận diện phương thức biểu đạt, ngôi kể, biện pháp tu từ và trả lời câu hỏi vận dụng rút ra thông điệp.",
-          content: "1. Mức độ Nhận biết: Đọc kĩ yêu cầu đề, gạch chân từ khóa (xác định ngôi kể, thể thơ, biện pháp tu từ, chi tiết tiêu biểu). Trả lời trực tiếp, ngắn gọn, trích đúng từ ngữ trong văn bản.\n2. Mức độ Thông hiểu: Giải thích ý nghĩa chi tiết/hình ảnh, phân tích tác dụng biện pháp tu từ theo 3 bước (Chỉ ra từ ngữ/hình ảnh -> Tác dụng nghệ thuật -> Tác dụng nội dung).\n3. Mức độ Vận dụng: Nêu thông điệp tâm đắc nhất hoặc bài học nhận thức – hành động (3–5 câu, diễn đạt chân thành, gắn với thực tiễn)."
-        },
-        {
-          id: "tv2",
-          category: "Nghị luận xã hội",
-          grade: "Lớp 9 - Ôn thi 10",
-          title: "Cấu trúc đoạn văn/bài văn Nghị luận về một vấn đề đời sống",
-          summary: "Khung lập luận 4 bước: Giải thích – Phân tích & Bàn luận – Dẫn chứng thực tế – Phản đề & Bài học.",
-          content: "- Mở đoạn/Mở bài: Dẫn dắt tự nhiên và nêu trúng vấn đề nghị luận.\n- Giải thích: Làm rõ khái niệm/từ khóa cốt lõi bằng ngôn ngữ súc tích.\n- Bàn luận (Trọng tâm): Trả lời câu hỏi Vì sao vấn đề đó quan trọng/cần thiết? Biểu hiện cụ thể ra sao?\n- Dẫn chứng: Chọn nhân vật/sự việc xác thực, tiêu biểu, tránh kể lể dài dòng.\n- Phản đề & Liên hệ: Phê phán biểu hiện trái chiều, rút ra bài học nhận thức và hành động."
-        },
-        {
-          id: "tv3",
-          category: "Nghị luận văn học",
-          grade: "Lớp 9 - Ôn thi 10",
-          title: "Kĩ năng phân tích nhân vật truyện và đoạn thơ ngoài SGK",
-          summary: "Kết hợp hài hòa giữa phân tích nội dung chủ đề và đặc sắc nghệ thuật (ngôn ngữ, hình ảnh, giọng điệu, tình huống).",
-          content: "Khi tiếp cận ngữ liệu văn học mới trong đề tuyển sinh 10:\n1. Xác định đề tài, chủ đề và cảm hứng chủ đạo của văn bản.\n2. Với thơ: Bám sát hệ thống hình ảnh, từ láy, biện pháp tu từ, nhịp điệu và mạch cảm xúc.\n3. Với truyện: Bám sát tình huống truyện, diễn biến tâm lí, lời thoại, hành động nhân vật và điểm nhìn trần thuật.\n4. Luôn trích dẫn chính xác câu thơ/chi tiết văn bản làm điểm tựa cho lí lẽ."
-        },
-        {
-          id: "tv4",
-          category: "Kiến thức Tiếng Việt",
-          grade: "Lớp 6–9",
-          title: "Hệ thống các biện pháp tu từ và cách phân tích tác dụng ăn điểm tối đa",
-          summary: "So sánh, ẩn dụ, hoán dụ, nhân hóa, điệp ngữ, liệt kê, nói giảm nói tránh, câu hỏi tu từ.",
-          content: "Công thức trả lời câu hỏi về biện pháp tu từ:\n- Bước 1: Gọi đúng tên biện pháp tu từ và chỉ rõ từ ngữ/hình ảnh thể hiện.\n- Bước 2: Nêu tác dụng về hình thức nghệ thuật (tạo nhịp điệu, tăng sức gợi hình, gợi cảm, sinh động, hàm súc...).\n- Bước 3: Nêu tác dụng biểu đạt nội dung (nhấn mạnh phẩm chất, tình cảm của tác giả hoặc tư tưởng của văn bản)."
-        }
-      ],
-      readingExercises: [
-        {
-          id: "dh_ts10_01",
-          topic: "Văn bản truyện ngắn",
-          title: "Đề luyện đọc hiểu số 01: Ngọn đèn trên đèo núi Lạng Sơn",
-          genre: "Văn bản truyện ngắn (Ngữ liệu ngoài SGK)",
-          passage: "Mùa đông năm ấy, sương mù phủ trắng con dốc đá dẫn lên điểm trường vùng cao. Mới năm giờ sáng, căn bếp nhỏ của cô giáo trẻ đã đỏ lửa. Trên chiếc bàn gỗ mộc, ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án viết tay ngay ngắn. Ngoài hiên, tiếng guốc mộc lẹp kẹp của mấy đứa học trò người Tày, người Nùng đã vang lên lanh lảnh trong màn sương lạnh. Chúng đi bộ gần năm cây số đường rừng để kịp giờ học buổi sáng. Cô giáo vội mở cửa, đón lấy những bàn tay nhỏ bé đang tím tái vì gió rét, hơ ấm bên bếp than hồng rồi mới bắt đầu bài học đầu tiên về những con chữ gieo mầm hi vọng.",
-          questions: [
-            {
-              level: "Nhận biết",
-              q: "Xác định ngôi kể của đoạn trích trên.",
-              options: ["Ngôi thứ nhất", "Ngôi thứ ba", "Ngôi thứ hai", "Kết hợp ngôi thứ nhất và thứ hai"],
-              answer: 1,
-              explanation: "Người kể chuyện giấu mình, gọi nhân vật là 'cô giáo trẻ', 'mấy đứa học trò' nên đây là ngôi kể thứ ba."
-            },
-            {
-              level: "Thông hiểu",
-              q: "Hình ảnh 'ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án' mang ý nghĩa biểu tượng gì?",
-              options: [
-                "Chỉ sự thiếu thốn điện sinh hoạt ở vùng cao",
-                "Biểu tượng cho tâm huyết, tình yêu nghề và ánh sáng tri thức sưởi ấm vùng cao",
-                "Gợi tả khung cảnh buổi tối yên tĩnh",
-                "Thể hiện thói quen thức khuya của nhân vật"
-              ],
-              answer: 1,
-              explanation: "Ngọn đèn dầu tượng trưng cho ngọn lửa tâm huyết và ánh sáng tri thức mà người thầy mang tới cho học trò."
-            },
-            {
-              level: "Vận dụng",
-              q: "Thông điệp sâu sắc nhất rút ra từ đoạn trích trên là gì?",
-              options: [
-                "Cần đầu tư xây dựng đường giao thông miền núi",
-                "Trân trọng sự hi sinh thầm lặng của người thầy và nghị lực vượt khó vươn lên trong học tập",
-                "Mùa đông ở vùng cao rất khắc nghiệt",
-                "Học sinh nên đi học đúng giờ quy định"
-              ],
-              answer: 1,
-              explanation: "Đoạn trích ca ngợi tấm lòng tận tụy của người giáo viên vùng cao và tinh thần hiếu học vượt qua gian khó của học trò."
-            }
-          ]
-        },
-        {
-          id: "dh_ts10_02",
-          topic: "Văn bản nghị luận xã hội",
-          title: "Đề luyện đọc hiểu số 02: Sức mạnh của sự kiên trì",
-          genre: "Văn bản nghị luận xã hội",
-          passage: "Không có đỉnh núi nào tự thấp xuống để chào đón bước chân người lữ hành, chỉ có ý chí bền bỉ mới giúp con người chạm tới mây xanh. Trong hành trình trưởng thành, thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình. Những người thành công không phải là người chưa từng vấp ngã, mà là người biết đứng dậy sau mỗi lần trượt ngã với một bài học sâu sắc hơn. Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ.",
-          questions: [
-            {
-              level: "Nhận biết",
-              q: "Câu văn 'Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ' sử dụng biện pháp tu từ nào?",
-              options: ["So sánh", "Ẩn dụ", "Hoán dụ", "Nói quá"],
-              answer: 1,
-              explanation: "Tác giả gọi 'kiên trì' là 'chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ' -> Biện pháp ẩn dụ."
-            },
-            {
-              level: "Thông hiểu",
-              q: "Theo tác giả, thất bại có vai trò như thế nào trên hành trình trưởng thành?",
-              options: [
-                "Là dấu chấm hết cho mọi nỗ lực",
-                "Là trạm dừng chân để ta tự soi chiếu, điều chỉnh hướng đi và rút ra bài học",
-                "Là điều cần tuyệt đối né tránh bằng mọi giá",
-                "Là nguyên nhân khiến con người từ bỏ ước mơ"
-              ],
-              answer: 1,
-              explanation: "Văn bản nêu rõ: 'thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình'."
-            },
-            {
-              level: "Vận dụng",
-              q: "Cách ứng xử nào phù hợp nhất với tinh thần của đoạn trích khi học sinh lớp 9 gặp điểm số chưa như ý trong kì thi thử?",
-              options: [
-                "Chán nản, buông xuôi vì cho rằng mình không có năng khiếu",
-                "Bình tĩnh phân tích lỗi sai, điều chỉnh phương pháp ôn tập và kiên trì luyện tập từng ngày",
-                "Đổ lỗi cho đề thi quá khó",
-                "Học thuộc lòng máy móc các bài văn mẫu"
-              ],
-              answer: 1,
-              explanation: "Kiên trì gắn với việc tự điều chỉnh ('kiểm tra lại la bàn') để tiến bộ thực chất sau mỗi lần chưa thành công."
-            }
-          ]
-        }
-      ],
-      writingPrompts: [
-        {
-          id: "de_ts10_01",
-          title: "Đề 01 (NLXH): Viết đoạn văn (khoảng 200 chữ) trình bày suy nghĩ của em về ý nghĩa của tinh thần tự học đối với học sinh trong kỉ nguyên số.",
-          outline: "1. Mở đoạn: Dẫn dắt bối cảnh bùng nổ tri thức và khẳng định vai trò then chốt của tinh thần tự học.\n2. Giải thích: Tự học là chủ động tìm tòi, khám phá, chiếm lĩnh tri thức bằng nỗ lực của bản thân.\n3. Bàn luận ý nghĩa:\n   - Giúp nắm chắc kiến thức, biến tri thức nhân loại thành vốn sống riêng.\n   - Rèn tư duy độc lập, khả năng thích ứng trước công nghệ và AI.\n4. Dẫn chứng: Tấm gương tự học tiêu biểu (Chủ tịch Hồ Chí Minh, Mạc Đĩnh Chi...).\n5. Phản đề & Liên hệ: Phê phán lối học thụ động, ỷ lại AI làm bài hộ; rút ra hành động cụ thể.",
-          rubric: "Thang 10: Đảm bảo hình thức đoạn văn ~200 chữ, xác định đúng vấn đề (1.0đ); Triển khai lập luận sâu sắc (4.0đ); Dẫn chứng tiêu biểu, phân tích hợp lí (2.0đ); Bố cục mạch lạc (1.0đ); Diễn đạt chuẩn xác, không lỗi chính tả (1.0đ); Sáng tạo (1.0đ)."
-        },
-        {
-          id: "de_ts10_02",
-          title: "Đề 02 (NLVH): Viết bài văn nghị luận phân tích vẻ đẹp tình cảm gia đình và sức sống của kí ức quê hương trong một đoạn trích truyện/thơ hiện đại.",
-          outline: "I. Mở bài: Giới thiệu vấn đề nghị luận và khái quát giá trị tác phẩm/đoạn trích.\nII. Thân bài:\n   1. Khái quát hoàn cảnh, mạch cảm xúc hoặc tình huống truyện.\n   2. Phân tích biểu hiện của tình cảm gia đình qua chi tiết, hình ảnh, ngôn ngữ.\n   3. Phân tích sức sống bền bỉ của kí ức quê hương nâng đỡ tâm hồn con người.\n   4. Đánh giá đặc sắc nghệ thuật.\nIII. Kết bài: Khẳng định giá trị nhân văn và liên hệ tình cảm của bản thân.",
-          rubric: "Thang 10: Xác định đúng vấn đề (1.0đ); Phân tích sâu sắc nội dung và nghệ thuật (4.0đ); Khai thác dẫn chứng sát văn bản (2.0đ); Bố cục 3 phần cân đối (1.0đ); Diễn đạt giàu cảm xúc (1.0đ); Sáng tạo (1.0đ)."
-        },
-        {
-          id: "de_ts10_03",
-          title: "Đề 03 (NLXH - Đề mẫu kiểm thử): Viết đoạn văn (khoảng 200 chữ) bàn về giá trị của lòng biết ơn trong cuộc sống.",
-          outline: "1. Mở đoạn: Nêu vấn đề lòng biết ơn là nền tảng đạo đức tốt đẹp của con người.\n2. Giải thích: Lòng biết ơn là sự trân trọng, ghi nhớ công ơn và những điều tốt đẹp người khác dành cho mình.\n3. Bàn luận: Giúp con người sống nhân ái, gắn kết cộng đồng, có động lực sống xứng đáng.\n4. Dẫn chứng & Phản đề: Truyền thống 'Uống nước nhớ nguồn'; phê phán lối sống vô ơn, ích kỉ.\n5. Liên hệ bản thân: Biết ơn cha mẹ, thầy cô bằng hành động học tập chăm chỉ.",
-          rubric: "Thang 10: Xác định đúng vấn đề (1.0đ); Triển khai nội dung và lập luận (4.0đ); Dẫn chứng và phân tích (2.0đ); Bố cục và liên kết (1.0đ); Diễn đạt, chính tả, ngữ pháp (1.0đ); Sáng tạo (1.0đ)."
-        }
-      ],
-      sampleTestSubmission: {
-        promptId: "de_ts10_03",
-        essay: "Trong hành trình khôn lớn của mỗi con người, lòng biết ơn chính là ngọn nguồn nuôi dưỡng nhân cách và kết nối yêu thương giữa người với người. Lòng biết ơn là sự trân trọng, khắc ghi những công lao, sự giúp đỡ mà gia đình, thầy cô và xã hội đã dành cho ta. Khi biết sống tri ân, ta sẽ nhận ra mình không hề đơn độc: phía sau mỗi bước trưởng thành luôn có giọt mồ hôi thầm lặng của cha mẹ, sự tận tụy dìu dắt của thầy cô và sự sẻ chia của cộng đồng. Từ đó, con người biết sống khiêm nhường, nhân ái và có trách nhiệm hơn để đền đáp những ân tình ấy. Truyền thống \"Uống nước nhớ nguồn\" của dân tộc Việt Nam hay những ngày tri ân thầy cô, thương binh liệt sĩ chính là minh chứng đẹp đẽ cho đạo lí sống biết ơn bền vững qua bao thế hệ. Trái lại, lối sống vô ơn, thờ ơ trước sự hi sinh của người khác sẽ khiến tâm hồn trở nên khô cằn, ích kỉ. Là học sinh lớp 9 đang đứng trước ngưỡng cửa kì thi tuyển sinh vào lớp 10, em hiểu rằng cách thể hiện lòng biết ơn thiết thực nhất với cha mẹ và thầy cô chính là nỗ lực tự học, rèn luyện mỗi ngày để xứng đáng với niềm tin yêu mà mọi người gửi gắm."
-      },
-      arenaQuestions: [
-        { q: "Trong bài thơ 'Đồng chí' (Chính Hữu), hình ảnh nào kết tinh vẻ đẹp tình đồng chí giữa chiến trường giá rét?", options: ["Ánh trăng đầu súng", "Đầu súng trăng treo", "Giếng nước gốc đa", "Mảnh trăng cuối rừng"], answer: 1 },
-        { q: "Biện pháp tu từ nào gọi sự vật bằng tên sự vật khác có quan hệ gần gũi (như bộ phận – toàn thể)?", options: ["Ẩn dụ", "Hoán dụ", "So sánh", "Nhân hóa"], answer: 1 },
-        { q: "Thành phần biệt lập nào dùng để bộc lộ tâm lí, cảm xúc của người nói (như: ôi, chao ơi, trời ơi)?", options: ["Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp", "Thành phần phụ chú"], answer: 1 },
-        { q: "Trong Chương trình GDPT 2018 môn Ngữ văn, văn bản nghị luận xã hội yêu cầu cốt lõi điều gì?", options: ["Kể lại một kỉ niệm tuổi thơ", "Nêu rõ ý kiến, lí lẽ sắc bén và bằng chứng xác thực", "Miêu tả cảnh đẹp quê hương", "Tóm tắt cốt truyện dân gian"], answer: 1 },
-        { q: "Câu ghép có hai vế nối với nhau bằng cặp quan hệ từ 'Tuy ... nhưng ...' biểu thị quan hệ ý nghĩa gì?", options: ["Nguyên nhân – kết quả", "Điều kiện – kết quả", "Tương phản", "Tăng tiến"], answer: 2 },
-        { q: "Từ 'xuân' trong câu 'Mùa xuân là Tết trồng cây / Làm cho đất nước càng ngày càng xuân' có hiện tượng từ vựng nào?", options: ["Từ đồng âm", "Từ nhiều nghĩa (nghĩa gốc và nghĩa chuyển)", "Từ mượn", "Từ địa phương"], answer: 1 },
-        { q: "Khi trích dẫn trực tiếp một câu thơ vào bài văn nghị luận, ta cần đặt câu thơ trong dấu câu nào?", options: ["Dấu ngoặc đơn", "Dấu ngoặc kép", "Dấu chấm lửng", "Dấu gạch ngang"], answer: 1 },
-        { q: "Yếu tố nào KHÔNG thuộc đặc trưng cơ bản của văn bản truyện?", options: ["Cốt truyện", "Nhân vật", "Người kể chuyện", "Vần và nhịp thơ"], answer: 3 }
-      ],
-      mockExams: [
-        {
-          id: "thi_thu_ls_01",
-          title: "Đề thi thử vào lớp 10 THPT số 01 – Cấu trúc Sở GD&ĐT Lạng Sơn (120 phút)",
-          durationMinutes: 120,
-          part1: {
-            title: "PHẦN I. ĐỌC HIỂU (4,0 điểm)",
-            text: "Đọc đoạn trích sau và thực hiện các yêu cầu:\n\"Tuổi trẻ giống như một cơn mưa rào. Dù cho bạn từng bị cảm lạnh vì tắm mưa, bạn vẫn muốn được đắm mình trong cơn mưa ấy lần nữa. Bởi lẽ trong những năm tháng thanh xuân rực rỡ, điều đáng tiếc nhất không phải là thất bại, mà là chưa từng dũng cảm bắt đầu vì sợ vấp ngã. Mỗi thử thách đi qua đều để lại trên hành trang trưởng thành của ta một vết xước của trải nghiệm và một ánh sáng của bản lĩnh.\"",
-            tasks: [
-              "Câu 1 (1,0 điểm): Xác định phương thức biểu đạt chính và chỉ ra 01 phép liên kết câu được sử dụng trong đoạn trích.",
-              "Câu 2 (1,0 điểm): Theo tác giả, điều đáng tiếc nhất trong những năm tháng thanh xuân là gì?",
-              "Câu 3 (1,0 điểm): Phân tích tác dụng của biện pháp tu từ so sánh trong câu văn: 'Tuổi trẻ giống như một cơn mưa rào'.",
-              "Câu 4 (1,0 điểm): Em có đồng tình với quan điểm 'Mỗi thử thách đi qua đều để lại... một ánh sáng của bản lĩnh' không? Vì sao? (Trình bày khoảng 4–5 dòng)."
-            ]
-          },
-          part2: {
-            title: "PHẦN II. VIẾT (6,0 điểm)",
-            question1: "Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của em về sự cần thiết của lòng dũng cảm đối diện với thử thách ở tuổi học trò.",
-            question2: "Câu 2 (4,0 điểm): Viết bài văn nghị luận phân tích vẻ đẹp tâm hồn và khát vọng cống hiến của nhân vật thanh niên trong một tác phẩm văn học hiện đại Việt Nam mà em yêu thích."
-          }
-        }
-      ]
-    };
-
-    const STORAGE_KEY = "nv_ts10_langson_standalone_v3";
-    const DEFAULT_STATE = {
-      student: null,
-      points: 0,
-      readingExercises: [...window.APP_DATA.readingExercises],
-      prompts: [...window.APP_DATA.writingPrompts],
-      submissions: [],
-      arenaBest: 0,
-      readingCompleted: []
-    };
-
-    let state = loadState();
-    let uploadedImageBase64 = "";
-    let timerInterval = null;
-    let timerSeconds = 0;
-
-    function loadState() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (!saved) return { ...DEFAULT_STATE };
-        return {
-          ...DEFAULT_STATE,
-          ...saved,
-          readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
-          prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts]
-        };
-      } catch (e) {
-        return { ...DEFAULT_STATE };
-      }
-    }
-
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateHeaderAndStats();
-    }
-
-    function switchTab(tabId, btnEl) {
-      document.querySelectorAll(".section-panel").forEach(p => p.classList.remove("active"));
-      const target = document.getElementById(tabId);
-      if (target) target.classList.add("active");
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-      if (btnEl) {
-        btnEl.classList.add("active");
-      } else {
-        const idx = parseInt(tabId.replace("kv", ""), 10) - 1;
-        const btns = document.querySelectorAll(".nav-btn");
-        if (btns[idx]) btns[idx].classList.add("active");
-      }
-      if (tabId === "kv9") renderAchievements();
-      if (tabId === "kv10") {
-        renderManagePromptsLists();
-        renderTeacherSubmissions();
-      }
-      const nav = document.querySelector(".nav-bar");
-      if (nav) nav.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-
-    function openLoginModal() {
-      if (state.student) {
-        document.getElementById("stuName").value = state.student.name;
-        document.getElementById("stuClass").value = state.student.className;
-        document.getElementById("stuCode").value = state.student.code;
-      }
-      document.getElementById("loginModal").classList.add("open");
-    }
-    function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
-    function saveStudentLogin() {
-      const name = document.getElementById("stuName").value.trim();
-      const className = document.getElementById("stuClass").value.trim();
-      const code = document.getElementById("stuCode").value.trim();
-      if (!name || !className || !code) {
-        alert("Vui lòng nhập đầy đủ Họ tên, Lớp và Mã hồ sơ/Số báo danh.");
-        return;
-      }
-      state.student = { name, className, code };
-      saveState();
-      closeLoginModal();
-    }
-
-    function getRank(pts) {
-      if (pts >= 500) return "Trạng nguyên Ngữ văn";
-      if (pts >= 250) return "Bút vàng Chinh phục 10";
-      if (pts >= 100) return "Cây bút Triển vọng";
-      return "Tân binh Văn học";
-    }
-
-    function updateHeaderAndStats() {
-      const hdr = document.getElementById("studentHeaderInfo");
-      if (state.student) {
-        hdr.textContent = `${state.student.name} – Lớp ${state.student.className} (SBD: ${state.student.code})`;
-      } else {
-        hdr.textContent = "Khách học tập (Chưa đăng nhập HS)";
-      }
-      document.getElementById("hdrPoints").textContent = state.points;
-      document.getElementById("hdrRank").textContent = getRank(state.points);
-    }
-
-    function renderLibrary() {
-      const kw = document.getElementById("libSearch").value.toLowerCase();
-      const cat = document.getElementById("libCatFilter").value;
-      const list = document.getElementById("libraryList");
-      const items = window.APP_DATA.library.filter(item =>
-        (!cat || item.category === cat) &&
-        (item.title.toLowerCase().includes(kw) || item.summary.toLowerCase().includes(kw) || item.content.toLowerCase().includes(kw))
-      );
-      list.innerHTML = items.map(it => `
-        <div class="stage-card" style="background:#fff;">
-          <span class="stage-num">${it.category}</span>
-          <h3>${it.title}</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">${it.summary}</p>
-          <div style="font-size:0.88rem; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px;">${it.content}</div>
-          <button class="btn btn-primary btn-sm" onclick="askTutorFromLib('${it.title.replace(/'/g, "\\'")}')">🤖 Hỏi Gia sư AI về chuyên mục này</button>
-        </div>
-      `).join("") || "<p>Không tìm thấy tài liệu phù hợp.</p>";
-    }
-
-    function askTutorFromLib(title) {
-      document.getElementById("tutorContext").value = title;
-      switchTab("kv3");
-    }
-
-    function buildLocalPedagogicalTutorReply(question, context) {
-      const lower = question.toLowerCase();
-      if (lower.includes("viết hộ") || lower.includes("viết giúp") || lower.includes("làm hộ") || lower.includes("viết cho em")) {
-        return "🤖 Gia sư AI từ chối viết bài hộ theo nguyên tắc sư phạm để giúp em rèn kĩ năng tự diễn đạt nhé!\n\nThay vào đó, em hãy triển khai theo 4 bước gợi mở sau:\n1. Mở đoạn/Mở bài: Nêu trực tiếp vấn đề nghị luận bằng 1–2 câu ngắn gọn.\n2. Giải thích từ khóa: Trả lời câu hỏi 'Khái niệm này nghĩa là gì?'.\n3. Bàn luận & Dẫn chứng: Nêu 2 lí do vì sao vấn đề này quan trọng với học sinh lớp 9, kèm 1 dẫn chứng thực tế tiêu biểu.\n4. Phản đề & Bài học: Phê phán biểu hiện trái ngược và nêu 1 việc làm cụ thể của bản thân em.\n\nEm hãy thử viết nháp 3–4 câu mở đầu rồi gửi sang Xưởng viết văn nhé!";
-      }
-      return `💡 Gợi ý hướng dẫn tư duy từ Gia sư AI${context ? " (Chủ đề: " + context + ")" : ""}:\n\n` +
-        `• Bước 1 – Xác định trọng tâm câu hỏi: Em đang tìm hiểu về "${question}". Hãy gạch chân các từ khóa quan trọng trong đề bài.\n` +
-        `• Bước 2 – Hệ thống ý triển khai:\n` +
-        `  - Nếu là câu hỏi Đọc hiểu: Trả lời trực tiếp vào trọng tâm, trích dẫn từ ngữ/hình ảnh trong ngữ liệu rồi mới nêu tác dụng.\n` +
-        `  - Nếu là đoạn/bài Nghị luận: Đi theo trục Giải thích → Phân tích ý nghĩa → Dẫn chứng xác thực → Phản đề & Liên hệ bản thân.\n` +
-        `• Bước 3 – Kiểm tra lại: Đảm bảo diễn đạt mạch lạc, không mắc lỗi chính tả và liên kết chặt chẽ giữa các câu.`;
-    }
-
-    async function askAiTutor() {
-      const question = document.getElementById("tutorQuestion").value.trim();
-      const context = document.getElementById("tutorContext").value.trim();
-      const status = document.getElementById("tutorStatus");
-      const box = document.getElementById("tutorResponseBox");
-      if (!question) {
-        status.innerHTML = `<div class="error-box">Vui lòng nhập câu hỏi trước khi gửi.</div>`;
-        return;
-      }
-      const btn = document.getElementById("btnAskTutor");
-      btn.disabled = true;
-      status.innerHTML = `<div class="notice-box">⏳ Gia sư AI đang phân tích và xây dựng gợi ý sư phạm...</div>`;
-
-      const isLocalFile = window.location.protocol === "file:";
-      try {
-        if (isLocalFile) throw new Error("LOCAL_FILE_MODE");
-        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/ai-tutor", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ question, context })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "API_UNAVAILABLE");
-        status.innerHTML = "";
-        box.style.display = "block";
-        box.textContent = data.reply;
-      } catch (e) {
-        status.innerHTML = `<div class="notice-box">ℹ️ Đang chạy chế độ gợi mở sư phạm cục bộ trên máy tính.</div>`;
-        box.style.display = "block";
-        box.textContent = buildLocalPedagogicalTutorReply(question, context);
-      } finally {
-        state.points += 10;
-        saveState();
-        btn.disabled = false;
-      }
-    }
-
-    /* LỌC ĐỀ ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ */
-    function filterReadingByTopic() {
-      const chosenTopic = document.getElementById("readingTopicSelect").value;
-      const sel = document.getElementById("readingSelect");
-      const filtered = state.readingExercises
-        .map((ex, originalIndex) => ({ ...ex, originalIndex }))
-        .filter(ex => chosenTopic === "ALL" || (ex.topic || "Văn bản truyện ngắn") === chosenTopic);
-
-      if (!filtered.length) {
-        sel.innerHTML = `<option value="-1">(Chưa có đề nào trong thư mục chủ đề này)</option>`;
-        document.getElementById("readingMetaBadge").innerHTML = "";
-        document.getElementById("readingPassageBox").textContent = "Thư mục chủ đề này hiện chưa có đề luyện. Giáo viên có thể thêm đề mới tại Mục 10 (Góc giáo viên).";
-        document.getElementById("readingQuestionsBox").innerHTML = "";
-        document.getElementById("readingResultBox").innerHTML = "";
-        return;
-      }
-
-      sel.innerHTML = filtered.map(ex => `<option value="${ex.originalIndex}">${ex.title.normalize("NFC")}</option>`).join("");
-      renderReadingExercise();
-    }
-
-    function initReadingSelect() {
-      filterReadingByTopic();
-    }
-
-    function renderReadingExercise() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10);
-      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
-      const ex = state.readingExercises[idx];
-      document.getElementById("readingMetaBadge").innerHTML = `<span class="stage-num">📁 Thư mục: ${(ex.topic || ex.genre || "").normalize("NFC")}</span>`;
-      document.getElementById("readingPassageBox").textContent = (ex.passage || "").normalize("NFC");
-      document.getElementById("readingResultBox").innerHTML = "";
-      document.getElementById("readingQuestionsBox").innerHTML = ex.questions.map((q, qi) => `
-        <div class="card" style="background:#f8fafc; padding:14px;">
-          <span class="stage-num">Mức độ: ${q.level}</span>
-          <p style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${(q.q || "").normalize("NFC")}</p>
-          ${q.options.map((opt, oi) => `
-            <label style="display:block; font-weight:400; margin:5px 0; cursor:pointer;">
-              <input type="radio" name="rq_${qi}" value="${oi}" style="width:auto; margin-right:8px;" /> ${(opt || "").normalize("NFC")}
-            </label>
-          `).join("")}
-        </div>
-      `).join("");
-    }
-
-    function submitReading() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10);
-      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
-      const ex = state.readingExercises[idx];
-      let correct = 0;
-      const details = ex.questions.map((q, qi) => {
-        const checked = document.querySelector(`input[name="rq_${qi}"]:checked`);
-        const val = checked ? parseInt(checked.value, 10) : -1;
-        const ok = val === q.answer;
-        if (ok) correct++;
-        return `<div class="${ok ? 'success-box' : 'error-box'}">
-          <strong>Câu ${qi + 1} (${q.level}):</strong> ${ok ? "Chính xác!" : "Chưa chính xác."} Đáp án đúng: <em>${q.options[q.answer]}</em>.<br/>
-          <span>💡 Giải thích: ${q.explanation}</span>
-        </div>`;
-      }).join("");
-
-      const earned = correct * 15;
-      state.points += earned;
-      if (!state.readingCompleted.includes(ex.id)) state.readingCompleted.push(ex.id);
-      saveState();
-      document.getElementById("readingResultBox").innerHTML = `
-        <div class="notice-box"><strong>Kết quả: Đúng ${correct}/${ex.questions.length} câu (+${earned} điểm thưởng)</strong></div>
-        ${details}
-      `;
-    }
-
-    function parseTeacherReadingQuestion(rawStr, levelName) {
-      const parts = rawStr.split("|").map(s => s.trim()).filter(Boolean);
-      const qText = parts[0] || `Câu hỏi mức độ ${levelName}`;
-      const rawOpts = parts.slice(1);
-      let answerIdx = 0;
-      const cleanOpts = (rawOpts.length ? rawOpts : ["Phương án A", "Phương án B", "Phương án C", "Phương án D"]).map((opt, i) => {
-        if (opt.startsWith("*")) {
-          answerIdx = i;
-          return opt.slice(1).trim();
-        }
-        return opt;
-      });
-      return {
-        level: levelName,
-        q: qText,
-        options: cleanOpts,
-        answer: answerIdx,
-        explanation: `Đáp án chính xác theo hướng dẫn chấm của giáo viên là: "${cleanOpts[answerIdx]}".`
-      };
-    }
-
-    function addNewReadingByTeacher() {
-      const topic = document.getElementById("newReadingTopic").value;
-      const title = document.getElementById("newReadingTitle").value.trim();
-      const passage = document.getElementById("newReadingPassage").value.trim();
-      const q1Raw = document.getElementById("newReadingQ1").value.trim();
-      const q2Raw = document.getElementById("newReadingQ2").value.trim();
-      const q3Raw = document.getElementById("newReadingQ3").value.trim();
-
-      if (!title || !passage) {
-        alert("Vui lòng nhập đầy đủ Tiêu đề đề và Ngữ liệu văn bản đọc hiểu.");
-        return;
-      }
-
-      const newExercise = {
-        id: "dh_gv_" + Date.now(),
-        topic,
-        title,
-        genre: `${topic} (Ngữ liệu ngoài SGK)`,
-        passage,
-        questions: [
-          parseTeacherReadingQuestion(q1Raw || "Xác định phương thức biểu đạt chính của đoạn trích trên. | *Tự sự | Biểu cảm | Nghị luận | Thuyết minh", "Nhận biết"),
-          parseTeacherReadingQuestion(q2Raw || "Nêu nội dung chính của đoạn trích trên. | Phương án A | *Phương án B | Phương án C | Phương án D", "Thông hiểu"),
-          parseTeacherReadingQuestion(q3Raw || "Thông điệp ý nghĩa nhất rút ra từ văn bản là gì? | Phương án A | Phương án B | *Phương án C | Phương án D", "Vận dụng")
-        ]
-      };
-
-      state.readingExercises.unshift(newExercise);
-      saveState();
-
-      document.getElementById("readingTopicSelect").value = topic;
-      filterReadingByTopic();
-      renderManagePromptsLists();
-
-      document.getElementById("newReadingTitle").value = "";
-      document.getElementById("newReadingPassage").value = "";
-      document.getElementById("newReadingQ1").value = "";
-      document.getElementById("newReadingQ2").value = "";
-      document.getElementById("newReadingQ3").value = "";
-      alert(`Đã lưu đề mới vào thư mục "${topic}" và đồng bộ sang Phòng luyện Đọc hiểu!`);
-    }
-
-    function syncPromptsToDropdowns() {
-      const wSel = document.getElementById("workshopPromptSelect");
-      const gSel = document.getElementById("graderPromptSelect");
-      if (!state.prompts.length) {
-        wSel.innerHTML = `<option value="-1">(Chưa có đề luyện viết nào)</option>`;
-        gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>`;
-        document.getElementById("workshopOutlineBox").textContent = "Chưa có đề luyện viết. Giáo viên có thể thêm đề tại Mục 10 (Góc giáo viên).";
-        return;
-      }
-      const opts = state.prompts.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
-      wSel.innerHTML = opts;
-      gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>` + opts;
-      syncWorkshopPrompt();
-    }
-
-    function syncWorkshopPrompt() {
-      const idx = parseInt(document.getElementById("workshopPromptSelect").value, 10) || 0;
-      const p = state.prompts[idx];
-      if (p) document.getElementById("workshopOutlineBox").textContent = p.outline;
-    }
-
-    function updateWordStats() {
-      const txt = document.getElementById("workshopEditor").value.trim();
-      const words = txt ? txt.split(/\s+/).length : 0;
-      const sentences = txt ? txt.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
-      document.getElementById("wordCount").textContent = words;
-      document.getElementById("sentenceCount").textContent = sentences;
-    }
-
-    function toggleTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      } else {
-        timerInterval = setInterval(() => {
-          timerSeconds++;
-          const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
-          const s = String(timerSeconds % 60).padStart(2, "0");
-          document.getElementById("timerDisplay").textContent = `${m}:${s}`;
-        }, 1000);
-      }
-    }
-    function resetTimer() {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerSeconds = 0;
-      document.getElementById("timerDisplay").textContent = "00:00";
-    }
-
-    function sendWorkshopToAiGrader() {
-      const idx = parseInt(document.getElementById("workshopPromptSelect").value, 10) || 0;
-      const p = state.prompts[idx];
-      const essay = document.getElementById("workshopEditor").value;
-      if (p) {
-        document.getElementById("graderPromptSelect").value = String(idx);
-        document.getElementById("graderPromptTitle").value = p.title;
-        document.getElementById("graderRubric").value = p.rubric;
-      }
-      document.getElementById("graderEssayText").value = essay;
-      switchTab("kv6");
-    }
-
-    function fillGraderFromSelect() {
-      const val = document.getElementById("graderPromptSelect").value;
-      if (val === "") return;
-      const p = state.prompts[parseInt(val, 10)];
-      if (p) {
-        document.getElementById("graderPromptTitle").value = p.title;
-        document.getElementById("graderRubric").value = p.rubric;
-      }
-    }
-
-    function handleFileUpload(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const info = document.getElementById("uploadPreviewInfo");
-      const img = document.getElementById("handwritingPreview");
-      uploadedImageBase64 = "";
-      img.style.display = "none";
-
-      if (file.type.startsWith("image/")) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          uploadedImageBase64 = reader.result;
-          img.src = uploadedImageBase64;
-          img.style.display = "block";
-          info.textContent = `Đã tải ảnh bài làm: ${file.name}. AI sẽ trực tiếp đọc chữ viết từ ảnh này.`;
-        };
-        reader.readAsDataURL(file);
-      } else if (file.name.endsWith(".txt")) {
-        const reader = new FileReader();
-        reader.onload = () => {
-          document.getElementById("graderEssayText").value = reader.result;
-          info.textContent = `Đã đọc nội dung từ tệp văn bản: ${file.name}`;
-        };
-        reader.readAsText(file, "UTF-8");
-      } else {
-        info.textContent = `Đã chọn tệp ${file.name}. Với tệp Word/PDF, cô/em có thể sao chép nội dung dán vào khung bên trái hoặc chụp ảnh trang bài làm.`;
-      }
-    }
-
-    function loadSampleForTesting() {
-      const sample = window.APP_DATA.sampleTestSubmission;
-      const p = state.prompts.find(x => x.id === sample.promptId) || state.prompts[0] || { title: "Bàn về giá trị của lòng biết ơn trong cuộc sống.", rubric: "Thang điểm 10." };
-      document.getElementById("graderPromptTitle").value = p.title;
-      document.getElementById("graderRubric").value = p.rubric;
-      document.getElementById("graderEssayText").value = sample.essay;
-      document.getElementById("graderStatusBox").innerHTML = `<div class="notice-box">🧪 Đã nạp đề mẫu &amp; bài viết mẫu. Nhấn nút chấm điểm bên dưới để kiểm thử.</div>`;
-    }
-
-    function evaluateEssayLocally(promptTitle, essayText) {
-      const words = essayText ? essayText.trim().split(/\s+/).length : 120;
-      const sentences = essayText ? essayText.split(/[.!?]+/).filter(s => s.trim().length > 0) : [];
-      const isParagraph = promptTitle.toLowerCase().includes("đoạn văn");
-      const hasEvidence = /minh chứng|dẫn chứng|truyền thống|tấm gương|nhân vật|chủ tịch|bác hồ|uống nước nhớ nguồn/i.test(essayText);
-      const hasCounter = /trái lại|ngược lại|phê phán|vô ơn|thụ động|ích kỉ/i.test(essayText);
-
-      const s1 = 1.0;
-      const s2 = words >= 130 ? 3.5 : 2.5;
-      const s3 = hasEvidence ? 1.75 : 1.0;
-      const s4 = sentences.length >= 5 ? 1.0 : 0.75;
-      const s5 = 0.75;
-      const s6 = hasCounter ? 0.75 : 0.5;
-      const total = Math.round((s1 + s2 + s3 + s4 + s5 + s6) * 4) / 4;
-
-      const sampleQuote = sentences.length > 1 ? sentences[1].trim() : (essayText.slice(0, 90) || "Bài nộp qua ảnh chụp");
-      return {
-        detected_type: isParagraph ? "Đoạn văn Nghị luận xã hội (~200 chữ)" : "Bài văn Nghị luận Ngữ văn THCS",
-        clarification_notice: "Đang chạy chế độ đánh giá Rubric cục bộ trên máy tính.",
-        total_score: total,
-        max_score: 10,
-        criteria_scores: [
-          { name: "Xác định đúng vấn đề nghị luận", score: s1, max: 1.0, reason: "Nêu trúng trọng tâm yêu cầu đề bài ngay phần mở đầu." },
-          { name: "Triển khai nội dung và lập luận", score: s2, max: 4.0, reason: `Bài viết đạt ${words} từ, hệ thống ý rõ ràng, bám sát yêu cầu cần đạt.` },
-          { name: "Dẫn chứng và phân tích", score: s3, max: 2.0, reason: hasEvidence ? "Có đưa dẫn chứng phù hợp để làm sáng tỏ lí lẽ." : "Cần bổ sung dẫn chứng thực tế tiêu biểu hơn." },
-          { name: "Bố cục và liên kết", score: s4, max: 1.0, reason: "Các câu văn có sự liên kết mạch lạc." },
-          { name: "Diễn đạt, chính tả, ngữ pháp", score: s5, max: 1.0, reason: "Diễn đạt rõ ý, chuẩn ngữ pháp tiếng Việt." },
-          { name: "Sáng tạo & Dấu ấn cá nhân", score: s6, max: 1.0, reason: hasCounter ? "Có ý phản đề và liên hệ bản thân chân thành." : "Có thể mở rộng góc nhìn liên hệ sâu sắc hơn." }
-        ],
-        strengths: [
-          "Xác định đúng dạng bài và bám sát vấn đề nghị luận.",
-          "Lập luận rõ ràng, có ý thức liên hệ thực tiễn học sinh lớp 9."
-        ],
-        limitations: [
-          hasEvidence ? "Phần phân tích dẫn chứng có thể đào sâu thêm để tăng sức thuyết phục." : "Thiếu dẫn chứng cụ thể, tiêu biểu minh họa cho luận điểm.",
-          "Một số câu văn có thể trau chuốt thêm từ ngữ giàu hình ảnh, biểu cảm."
-        ],
-        revisions: [
-          {
-            original_quote: sampleQuote,
-            why_fix: "Có thể bổ sung thêm từ ngữ liên kết hoặc hình ảnh so sánh để câu văn giàu sức gợi hơn.",
-            improved_suggestion: sampleQuote + " – đó chính là nền tảng bền vững giúp mỗi người vững vàng tiến bước."
-          }
-        ],
-        development_direction: "Nên đào sâu phân tích tác động của vấn đề đối với thế hệ trẻ hiện nay và nêu 1–2 hành động cụ thể của bản thân.",
-        teacher_like_advice: "Em đã nắm chắc bố cục đoạn/bài văn nghị luận. Hãy chú ý rèn thêm cách chọn dẫn chứng ngắn gọn, đắt giá để đạt điểm tối đa trong kì thi vào lớp 10!"
-      };
-    }
-
-    async function runAiGrading() {
-      const promptTitle = document.getElementById("graderPromptTitle").value.trim();
-      const rubric = document.getElementById("graderRubric").value.trim();
-      const essayText = document.getElementById("graderEssayText").value.trim();
-      const statusBox = document.getElementById("graderStatusBox");
-      const resultContainer = document.getElementById("graderResultContainer");
-
-      if (!promptTitle) {
-        statusBox.innerHTML = `<div class="error-box">Vui lòng nhập hoặc chọn đề bài trước khi chấm.</div>`;
-        return;
-      }
-      if (!essayText && !uploadedImageBase64) {
-        statusBox.innerHTML = `<div class="error-box">Vui lòng nhập bài làm hoặc tải ảnh chụp bài viết lên.</div>`;
-        return;
-      }
-
-      const btn = document.getElementById("btnRunAiGrade");
-      btn.disabled = true;
-      statusBox.innerHTML = `<div class="notice-box">⏳ Hệ thống đang phân tích bài làm và đối chiếu từng tiêu chí Rubric...</div>`;
-      resultContainer.innerHTML = "";
-
-      let r = null;
-      const isLocalFile = window.location.protocol === "file:";
-      try {
-        if (isLocalFile) throw new Error("LOCAL_FILE");
-        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/grade-essay", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            gradeLevel: state.student ? state.student.className : "Lớp 9 - Ôn thi vào 10",
-            promptTitle,
-            rubric,
-            maxScore: 10,
-            essayText,
-            imageBase64: uploadedImageBase64
-          })
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "API_ERROR");
-        r = data.result;
-        statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
-      } catch (err) {
-        r = evaluateEssayLocally(promptTitle, essayText);
-        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn! Kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
-      }
-
-      state.points += 30;
-      state.submissions.unshift({
-        id: "SUB_" + Date.now(),
-        date: new Date().toLocaleString("vi-VN"),
-        studentName: state.student ? state.student.name : "Học sinh tự do",
-        className: state.student ? state.student.className : "9",
-        studentCode: state.student ? state.student.code : "N/A",
-        promptTitle,
-        essayText: essayText || "[Bài nộp qua ảnh chụp chữ viết]",
-        aiScore: r.total_score,
-        teacherScore: r.total_score,
-        status: "Chờ GV xác nhận",
-        aiFeedback: r
-      });
-      saveState();
-      renderAiFeedbackCard(r, resultContainer);
-      btn.disabled = false;
-    }
-
-    function renderAiFeedbackCard(r, container) {
-      const criteriaRows = (r.criteria_scores || []).map(c => `
-        <tr>
-          <td><strong>${c.name}</strong></td>
-          <td><strong>${c.score} / ${c.max}</strong></td>
-          <td>${c.reason}</td>
-        </tr>
-      `).join("");
-
-      const revisionHtml = (r.revisions || []).map(rev => `
-        <div class="notice-box" style="background:#fffaf0; border-left-color:#dd6b20;">
-          <div><strong>📌 Câu/đoạn cần sửa:</strong> “${rev.original_quote}”</div>
-          <div><strong>🔍 Lí do cần sửa:</strong> ${rev.why_fix}</div>
-          <div><strong>✨ Gợi ý nâng cấp hay hơn:</strong> <em>“${rev.improved_suggestion}”</em></div>
-        </div>
-      `).join("");
-
-      container.innerHTML = `
-        <div class="card" style="border:2px solid #cbd5e0;">
-          ${r.clarification_notice ? `<div class="notice-box">ℹ️ ${r.clarification_notice}</div>` : ""}
-          <div class="score-hero">
-            <div class="score-circle">${r.total_score}<span>/ ${r.max_score || 10} điểm</span></div>
-            <div>
-              <span class="stage-num">Dạng bài nhận diện: ${r.detected_type || "Ngữ văn THCS"}</span>
-              <h3 style="margin:4px 0;">Kết quả đánh giá tham khảo từ AI</h3>
-              <p style="font-size:0.88rem; color:var(--text-muted);">Điểm chính thức sẽ được nhóm giáo viên Ngữ văn kiểm tra và xác nhận trong Góc giáo viên.</p>
-            </div>
-          </div>
-
-          <h3>1. Bảng điểm thành phần theo tiêu chí</h3>
-          <table>
-            <thead><tr><th>Tiêu chí đánh giá</th><th>Điểm</th><th>Cơ sở chấm điểm</th></tr></thead>
-            <tbody>${criteriaRows}</tbody>
-          </table>
-
-          <div class="grid-2">
-            <div class="success-box">
-              <strong>🌟 Ưu điểm nổi bật:</strong>
-              <ul style="margin-left:18px; margin-top:6px;">${(r.strengths || []).map(s => `<li>${s}</li>`).join("")}</ul>
-            </div>
-            <div class="error-box">
-              <strong>⚠️ Hạn chế cần khắc phục:</strong>
-              <ul style="margin-left:18px; margin-top:6px;">${(r.limitations || []).map(l => `<li>${l}</li>`).join("")}</ul>
-            </div>
-          </div>
-
-          <h3>2. Trích dẫn &amp; Đề xuất nâng cấp diễn đạt</h3>
-          ${revisionHtml}
-
-          <h3>3. Hướng phát triển bài viết &amp; Lời khuyên sư phạm</h3>
-          <div class="notice-box">
-            <p><strong>🚀 Hướng mở rộng chiều sâu:</strong> ${r.development_direction || ""}</p>
-            <p style="margin-top:6px;"><strong>💬 Lời khuyên dành cho em:</strong> ${r.teacher_like_advice || ""}</p>
-          </div>
-        </div>
-      `;
-    }
-
-    let arenaIdx = 0, arenaScore = 0, arenaCombo = 0, arenaTimeLeft = 15, arenaTimerId = null;
-
-    function startArena() {
-      arenaIdx = 0; arenaScore = 0; arenaCombo = 0;
-      document.getElementById("arenaScore").textContent = "0";
-      document.getElementById("arenaCombo").textContent = "0";
-      showArenaQuestion();
-    }
-
-    function showArenaQuestion() {
-      clearInterval(arenaTimerId);
-      const list = window.APP_DATA.arenaQuestions;
-      if (arenaIdx >= list.length) {
-        state.points += arenaScore;
-        if (arenaScore > state.arenaBest) state.arenaBest = arenaScore;
-        saveState();
-        document.getElementById("arenaArea").innerHTML = `
-          <div class="success-box">
-            <h3>🎉 Hoàn thành Đấu trường tri thức!</h3>
-            <p>Tổng điểm đạt được: <strong>${arenaScore} điểm</strong> (Đã cộng vào Bảng thành tích).</p>
-          </div>
-          <button class="btn btn-primary" onclick="startArena()">Chơi lại vòng mới</button>
-        `;
-        return;
-      }
-
-      arenaTimeLeft = 15;
-      document.getElementById("arenaTimer").textContent = arenaTimeLeft;
-      const item = list[arenaIdx];
-      document.getElementById("arenaArea").innerHTML = `
-        <div class="stage-card">
-          <span class="stage-num">Câu ${arenaIdx + 1} / ${list.length}</span>
-          <h3 style="margin:8px 0;">${item.q}</h3>
-          <div class="grid-2" style="margin-top:10px;">
-            ${item.options.map((opt, i) => `<button class="btn btn-secondary" style="justify-content:flex-start; text-align:left;" onclick="answerArena(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join("")}
-          </div>
-        </div>
-      `;
-
-      arenaTimerId = setInterval(() => {
-        arenaTimeLeft--;
-        document.getElementById("arenaTimer").textContent = arenaTimeLeft;
-        if (arenaTimeLeft <= 0) {
-          clearInterval(arenaTimerId);
-          arenaCombo = 0;
-          document.getElementById("arenaCombo").textContent = "0";
-          arenaIdx++;
-          showArenaQuestion();
-        }
-      }, 1000);
-    }
-
-    function answerArena(choice) {
-      clearInterval(arenaTimerId);
-      const item = window.APP_DATA.arenaQuestions[arenaIdx];
-      if (choice === item.answer) {
-        arenaCombo++;
-        arenaScore += 10 + arenaCombo * 2;
-      } else {
-        arenaCombo = 0;
-      }
-      document.getElementById("arenaCombo").textContent = arenaCombo;
-      document.getElementById("arenaScore").textContent = arenaScore;
-      arenaIdx++;
-      showArenaQuestion();
-    }
-
-    function renderMockExams() {
-      const ex = window.APP_DATA.mockExams[0];
-      document.getElementById("mockExamContainer").innerHTML = `
-        <div class="stage-card">
-          <span class="stage-num">Thời gian làm bài: ${ex.durationMinutes} phút</span>
-          <h3>${ex.title}</h3>
-          <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${ex.part1.title}</strong>\n${ex.part1.text}\n\n${ex.part1.tasks.join("\n")}
-          </div>
-          <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${ex.part2.title}</strong>\n${ex.part2.question1}\n\n${ex.part2.question2}
-          </div>
-          <label for="mockAnswerBox">Bài làm thi thử của em:</label>
-          <textarea id="mockAnswerBox" rows="10" placeholder="Trình bày bài làm thi thử của em tại đây..."></textarea>
-          <button class="btn btn-primary" onclick="sendMockToAi()">📤 Gửi bài thi thử sang AI đánh giá</button>
-        </div>
-      `;
-    }
-
-    function sendMockToAi() {
-      const ex = window.APP_DATA.mockExams[0];
-      document.getElementById("graderPromptTitle").value = ex.part2.question1 + " / " + ex.part2.question2;
-      document.getElementById("graderEssayText").value = document.getElementById("mockAnswerBox").value;
-      switchTab("kv6");
-    }
-
-    function renderAchievements() {
-      document.getElementById("statTotalPoints").textContent = state.points;
-      document.getElementById("statRankTitle").textContent = getRank(state.points);
-      document.getElementById("statEssayCount").textContent = state.submissions.length;
-
-      const chart = document.getElementById("progressBarChart");
-      const recent = [...state.submissions].slice(0, 8).reverse();
-      if (!recent.length) {
-        chart.innerHTML = `<p style="color:var(--text-muted); margin:auto;">Chưa có dữ liệu điểm bài viết. Hãy nộp bài tại mục AI đánh giá bài viết để vẽ biểu đồ tiến bộ!</p>`;
-      } else {
-        chart.innerHTML = recent.map((s, i) => {
-          const score = Number(s.teacherScore || s.aiScore || 0);
-          const pct = Math.min(100, Math.max(10, score * 10));
-          return `
-            <div class="bar-col">
-              <strong style="font-size:0.82rem; margin-bottom:4px;">${score}đ</strong>
-              <div class="bar-fill" style="height:${pct}%;"></div>
-              <span style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Lần ${i + 1}</span>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const badges = [
-        { icon: "🌱", name: "Khởi hành Tri thức", desc: "Đăng nhập hoặc đạt 10 điểm đầu tiên", unlocked: state.points >= 10 },
-        { icon: "📖", name: "Chuyên gia Đọc hiểu", desc: "Hoàn thành bài luyện đọc hiểu", unlocked: state.readingCompleted.length >= 1 },
-        { icon: "✍️", name: "Cây bút Chăm chỉ", desc: "Có ít nhất 1 bài viết được AI chấm", unlocked: state.submissions.length >= 1 },
-        { icon: "⚡", name: "Chiến thần Tốc độ", desc: "Đạt từ 50 điểm tại Đấu trường tri thức", unlocked: state.arenaBest >= 50 }
-      ];
-      document.getElementById("badgesGrid").innerHTML = badges.map(b => `
-        <div class="stage-card" style="opacity:${b.unlocked ? 1 : 0.45}; text-align:center;">
-          <div style="font-size:2rem;">${b.icon}</div>
-          <h3 style="margin:6px 0;">${b.name}</h3>
-          <p style="font-size:0.82rem;">${b.desc}</p>
-          <span class="stage-num" style="margin-top:8px;">${b.unlocked ? "Đã mở khóa" : "Chưa mở khóa"}</span>
-        </div>
-      `).join("");
-    }
-
-    function unlockTeacherPanel() {
-      const pin = document.getElementById("teacherPinInput").value.trim();
-      if (pin === "201810") {
-        document.getElementById("teacherLockCard").style.display = "none";
-        document.getElementById("teacherDashboard").style.display = "block";
-        renderManagePromptsLists();
-        renderTeacherSubmissions();
-      } else {
-        document.getElementById("teacherPinError").innerHTML = `<div class="error-box">Mã PIN chưa chính xác.</div>`;
-      }
-    }
-
-    function addNewPromptByTeacher() {
-      const title = document.getElementById("newPromptTitle").value.trim();
-      const outline = document.getElementById("newPromptOutline").value.trim();
-      const rubric = document.getElementById("newPromptRubric").value.trim();
-      if (!title) { alert("Vui lòng nhập nội dung đề bài mới."); return; }
-      state.prompts.unshift({
-        id: "gv_" + Date.now(),
-        title,
-        outline: outline || "1. Mở bài/Mở đoạn\n2. Thân bài/Thân đoạn\n3. Kết bài/Kết đoạn",
-        rubric: rubric || "Thang điểm 10 theo chuẩn Ngữ văn THCS."
-      });
-      saveState();
-      syncPromptsToDropdowns();
-      renderManagePromptsLists();
-      document.getElementById("newPromptTitle").value = "";
-      document.getElementById("newPromptOutline").value = "";
-      document.getElementById("newPromptRubric").value = "";
-      alert("Đã thêm đề mới và đồng bộ trực tiếp sang Xưởng viết văn của học sinh!");
-    }
-
-    /* QUẢN LÝ & XÓA ĐỀ ĐÃ TẠO */
-    function renderManagePromptsLists() {
-      const rBody = document.getElementById("manageReadingListBody");
-      const wBody = document.getElementById("manageWritingListBody");
-      if (!rBody || !wBody) return;
-
-      if (!state.readingExercises.length) {
-        rBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề đọc hiểu nào trong danh sách.</td></tr>`;
-      } else {
-        rBody.innerHTML = state.readingExercises.map((ex, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><span class="stage-num">${ex.topic || "Văn bản truyện ngắn"}</span></td>
-            <td><strong>${ex.title}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteReadingExercise(${idx})">🗑️ Xóa đề</button></td>
-          </tr>
-        `).join("");
-      }
-
-      if (!state.prompts.length) {
-        wBody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Chưa có đề luyện viết nào trong danh sách.</td></tr>`;
-      } else {
-        wBody.innerHTML = state.prompts.map((p, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${p.title}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteWritingPrompt(${idx})">🗑️ Xóa đề</button></td>
-          </tr>
-        `).join("");
-      }
-    }
-
-    function deleteReadingExercise(idx) {
-      const item = state.readingExercises[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa đề đọc hiểu:\n"${item.title}" không?`)) return;
-      state.readingExercises.splice(idx, 1);
-      saveState();
-      filterReadingByTopic();
-      renderManagePromptsLists();
-    }
-
-    function deleteWritingPrompt(idx) {
-      const item = state.prompts[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa đề luyện viết:\n"${item.title}" không?`)) return;
-      state.prompts.splice(idx, 1);
-      saveState();
-      syncPromptsToDropdowns();
-      renderManagePromptsLists();
-    }
-
-    function resetAllPromptsToDefault() {
-      if (!confirm("Khôi phục lại toàn bộ danh sách đề Đọc hiểu và Luyện viết gốc ban đầu?")) return;
-      state.readingExercises = [...window.APP_DATA.readingExercises];
-      state.prompts = [...window.APP_DATA.writingPrompts];
-      saveState();
-      filterReadingByTopic();
-      syncPromptsToDropdowns();
-      renderManagePromptsLists();
-      alert("Đã khôi phục toàn bộ đề gốc mặc định!");
-    }
-
-    function renderTeacherSubmissions() {
-      const tbody = document.getElementById("teacherSubmissionsBody");
-      if (!state.submissions.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = state.submissions.map((s, idx) => `
-        <tr>
-          <td><strong>${s.studentName}</strong><br/><small>${s.date}</small></td>
-          <td>${s.className} / ${s.studentCode}</td>
-          <td>${s.promptTitle}</td>
-          <td>${s.aiScore}</td>
-          <td><input type="number" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:78px; margin:0;" onchange="updateTeacherScore(${idx}, this.value)" /></td>
-          <td><span class="stage-num">${s.status}</span></td>
-          <td><button class="btn btn-success btn-sm" onclick="confirmSubmission(${idx})">✔ Xác nhận điểm</button></td>
-        </tr>
-      `).join("");
-    }
-
-    function updateTeacherScore(idx, val) {
-      state.submissions[idx].teacherScore = parseFloat(val);
-      saveState();
-    }
-
-    function confirmSubmission(idx) {
-      state.submissions[idx].status = "GV đã xác nhận";
-      saveState();
-      renderTeacherSubmissions();
-    }
-
-    function exportCsvReport() {
-      const rows = [["Ho ten", "Lop", "Ma ho so/SBD", "Thoi gian", "De bai", "Diem AI", "Diem GV xac nhan", "Trang thai"]];
-      state.submissions.forEach(s => {
-        rows.push([s.studentName, s.className, s.studentCode, s.date, `"${s.promptTitle.replace(/"/g, '""')}"`, s.aiScore, s.teacherScore, s.status]);
-      });
-      const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "Bao_cao_on_thi_Ngu_van_10.csv";
-      a.click();
-    }
-
-    function exportHtmlSnapshot() {
-      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "index.html";
-      a.click();
-    }
-
-    updateHeaderAndStats();
-    renderLibrary();
-    initReadingSelect();
-    syncPromptsToDropdowns();
-    renderMockExams();
-  </script>
-</body>
-</html>
+              <label for="
