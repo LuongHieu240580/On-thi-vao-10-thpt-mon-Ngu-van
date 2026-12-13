@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hành trình khám phá tri thức – Nền tảng học tập tương tác Ngữ văn ôn thi vào lớp 10</title>
+  <title>Hành trình khám phá tri thức – Nền tảng học tập tương tác Ngữ văn ôn thi vào lớp 10 THPT</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --primary-purple: #5b3cc4;
@@ -18,6 +20,7 @@
       --radius: 16px;
       --shadow: 0 10px 25px rgba(31, 45, 61, 0.08);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -26,207 +29,225 @@
       line-height: 1.6;
     }
 
-    /* TRANG BÌA (HERO COVER) */
+    /* FULL-BLEED COVER BANNER (NO CROPPING) */
     .cover-wrapper {
+      width: 100%;
       background: var(--gradient-hero);
-      color: #fff;
-      padding: 28px 20px 36px;
-      text-align: center;
+      color: #ffffff;
       position: relative;
       overflow: hidden;
+      padding: 0 0 24px 0;
     }
     .cover-top-pill {
-      display: inline-block;
-      background: rgba(255,255,255,0.16);
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      margin-bottom: 16px;
+      max-width: 720px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #e6f4f1 100%);
+      color: #1e3a5f;
+      text-align: center;
+      font-weight: 800;
+      font-size: clamp(0.75rem, 1.4vw, 0.95rem);
+      padding: 8px 24px 10px;
+      border-radius: 0 0 24px 24px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+      letter-spacing: 0.4px;
     }
     .cover-hero-grid {
-      max-width: 1180px;
-      margin: 0 auto;
+      max-width: 1240px;
+      margin: 16px auto 12px;
+      padding: 0 20px;
       display: grid;
       grid-template-columns: 180px 1fr 180px;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
+      text-align: center;
     }
     .cover-title-main {
-      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      font-size: clamp(1.65rem, 3.6vw, 2.75rem);
       font-weight: 900;
+      line-height: 1.15;
       text-transform: uppercase;
-      line-height: 1.12;
-      letter-spacing: 1px;
-      text-shadow: 0 4px 14px rgba(0,0,0,0.28);
+      background: linear-gradient(180deg, #9be7ff 0%, #ffffff 45%, #f6ad55 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.35));
+      margin-bottom: 6px;
     }
     .cover-subtitle {
-      font-size: clamp(1rem, 2vw, 1.3rem);
-      font-weight: 700;
-      margin-top: 10px;
-      color: #e6fffa;
+      font-size: clamp(0.88rem, 1.5vw, 1.12rem);
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      margin-bottom: 12px;
     }
     .group-pinned-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: linear-gradient(90deg, #f6e05e, #fbd38d);
-      color: #1a202c;
-      font-weight: 800;
-      font-size: 0.92rem;
-      padding: 8px 22px;
+      background: linear-gradient(90deg, rgba(91,60,196,0.9), rgba(43,108,176,0.9), rgba(47,133,90,0.9));
+      border: 2px solid #f6e05e;
+      color: #fefcbf;
+      padding: 7px 22px;
       border-radius: 999px;
-      margin-top: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+      font-weight: 800;
+      font-size: clamp(0.82rem, 1.3vw, 0.98rem);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.28);
     }
 
-    /* DẢI 10 ICON KHU VỰC */
+    /* 10 FUNCTIONAL ICONS STRIP ON COVER */
     .cover-icons-strip {
-      max-width: 1160px;
-      margin: 26px auto 0;
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      border-radius: 20px;
-      padding: 16px 12px;
+      background: rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.25);
       backdrop-filter: blur(6px);
+      padding: 14px 12px;
+      margin: 10px 0 18px;
     }
     .cover-icons-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(10, 1fr);
       gap: 8px;
     }
     .cover-icon-item {
-      background: rgba(255,255,255,0.95);
-      color: var(--text-main);
-      border-radius: 14px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      background: transparent;
       border: none;
-      position: relative;
+      color: #fff;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 4px;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 12px;
+      transition: transform 0.2s, background 0.2s;
+      position: relative;
     }
     .cover-icon-item:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 18px rgba(0,0,0,0.22);
+      transform: translateY(-3px);
+      background: rgba(255,255,255,0.16);
     }
     .icon-num-badge {
       position: absolute;
-      top: -6px;
-      left: -6px;
+      top: 2px;
+      left: 8px;
       width: 22px;
       height: 22px;
       border-radius: 50%;
-      background: var(--primary-purple);
-      color: #fff;
+      background: #38a169;
+      border: 1.5px solid #fff;
       font-size: 0.72rem;
       font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .icon-emoji-box { font-size: 1.55rem; line-height: 1.1; }
-    .icon-label { font-size: 0.72rem; font-weight: 700; line-height: 1.2; }
+    .icon-emoji-box {
+      font-size: 1.75rem;
+      margin-bottom: 4px;
+      filter: drop-shadow(0 3px 6px rgba(0,0,0,0.25));
+    }
+    .icon-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
 
-    /* KHUNG CHÀO MỪNG */
+    /* WELCOME CARD ON COVER */
     .cover-welcome-card {
-      max-width: 960px;
-      margin: 24px auto 0;
-      background: rgba(255,255,255,0.96);
-      color: var(--text-main);
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      background: linear-gradient(90deg, rgba(107,70,193,0.75) 0%, rgba(43,108,176,0.72) 50%, rgba(47,158,102,0.78) 100%);
+      border: 1.5px solid rgba(255,255,255,0.42);
       border-radius: 22px;
-      padding: 20px 24px;
       display: grid;
-      grid-template-columns: 120px 1fr 120px;
+      grid-template-columns: 130px 1fr 130px;
       align-items: center;
-      gap: 16px;
-      box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+      gap: 14px;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
     }
     .welcome-heading {
-      font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+      font-size: clamp(1.1rem, 2.2vw, 1.65rem);
       font-weight: 900;
-      color: #322659;
-      margin: 6px 0 14px;
+      color: #f6e05e;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.35);
+      margin: 4px 0 12px;
     }
 
-    /* THANH TRẠNG THÁI HỌC SINH & CLOUD */
+    /* STUDENT STATUS BAR */
     .status-strip {
-      background: #1a202c;
-      color: #edf2f7;
-      padding: 10px 20px;
-      font-size: 0.88rem;
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 10px 16px;
     }
     .status-strip-inner {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       gap: 10px;
+      font-size: 0.88rem;
     }
     .pill-stat {
-      background: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.14);
       padding: 4px 12px;
       border-radius: 999px;
-      font-weight: 600;
-    }
-    .cloud-badge {
-      background: rgba(56, 161, 105, 0.25);
-      border: 1px solid #48bb78;
-      color: #c6f6d5;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.82rem;
+      font-weight: 700;
     }
 
-    /* MENU ĐIỀU HƯỚNG CỐ ĐỊNH */
+    /* STICKY MENU */
     .nav-bar {
+      background: #ffffff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: #ffffff;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.07);
-      padding: 10px 12px;
+      z-index: 50;
+      padding: 10px 16px;
     }
     .nav-inner {
-      max-width: 1220px;
+      max-width: 1240px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       justify-content: center;
     }
     .nav-btn {
       border: 1px solid #e2e8f0;
       background: #f8fafc;
       color: #2d3748;
-      padding: 7px 12px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
+      font-size: 0.85rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: all 0.18s;
+      transition: all 0.2s ease;
     }
-    .nav-btn:hover { background: #edf2f7; }
+    .nav-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary-blue);
+      color: var(--primary-blue);
+    }
     .nav-btn.active {
       background: var(--gradient-hero);
-      color: #ffffff;
+      color: #fff;
       border-color: transparent;
+      box-shadow: 0 6px 14px rgba(91,60,196,0.28);
     }
 
-    /* KHUNG NỘI DUNG CHÍNH */
-    .container { max-width: 1180px; margin: 24px auto; padding: 0 16px 60px; }
-    .section-panel { display: none; }
-    .section-panel.active { display: block; animation: fadeIn 0.25s ease; }
+    /* MAIN PANELS */
+    .container {
+      max-width: 1240px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+    }
+    .section-panel { display: none; animation: fadeIn 0.25s ease; }
+    .section-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .card {
@@ -237,32 +258,38 @@
       margin-bottom: 20px;
       border: 1px solid #edf2f7;
     }
-    h2 { font-size: 1.45rem; color: #2b2163; margin-bottom: 12px; }
-    h3 { font-size: 1.12rem; color: #2b6cb0; margin: 14px 0 8px; }
+    .card h2 {
+      font-size: 1.32rem;
+      color: #2b3a67;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card h3 { font-size: 1.08rem; color: #2b6cb0; margin: 12px 0 8px; }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 20px;
-      border-radius: 999px;
       border: none;
-      font-weight: 700;
+      border-radius: 999px;
+      padding: 10px 20px;
       font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
+      transition: all 0.2s ease;
     }
-    .btn:hover { opacity: 0.93; transform: translateY(-1px); }
-    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-primary { background: var(--gradient-hero); color: #fff; }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--gradient-hero); color: #fff; box-shadow: 0 6px 16px rgba(43,108,176,0.25); }
     .btn-secondary { background: #edf2f7; color: #2d3748; }
     .btn-success { background: #2f855a; color: #fff; }
-    .btn-danger { background: #e53e3e; color: #fff; }
     .btn-sm { padding: 6px 14px; font-size: 0.83rem; }
 
     input, select, textarea {
@@ -322,21 +349,6 @@
       padding: 12px 16px;
       border-radius: 10px;
       margin: 10px 0;
-    }
-
-    .topic-folder-bar {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 14px;
-      background: #f8fafc;
-      padding: 14px;
-      border-radius: 14px;
-      border: 1px solid #e2e8f0;
-      margin-bottom: 14px;
-    }
-    .topic-folder-bar select {
-      margin-bottom: 0;
-      background-color: #ffffff;
     }
 
     .score-hero {
@@ -405,23 +417,6 @@
       background: #fff; border-radius: 18px; max-width: 460px; width: 100%;
       padding: 24px; box-shadow: 0 20px 40px rgba(0,0,0,0.2);
     }
-    .modal-box-wide {
-      max-width: 820px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .essay-full-reader {
-      background: #fdfcfb;
-      border: 1.5px solid #cbd5e0;
-      border-left: 5px solid #5b3cc4;
-      border-radius: 12px;
-      padding: 16px 18px;
-      white-space: pre-line;
-      font-size: 0.98rem;
-      line-height: 1.75;
-      color: #1a202c;
-      margin: 10px 0 14px;
-    }
 
     @media (max-width: 900px) {
       .cover-hero-grid, .cover-welcome-card { grid-template-columns: 1fr; }
@@ -439,10 +434,12 @@
 </head>
 <body>
 
+  <!-- TRANG BÌA ĐỒ HỌA HOÀN CHỈNH MẶC ĐỊNH -->
   <header class="cover-wrapper">
     <div class="cover-top-pill">SỞ GIÁO DỤC VÀ ĐÀO TẠO LẠNG SƠN • CHƯƠNG TRÌNH GDPT 2018</div>
 
     <div class="cover-hero-grid">
+      <!-- Minh họa sách & tri thức bên trái -->
       <svg class="hide-mobile" width="160" height="130" viewBox="0 0 180 140" fill="none" aria-hidden="true">
         <rect x="25" y="95" width="120" height="18" rx="6" fill="#F6AD55"/>
         <rect x="35" y="78" width="105" height="17" rx="5" fill="#4299E1"/>
@@ -459,6 +456,7 @@
         <div class="group-pinned-badge">🏅 THIẾT KẾ &amp; VẬN HÀNH: NHÓM GV NGỮ VĂN THCS</div>
       </div>
 
+      <!-- Minh họa công nghệ số & học tập bên phải -->
       <svg class="hide-mobile" width="160" height="130" viewBox="0 0 180 140" fill="none" aria-hidden="true">
         <rect x="38" y="20" width="110" height="72" rx="12" fill="#2B6CB0" stroke="#90CDF4" stroke-width="3"/>
         <polygon points="93,34 99,48 114,50 103,60 106,75 93,67 80,75 83,60 72,50 87,48" fill="#F6E05E"/>
@@ -467,6 +465,7 @@
       </svg>
     </div>
 
+    <!-- Dải 10 khu vực chức năng tương tác trực tiếp -->
     <div class="cover-icons-strip">
       <div class="cover-icons-inner">
         <button class="cover-icon-item" onclick="switchTab('kv1')">
@@ -522,6 +521,7 @@
       </div>
     </div>
 
+    <!-- Khung chào mừng -->
     <div class="cover-welcome-card">
       <svg class="hide-mobile" width="110" height="110" viewBox="0 0 120 120" fill="none" aria-hidden="true">
         <circle cx="60" cy="40" r="22" fill="#FBD38D"/>
@@ -548,13 +548,10 @@
     </div>
   </header>
 
-  <!-- THANH TRẠNG THÁI HỌC SINH & ĐỒNG BỘ ĐÁM MÂY -->
+  <!-- THANH TRẠNG THÁI HỌC SINH -->
   <div class="status-strip">
     <div class="status-strip-inner">
-      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-        <span>👤 <strong id="studentHeaderInfo">Khách học tập (Chưa đăng nhập HS)</strong></span>
-        <span class="cloud-badge" id="cloudSyncStatus">☁️ Đang kiểm tra kết nối đám mây...</span>
-      </div>
+      <div>👤 <strong id="studentHeaderInfo">Khách học tập (Chưa đăng nhập HS)</strong></div>
       <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
         <span class="pill-stat">⭐ <span id="hdrPoints">0</span> điểm</span>
         <span class="pill-stat">🏅 <span id="hdrRank">Tân binh Văn học</span></span>
@@ -604,13 +601,13 @@
           </div>
           <div class="stage-card">
             <span class="stage-num">CHẶNG 3 • TƯ DUY</span>
-            <h3>AI chấm chữa &amp; Gia sư</h3>
+            <h3>AI chấm chữa & Gia sư</h3>
             <p style="font-size:0.9rem;">Phân tích bài viết theo rubric thang 10, chỉ rõ câu cần sửa và cách nâng cấp diễn đạt; Gia sư AI gợi ý không làm bài thay.</p>
             <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('kv6')">AI Đánh giá bài viết →</button>
           </div>
           <div class="stage-card">
             <span class="stage-num">CHẶNG 4 • SÁNG TẠO</span>
-            <h3>Đấu trường &amp; Thi thử</h3>
+            <h3>Đấu trường & Thi thử</h3>
             <p style="font-size:0.9rem;">Minigame tốc độ 15 giây/câu tính chuỗi Combo, luyện đề thi thử 120 phút và mở khóa huy hiệu vinh danh.</p>
             <button class="btn btn-primary btn-sm" style="margin-top:10px;" onclick="switchTab('kv7')">Vào Đấu trường →</button>
           </div>
@@ -620,18 +617,18 @@
       <div class="card">
         <h3>📋 Quy trình 7 bước đánh giá bài làm khép kín</h3>
         <div class="notice-box">
-          <strong>Bước 1:</strong> Giáo viên cập nhật tài liệu, đề bài, câu hỏi Đấu trường &amp; đề Thi thử lên đám mây Firebase →
-          <strong>Bước 2:</strong> Học sinh đăng nhập trên mọi thiết bị, chọn đề &amp; nộp bài →
+          <strong>Bước 1:</strong> Giáo viên tạo đề &amp; nhập yêu cầu cần đạt, thang điểm, hướng dẫn chấm →
+          <strong>Bước 2:</strong> Học sinh đăng nhập, chọn đề &amp; nộp bài (gõ trực tiếp, tải tệp hoặc chụp ảnh) →
           <strong>Bước 3:</strong> Hệ thống gửi đề, bài làm &amp; rubric tới AI →
           <strong>Bước 4:</strong> AI phân tích theo từng tiêu chí →
           <strong>Bước 5:</strong> Trả bảng điểm &amp; nhận xét chi tiết →
-          <strong>Bước 6:</strong> Giáo viên đọc toàn văn bài làm, điều chỉnh &amp; xác nhận điểm chính thức →
-          <strong>Bước 7:</strong> Tự động tổng hợp thành tích &amp; bảng xếp hạng toàn lớp.
+          <strong>Bước 6:</strong> Giáo viên kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức →
+          <strong>Bước 7:</strong> Lưu kết quả theo dõi tiến bộ.
         </div>
       </div>
     </section>
 
-    <!-- KHU VỰC 2: THƯ VIỆN NGỮ VĂN ĐỒNG BỘ FIREBASE -->
+    <!-- KHU VỰC 2 -->
     <section id="kv2" class="section-panel">
       <div class="card">
         <h2>📚 Thư viện Ngữ văn – Hệ thống kiến thức ôn thi vào 10</h2>
@@ -648,6 +645,7 @@
               <option value="Nghị luận xã hội">Nghị luận xã hội</option>
               <option value="Nghị luận văn học">Nghị luận văn học</option>
               <option value="Kiến thức Tiếng Việt">Kiến thức Tiếng Việt</option>
+              <option value="Tài liệu giáo viên tải lên">Tài liệu giáo viên tải lên</option>
             </select>
           </div>
         </div>
@@ -672,29 +670,12 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 4: PHÒNG LUYỆN ĐỌC HIỂU THEO THƯ MỤC CHỦ ĐỀ -->
+    <!-- KHU VỰC 4 -->
     <section id="kv4" class="section-panel">
       <div class="card">
         <h2>📖 Phòng luyện Đọc hiểu ngữ liệu ngoài SGK (Phân hóa 3 mức độ)</h2>
-
-        <div class="topic-folder-bar">
-          <div>
-            <label for="readingTopicSelect">1. Chọn thư mục chủ đề (Thể loại):</label>
-            <select id="readingTopicSelect" onchange="filterReadingByTopic()">
-              <option value="ALL">📂 Tất cả thư mục chủ đề</option>
-              <option value="Văn bản truyện ngắn">📁 Văn bản truyện ngắn</option>
-              <option value="Thơ hiện đại">📁 Thơ hiện đại</option>
-              <option value="Văn bản nghị luận xã hội">📁 Văn bản nghị luận xã hội</option>
-              <option value="Văn bản thông tin">📁 Văn bản thông tin</option>
-            </select>
-          </div>
-          <div>
-            <label for="readingSelect">2. Chọn bài luyện đọc hiểu trong thư mục:</label>
-            <select id="readingSelect" onchange="renderReadingExercise()"></select>
-          </div>
-        </div>
-
-        <div id="readingMetaBadge" style="margin-bottom:8px;"></div>
+        <label for="readingSelect">Chọn bài luyện đọc hiểu:</label>
+        <select id="readingSelect" onchange="renderReadingExercise()"></select>
         <div id="readingPassageBox" class="notice-box" style="white-space:pre-line; font-size:0.98rem; background:#fdfcfb; border-left-color:#6b46c1;"></div>
         <div id="readingQuestionsBox"></div>
         <button class="btn btn-primary" onclick="submitReading()">✅ Nộp bài &amp; Xem giải thích chi tiết</button>
@@ -708,7 +689,7 @@
         <h2>✍️ Xưởng viết văn tập trung</h2>
         <div class="grid-2">
           <div>
-            <label for="workshopPromptSelect">Chọn đề luyện viết (đồng bộ trực tuyến từ Góc giáo viên):</label>
+            <label for="workshopPromptSelect">Chọn đề luyện viết (đồng bộ từ Góc giáo viên):</label>
             <select id="workshopPromptSelect" onchange="syncWorkshopPrompt()"></select>
           </div>
           <div style="display:flex; align-items:flex-end; gap:10px; padding-bottom:12px;">
@@ -742,7 +723,7 @@
       <div class="card">
         <h2>🎯 AI Đánh giá bài viết chuẩn Rubric Ngữ văn THCS (Thang 10)</h2>
         <div class="notice-box">
-          <strong>Cơ chế hoạt động:</strong> Hệ thống gửi bài làm tới Cloudflare Workers + Gemini API để phân tích theo Rubric thang 10, đồng thời tự động đồng bộ toàn văn bài nộp và điểm thành tích về Góc giáo viên trên Firebase Firestore.
+          <strong>Cơ chế hoạt động:</strong> Khi triển khai cùng Netlify Functions + OpenAI API, hệ thống gọi AI thực tế để chấm cả văn bản lẫn ảnh chụp chữ viết tay. Khi mở thử nghiệm trực tiếp từ tệp trên máy tính, hệ thống tự động kích hoạt bộ phân tích Rubric cục bộ để cô kiểm thử trọn vẹn quy trình.
         </div>
 
         <div class="grid-2">
@@ -763,14 +744,14 @@
         <h3>Hình thức nộp bài làm của học sinh:</h3>
         <div class="grid-2">
           <div>
-            <label for="graderEssayText">1. Nhập / Dán trực tiếp bài làm (hoặc tự động đọc từ tệp .txt):</label>
+            <label for="graderEssayText">1. Nhập / Dán trực tiếp bài làm (hoặc tự động đọc từ tệp .txt/.docx/.pdf):</label>
             <textarea id="graderEssayText" rows="10" placeholder="Dán bài viết vào đây..."></textarea>
           </div>
           <div>
-            <label for="fileUploadInput">2. Tải tệp bài làm (.txt, .doc/.docx, .pdf) hoặc Ảnh chụp bài viết viết tay (.jpg, .png):</label>
-            <input type="file" id="fileUploadInput" accept=".txt,.doc,.docx,.pdf,image/*" onchange="handleFileUpload(event)" />
+            <label for="fileUploadInput">2. Tải tệp bài làm (.txt, .docx, .pdf) hoặc Ảnh chụp bài viết viết tay (.jpg, .png):</label>
+            <input type="file" id="fileUploadInput" accept=".txt,.docx,.pdf,image/*" onchange="handleFileUpload(event)" />
             <div id="uploadPreviewInfo" style="font-size:0.86rem; color:var(--text-muted); margin-bottom:10px;">
-              Hỗ trợ nhận diện chữ viết trực tiếp từ ảnh chụp bài làm của học sinh.
+              Hỗ trợ trích xuất chữ trực tiếp từ tệp Word (.docx), PDF (.pdf) hoặc ảnh chụp bài làm của học sinh.
             </div>
             <img id="handwritingPreview" alt="Xem trước ảnh bài viết" style="display:none; max-width:100%; max-height:190px; border-radius:10px; border:1px solid #cbd5e0;" />
             <div style="margin-top:12px;">
@@ -785,7 +766,7 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 7: ĐẤU TRƯỜNG TRI THỨC ĐỒNG BỘ FIREBASE -->
+    <!-- KHU VỰC 7 -->
     <section id="kv7" class="section-panel">
       <div class="card">
         <h2>⚡ Đấu trường tri thức (Tốc độ 15 giây/câu – Nhân điểm Combo)</h2>
@@ -793,35 +774,30 @@
           <span class="pill-stat" style="background:#ebf8ff; color:#2b6cb0;">⏳ Thời gian câu: <strong id="arenaTimer">15</strong>s</span>
           <span class="pill-stat" style="background:#faf5ff; color:#6b46c1;">🔥 Chuỗi Combo: <strong id="arenaCombo">0</strong>x</span>
           <span class="pill-stat" style="background:#f0fff4; color:#2f855a;">🏆 Điểm trận: <strong id="arenaScore">0</strong></span>
-          <span class="pill-stat" style="background:#fffaf0; color:#c05621;">📚 Ngân hàng câu hỏi: <strong id="arenaTotalCount">8</strong> câu</span>
         </div>
         <div id="arenaArea">
-          <p id="arenaIntroText">Sẵn sàng chinh phục 8 câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?</p>
+          <p>Sẵn sàng chinh phục 8 câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?</p>
           <button class="btn btn-primary" style="margin-top:12px;" onclick="startArena()">🎮 Bắt đầu đấu trường</button>
         </div>
       </div>
     </section>
 
-    <!-- KHU VỰC 8: PHÒNG THI THỬ ĐỒNG BỘ FIREBASE -->
+    <!-- KHU VỰC 8 -->
     <section id="kv8" class="section-panel">
       <div class="card">
         <h2>📝 Phòng Thi thử vào lớp 10 THPT (Cấu trúc Sở GD&amp;ĐT Lạng Sơn)</h2>
-        <div style="margin-bottom:14px;">
-          <label for="mockExamSelect">Chọn đề thi thử từ ngân hàng đề trực tuyến (Đồng bộ từ Góc giáo viên):</label>
+        <div style="margin-bottom:12px;">
+          <label for="mockExamSelect">Chọn đề thi thử:</label>
           <select id="mockExamSelect" onchange="renderMockExams()"></select>
         </div>
         <div id="mockExamContainer"></div>
       </div>
     </section>
 
-    <!-- KHU VỰC 9: BẢNG THÀNH TÍCH & XẾP HẠNG -->
+    <!-- KHU VỰC 9 -->
     <section id="kv9" class="section-panel">
       <div class="card">
         <h2>🏆 Bảng thành tích &amp; Biểu đồ tiến bộ học tập</h2>
-        <div class="notice-box">
-          <strong>Đồng bộ tự động:</strong> Toàn bộ điểm tích lũy, danh hiệu, số bài đọc hiểu, điểm Đấu trường tri thức và số bài viết của em đều tự động cập nhật về <strong>Bảng xếp hạng toàn lớp</strong> trong Góc giáo viên.
-        </div>
-
         <div class="grid-3">
           <div class="stage-card">
             <div style="font-size:0.85rem; color:var(--text-muted);">Tổng điểm tích lũy</div>
@@ -845,11 +821,11 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 10: GÓC GIÁO VIÊN -->
+    <!-- KHU VỰC 10 -->
     <section id="kv10" class="section-panel">
       <div id="teacherLockCard" class="card">
         <h2>🔒 Góc Giáo viên – Khu vực quản trị sư phạm</h2>
-        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, đọc toàn văn bài làm học sinh, duyệt/điều chỉnh điểm AI, xem Bảng xếp hạng thành tích toàn lớp và cập nhật tài liệu, đề bài lên đám mây (Mã PIN mặc định: <strong>201810</strong>).</p>
+        <p style="margin-bottom:10px;">Vui lòng nhập mã PIN quản trị của nhóm GV Ngữ văn THCS để mở khóa thống kê lớp học, duyệt/điều chỉnh điểm AI và cập nhật đề bài (Mã PIN mặc định: <strong>201810</strong>).</p>
         <div style="max-width:340px;">
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN giáo viên..." />
           <button class="btn btn-primary" onclick="unlockTeacherPanel()">Mở khóa Góc giáo viên</button>
@@ -858,81 +834,37 @@
       </div>
 
       <div id="teacherDashboard" style="display:none;">
-        <!-- MỤC 1: THÊM TÀI LIỆU KIẾN THỨC MỚI VÀO THƯ VIỆN NGỮ VĂN -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
             <h2>👩‍🏫 Bảng điều khiển Nhóm GV Ngữ văn THCS</h2>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-success btn-sm" onclick="exportAchievementsCsvReport()">🏆 Xuất Excel Tổng hợp Thành tích (CSV)</button>
-              <button class="btn btn-primary btn-sm" onclick="exportCsvReport()">📊 Xuất Excel Bài nộp chi tiết (CSV)</button>
+              <button class="btn btn-success btn-sm" onclick="exportCsvReport()">📊 Xuất báo cáo Excel (CSV)</button>
               <button class="btn btn-secondary btn-sm" onclick="window.print()">🖨️ In báo cáo</button>
+              <button class="btn btn-secondary btn-sm" onclick="exportHtmlSnapshot()">💾 Xuất tệp HTML đóng gói</button>
             </div>
           </div>
 
-          <h3>1. Thêm chuyên đề kiến thức mới vào Thư viện Ngữ văn (Đồng bộ Firebase)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="newLibCategory">Chọn chuyên mục kiến thức:</label>
-              <select id="newLibCategory">
-                <option value="Kĩ năng Đọc hiểu ngữ liệu ngoài SGK">Kĩ năng Đọc hiểu ngữ liệu ngoài SGK</option>
-                <option value="Nghị luận xã hội">Nghị luận xã hội</option>
-                <option value="Nghị luận văn học">Nghị luận văn học</option>
-                <option value="Kiến thức Tiếng Việt">Kiến thức Tiếng Việt</option>
-              </select>
-
-              <label for="newLibTitle">Tên chuyên đề / bài học kiến thức:</label>
-              <input type="text" id="newLibTitle" placeholder="Ví dụ: Cách viết mở bài và kết bài ấn tượng cho bài Nghị luận văn học..." />
-
-              <label for="newLibSummary">Tóm tắt ngắn gọn (1–2 dòng):</label>
-              <input type="text" id="newLibSummary" placeholder="Ví dụ: Hướng dẫn 3 cách mở bài trực tiếp, gián tiếp và đi từ lí luận văn học..." />
+          <!-- KHỐI ĐẨY FILE WORD (.DOCX) VÀ PDF (.PDF) ĐỒNG BỘ SANG CÁC KHU VỰC -->
+          <div style="background:#f8fafc; border:2px dashed #5b3cc4; border-radius:14px; padding:18px; margin:16px 0;">
+            <h3 style="margin-top:0; color:#4c2889;">📥 Đẩy nhanh tài liệu / đề bài từ file Word (.docx) hoặc PDF (.pdf)</h3>
+            <p style="font-size:0.88rem; color:#4a5568; margin-bottom:10px;">
+              Hệ thống tự động đọc file <strong>.docx</strong> hoặc <strong>.pdf</strong> trên máy tính và phân loại vào đúng khu vực chức năng thông qua thẻ đầu dòng:
+              <code>[KHU_VUC]: THU_VIEN</code> | <code>DOC_HIEU</code> | <code>LUYEN_VIET</code> | <code>THI_THU</code>
+            </p>
+            <div class="grid-2" style="align-items:end;">
+              <div>
+                <label for="multiDocUpload">Chọn file Word (.docx) hoặc PDF (.pdf) từ máy tính:</label>
+                <input type="file" id="multiDocUpload" accept=".docx,.pdf" style="background:#fff; margin-bottom:0;" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="xuLyTaiWordVaPdf()">🚀 Tải lên &amp; Đồng bộ ngay</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="taiMauFileGanThe()">📄 Tải file mẫu (.txt) gắn thẻ chuẩn</button>
+              </div>
             </div>
-
-            <div>
-              <label for="newLibContent">Nội dung kiến thức chi tiết (Hỗ trợ xuống dòng từng ý):</label>
-              <textarea id="newLibContent" rows="6" placeholder="Nhập nội dung kiến thức, công thức làm bài hoặc ví dụ minh họa tại đây..."></textarea>
-              <button class="btn btn-primary btn-sm" onclick="addNewLibraryByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Thư viện Ngữ văn</button>
-            </div>
+            <div id="uploadDocStatus" style="margin-top:10px; font-size:0.9rem; font-weight:600;"></div>
           </div>
-        </div>
 
-        <!-- MỤC 2: GIAO ĐỀ ĐỌC HIỂU MỚI THEO THƯ MỤC CHỦ ĐỀ -->
-        <div class="card">
-          <h3>2. Giao đề Đọc hiểu mới theo thư mục chủ đề (Tự động đồng bộ cho toàn bộ HS)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="newReadingTopic">Chọn thư mục chủ đề (Thể loại):</label>
-              <select id="newReadingTopic">
-                <option value="Văn bản truyện ngắn">📁 Văn bản truyện ngắn</option>
-                <option value="Thơ hiện đại">📁 Thơ hiện đại</option>
-                <option value="Văn bản nghị luận xã hội">📁 Văn bản nghị luận xã hội</option>
-                <option value="Văn bản thông tin">📁 Văn bản thông tin</option>
-              </select>
-
-              <label for="newReadingTitle">Tiêu đề đề đọc hiểu:</label>
-              <input type="text" id="newReadingTitle" placeholder="Ví dụ: Đề luyện đọc hiểu số 03: Bến đò chiều quê..." />
-
-              <label for="newReadingPassage">Ngữ liệu văn bản ngoài SGK:</label>
-              <textarea id="newReadingPassage" rows="5" placeholder="Dán đoạn trích văn bản đọc hiểu tại đây..."></textarea>
-            </div>
-
-            <div>
-              <label for="newReadingQ1">Câu 1 (Nhận biết) – Nhập câu hỏi và 4 đáp án cách nhau bởi dấu | (Đáp án đúng đặt dấu * ở đầu):</label>
-              <input type="text" id="newReadingQ1" placeholder="Ví dụ: Xác định thể thơ? | Lục bát | *Tự do | Song thất lục bát | Thất ngôn" />
-
-              <label for="newReadingQ2">Câu 2 (Thông hiểu) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
-              <input type="text" id="newReadingQ2" placeholder="Ví dụ: Ý nghĩa hình ảnh...? | Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D" />
-
-              <label for="newReadingQ3">Câu 3 (Vận dụng) – Câu hỏi &amp; 4 đáp án (Đặt dấu * trước đáp án đúng):</label>
-              <input type="text" id="newReadingQ3" placeholder="Ví dụ: Thông điệp rút ra? | Đáp án A | Phương án B | *Đáp án C đúng | Phương án D" />
-
-              <button class="btn btn-primary btn-sm" onclick="addNewReadingByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Phòng Đọc hiểu</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MỤC 3: GIAO ĐỀ LUYỆN VIẾT MỚI -->
-        <div class="card">
-          <h3>3. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
+          <h3>1. Giao đề luyện viết mới trực tiếp sang Xưởng viết văn</h3>
           <div class="grid-2">
             <div>
               <label for="newPromptTitle">Đề bài mới:</label>
@@ -943,142 +875,13 @@
             <div>
               <label for="newPromptRubric">Tiêu chí &amp; Hướng dẫn chấm (Thang 10):</label>
               <textarea id="newPromptRubric" rows="5" placeholder="Nhập thang điểm thành phần để AI và giáo viên chấm..."></textarea>
-              <button class="btn btn-primary btn-sm" onclick="addNewPromptByTeacher()">☁️ Lưu lên đám mây &amp; Giao cho học sinh</button>
+              <button class="btn btn-primary btn-sm" onclick="addNewPromptByTeacher()">➕ Thêm đề &amp; Giao cho học sinh</button>
             </div>
           </div>
         </div>
 
-        <!-- MỤC 4: THÊM CÂU HỎI MỚI VÀO ĐẤU TRƯỜNG TRI THỨC -->
         <div class="card">
-          <h3>4. Thêm câu hỏi trắc nghiệm mới vào Đấu trường tri thức (Đồng bộ Firebase)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="newArenaQuestion">Nội dung câu hỏi trắc nghiệm nhanh:</label>
-              <textarea id="newArenaQuestion" rows="3" placeholder="Ví dụ: Biện pháp tu từ nào dùng tên bộ phận để gọi toàn thể (như 'bàn tay ta làm nên tất cả')?"></textarea>
-            </div>
-            <div>
-              <label for="newArenaOptions">Nhập 4 phương án trả lời cách nhau bởi dấu | (Đặt dấu * ở đầu đáp án đúng):</label>
-              <input type="text" id="newArenaOptions" placeholder="Ví dụ: Ẩn dụ | *Hoán dụ | So sánh | Nhân hóa" />
-              <button class="btn btn-primary btn-sm" onclick="addNewArenaQuestionByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Đấu trường tri thức</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MỤC 5: GIAO ĐỀ THI THỬ VÀO LỚP 10 MỚI -->
-        <div class="card">
-          <h3>5. Giao đề Thi thử vào lớp 10 mới (Đồng bộ trực tiếp sang Phòng thi thử)</h3>
-          <div class="grid-2">
-            <div>
-              <label for="newMockTitle">Tên đề thi thử (Cấu trúc Sở GD&amp;ĐT Lạng Sơn):</label>
-              <input type="text" id="newMockTitle" placeholder="Ví dụ: Đề thi thử vào lớp 10 THPT số 02 – Cấu trúc Sở GD&ĐT Lạng Sơn (120 phút)" />
-
-              <label for="newMockDuration">Thời gian làm bài (phút):</label>
-              <input type="number" id="newMockDuration" value="120" min="30" max="180" />
-
-              <label for="newMockPart1Text">Phần I. Đọc hiểu (4,0 điểm) – Ngữ liệu văn bản:</label>
-              <textarea id="newMockPart1Text" rows="4" placeholder="Dán đoạn trích ngữ liệu Đọc hiểu tại đây..."></textarea>
-
-              <label for="newMockPart1Tasks">Phần I – Các câu hỏi Đọc hiểu (Mỗi câu 1 dòng):</label>
-              <textarea id="newMockPart1Tasks" rows="4" placeholder="Câu 1 (1,0 điểm): ...&#10;Câu 2 (1,0 điểm): ...&#10;Câu 3 (1,0 điểm): ...&#10;Câu 4 (1,0 điểm): ..."></textarea>
-            </div>
-
-            <div>
-              <label for="newMockPart2Q1">Phần II. Viết (6,0 điểm) – Câu 1 (2,0 điểm – Nghị luận xã hội / Văn học 200 chữ):</label>
-              <textarea id="newMockPart2Q1" rows="4" placeholder="Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 200 chữ)..."></textarea>
-
-              <label for="newMockPart2Q2">Phần II. Viết – Câu 2 (4,0 điểm – Bài văn Nghị luận):</label>
-              <textarea id="newMockPart2Q2" rows="4" placeholder="Câu 2 (4,0 điểm): Viết bài văn nghị luận phân tích..."></textarea>
-
-              <button class="btn btn-primary btn-sm" onclick="addNewMockExamByTeacher()">☁️ Lưu lên đám mây &amp; Đồng bộ sang Phòng thi thử</button>
-            </div>
-          </div>
-        </div>
-
-        <!-- MỤC 6: QUẢN LÝ & XÓA TÀI LIỆU / ĐỀ ĐÃ TẠO -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>6. Quản lý &amp; Xóa tài liệu Thư viện, Đề đã tạo, Đấu trường &amp; Phòng thi thử</h3>
-            <button class="btn btn-secondary btn-sm" onclick="seedDefaultPromptsToCloud()">☁️ Đẩy bộ tài liệu &amp; đề mẫu lên Firebase</button>
-          </div>
-
-          <h4 style="margin-top:14px; color:#2d3748;">📚 Danh sách chuyên đề Thư viện Ngữ văn</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th style="width:240px;">Chuyên mục</th>
-                  <th>Tên chuyên đề kiến thức</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageLibraryListBody"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin-top:18px; color:#2d3748;">📁 Danh sách đề Phòng luyện Đọc hiểu</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th style="width:220px;">Thư mục chủ đề</th>
-                  <th>Tiêu đề đề đọc hiểu</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageReadingListBody"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin-top:18px; color:#2d3748;">✍️ Danh sách đề Xưởng viết văn</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th>Nội dung đề luyện viết</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageWritingListBody"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin-top:18px; color:#2d3748;">⚡ Danh sách câu hỏi Đấu trường tri thức</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th>Nội dung câu hỏi trắc nghiệm</th>
-                  <th style="width:220px;">Đáp án đúng</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageArenaListBody"></tbody>
-            </table>
-          </div>
-
-          <h4 style="margin-top:18px; color:#2d3748;">📝 Danh sách đề Phòng Thi thử vào lớp 10</h4>
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:60px;">STT</th>
-                  <th>Tên đề thi thử</th>
-                  <th style="width:140px;">Thời gian</th>
-                  <th style="width:120px;">Thao tác</th>
-                </tr>
-              </thead>
-              <tbody id="manageMockListBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- MỤC 7: QUẢN LÝ BÀI NỘP & XEM TOÀN VĂN BÀI LÀM HỌC SINH -->
-        <div class="card">
-          <h3>7. Danh sách bài làm học sinh – Đọc toàn văn bài viết, điều chỉnh &amp; xác nhận điểm chính thức</h3>
+          <h3>2. Danh sách bài làm học sinh – Kiểm tra, điều chỉnh &amp; xác nhận điểm chính thức</h3>
           <div style="overflow-x:auto;">
             <table id="teacherSubmissionsTable">
               <thead>
@@ -1086,7 +889,6 @@
                   <th>Học sinh</th>
                   <th>Lớp / SBD</th>
                   <th>Đề bài</th>
-                  <th>Dung lượng</th>
                   <th>Điểm AI</th>
                   <th>Điểm GV xác nhận</th>
                   <th>Trạng thái</th>
@@ -1094,45 +896,6 @@
                 </tr>
               </thead>
               <tbody id="teacherSubmissionsBody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- MỤC 8: BẢNG XẾP HẠNG & TỔNG HỢP THÀNH TÍCH TOÀN LỚP (ĐỒNG BỘ FIREBASE) -->
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-            <h3>8. Bảng xếp hạng &amp; Tổng hợp thành tích toàn lớp (Đồng bộ Firebase)</h3>
-            <button class="btn btn-success btn-sm" onclick="exportAchievementsCsvReport()">📊 Xuất Excel Tổng hợp Thành tích (CSV)</button>
-          </div>
-
-          <div class="grid-2" style="margin-top:10px;">
-            <div>
-              <label for="achSearchInput">Tìm kiếm theo họ tên hoặc SBD học sinh:</label>
-              <input type="text" id="achSearchInput" placeholder="Ví dụ: Minh Anh hoặc LS2026..." oninput="renderTeacherAchievementsBoard()" />
-            </div>
-            <div>
-              <label for="achClassFilter">Lọc theo lớp:</label>
-              <input type="text" id="achClassFilter" placeholder="Ví dụ: 9A1 (để trống để xem tất cả lớp)..." oninput="renderTeacherAchievementsBoard()" />
-            </div>
-          </div>
-
-          <div style="overflow-x:auto;">
-            <table>
-              <thead>
-                <tr>
-                  <th style="width:70px;">Hạng</th>
-                  <th>Họ và tên học sinh</th>
-                  <th>Lớp / SBD</th>
-                  <th>Tổng điểm</th>
-                  <th>Danh hiệu hiện tại</th>
-                  <th>Số bài Đọc hiểu</th>
-                  <th>Điểm Đấu trường</th>
-                  <th>Số bài viết</th>
-                  <th>Huy hiệu</th>
-                  <th>Cập nhật</th>
-                </tr>
-              </thead>
-              <tbody id="teacherAchievementsBody"></tbody>
             </table>
           </div>
         </div>
@@ -1145,7 +908,7 @@
   <div id="loginModal" class="modal-backdrop">
     <div class="modal-box">
       <h2 style="margin-bottom:8px;">👤 Đăng nhập Học sinh</h2>
-      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và đồng bộ Bảng thành tích về Góc giáo viên.</p>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:14px;">Thông tin giúp lưu tự động điểm số, huy hiệu và gửi bài viết về Góc giáo viên.</p>
       <label for="stuName">Họ và tên học sinh:</label>
       <input type="text" id="stuName" placeholder="Ví dụ: Nông Minh Anh" />
       <label for="stuClass">Lớp:</label>
@@ -1159,114 +922,8 @@
     </div>
   </div>
 
-  <!-- MODAL XEM TOÀN VĂN BÀI LÀM HỌC SINH CHO GIÁO VIÊN -->
-  <div id="essayViewModal" class="modal-backdrop">
-    <div class="modal-box modal-box-wide">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
-        <h2 style="margin:0;">📄 Chi tiết bài làm của học sinh</h2>
-        <button class="btn btn-secondary btn-sm" onclick="closeEssayViewModal()">✕ Đóng</button>
-      </div>
-      <div id="essayViewModalBody"></div>
-    </div>
-  </div>
-
-  <!-- FIREBASE SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyADulGo3OJtwwwm-PMiUIxinUp3XmvLckU",
-      authDomain: "on-thi-vao-10-thpt-mon-ngu-van.firebaseapp.com",
-      projectId: "on-thi-vao-10-thpt-mon-ngu-van",
-      storageBucket: "on-thi-vao-10-thpt-mon-ngu-van.firebasestorage.app",
-      messagingSenderId: "837665748034",
-      appId: "1:837665748034:web:26414a02f9819476f829db"
-    };
-
-    let db = null;
-    let isCloudConnected = false;
-
-    function initFirebaseCloud() {
-      const badge = document.getElementById("cloudSyncStatus");
-      try {
-        firebase.initializeApp(firebaseConfig);
-        db = firebase.firestore();
-        isCloudConnected = true;
-        badge.textContent = "☁️ Đã đồng bộ đám mây Firebase";
-        startRealtimeCloudListeners();
-      } catch (err) {
-        console.error("Firebase init error:", err);
-        badge.textContent = "⚠️ Lỗi kết nối Firebase: " + err.message;
-      }
-    }
-
-    function startRealtimeCloudListeners() {
-      if (!db) return;
-
-      db.collection("thu_vien_ngu_van").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.library = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          renderLibrary();
-          renderManagePromptsLists();
-        }
-      });
-
-      db.collection("bai_doc_hieu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.readingExercises = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          filterReadingByTopic();
-          renderManagePromptsLists();
-        }
-      });
-
-      db.collection("de_luyen_viet").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.prompts = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          syncPromptsToDropdowns();
-          renderManagePromptsLists();
-        }
-      });
-
-      db.collection("dau_truong_tri_thuc").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.arenaQuestions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          updateArenaStatsUI();
-          renderManagePromptsLists();
-        }
-      });
-
-      db.collection("de_thi_thu").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.mockExams = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          initMockExamSelect();
-          renderManagePromptsLists();
-        }
-      });
-
-      db.collection("ket_qua_hoc_sinh").orderBy("createdAt", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.submissions = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          renderTeacherSubmissions();
-          syncCurrentStudentAchievementToCloud();
-        }
-      });
-
-      db.collection("bang_thanh_tich").orderBy("points", "desc").onSnapshot(snapshot => {
-        if (!snapshot.empty) {
-          state.classAchievements = snapshot.docs.map(doc => ({ docId: doc.id, ...doc.data() }));
-          saveState(false);
-          renderTeacherAchievementsBoard();
-        }
-      });
-    }
-
+    /* DỮ LIỆU TÍCH HỢP SẴN TRONG TỆP HTML ĐỂ CHẠY ĐỘC LẬP KHÔNG LỖI KHI MỞ TRÊN MÁY */
     window.APP_DATA = {
       library: [
         {
@@ -1305,7 +962,6 @@
       readingExercises: [
         {
           id: "dh_ts10_01",
-          topic: "Văn bản truyện ngắn",
           title: "Đề luyện đọc hiểu số 01: Ngọn đèn trên đèo núi Lạng Sơn",
           genre: "Văn bản truyện ngắn (Ngữ liệu ngoài SGK)",
           passage: "Mùa đông năm ấy, sương mù phủ trắng con dốc đá dẫn lên điểm trường vùng cao. Mới năm giờ sáng, căn bếp nhỏ của cô giáo trẻ đã đỏ lửa. Trên chiếc bàn gỗ mộc, ngọn đèn dầu vẫn hắt thứ ánh sáng vàng ấm lên những trang giáo án viết tay ngay ngắn. Ngoài hiên, tiếng guốc mộc lẹp kẹp của mấy đứa học trò người Tày, người Nùng đã vang lên lanh lảnh trong màn sương lạnh. Chúng đi bộ gần năm cây số đường rừng để kịp giờ học buổi sáng. Cô giáo vội mở cửa, đón lấy những bàn tay nhỏ bé đang tím tái vì gió rét, hơ ấm bên bếp than hồng rồi mới bắt đầu bài học đầu tiên về những con chữ gieo mầm hi vọng.",
@@ -1345,7 +1001,6 @@
         },
         {
           id: "dh_ts10_02",
-          topic: "Văn bản nghị luận xã hội",
           title: "Đề luyện đọc hiểu số 02: Sức mạnh của sự kiên trì",
           genre: "Văn bản nghị luận xã hội",
           passage: "Không có đỉnh núi nào tự thấp xuống để chào đón bước chân người lữ hành, chỉ có ý chí bền bỉ mới giúp con người chạm tới mây xanh. Trong hành trình trưởng thành, thất bại không phải là dấu chấm hết mà là một trạm dừng chân để ta kiểm tra lại la bàn của chính mình. Những người thành công không phải là người chưa từng vấp ngã, mà là người biết đứng dậy sau mỗi lần trượt ngã với một bài học sâu sắc hơn. Kiên trì chính là chiếc chìa khóa lặng thầm mở ra cánh cửa của mọi ước mơ.",
@@ -1409,14 +1064,14 @@
         essay: "Trong hành trình khôn lớn của mỗi con người, lòng biết ơn chính là ngọn nguồn nuôi dưỡng nhân cách và kết nối yêu thương giữa người với người. Lòng biết ơn là sự trân trọng, khắc ghi những công lao, sự giúp đỡ mà gia đình, thầy cô và xã hội đã dành cho ta. Khi biết sống tri ân, ta sẽ nhận ra mình không hề đơn độc: phía sau mỗi bước trưởng thành luôn có giọt mồ hôi thầm lặng của cha mẹ, sự tận tụy dìu dắt của thầy cô và sự sẻ chia của cộng đồng. Từ đó, con người biết sống khiêm nhường, nhân ái và có trách nhiệm hơn để đền đáp những ân tình ấy. Truyền thống \"Uống nước nhớ nguồn\" của dân tộc Việt Nam hay những ngày tri ân thầy cô, thương binh liệt sĩ chính là minh chứng đẹp đẽ cho đạo lí sống biết ơn bền vững qua bao thế hệ. Trái lại, lối sống vô ơn, thờ ơ trước sự hi sinh của người khác sẽ khiến tâm hồn trở nên khô cằn, ích kỉ. Là học sinh lớp 9 đang đứng trước ngưỡng cửa kì thi tuyển sinh vào lớp 10, em hiểu rằng cách thể hiện lòng biết ơn thiết thực nhất với cha mẹ và thầy cô chính là nỗ lực tự học, rèn luyện mỗi ngày để xứng đáng với niềm tin yêu mà mọi người gửi gắm."
       },
       arenaQuestions: [
-        { id: "ar_01", q: "Trong bài thơ 'Đồng chí' (Chính Hữu), hình ảnh nào kết tinh vẻ đẹp tình đồng chí giữa chiến trường giá rét?", options: ["Ánh trăng đầu súng", "Đầu súng trăng treo", "Giếng nước gốc đa", "Mảnh trăng cuối rừng"], answer: 1 },
-        { id: "ar_02", q: "Biện pháp tu từ nào gọi sự vật bằng tên sự vật khác có quan hệ gần gũi (như bộ phận – toàn thể)?", options: ["Ẩn dụ", "Hoán dụ", "So sánh", "Nhân hóa"], answer: 1 },
-        { id: "ar_03", q: "Thành phần biệt lập nào dùng để bộc lộ tâm lí, cảm xúc của người nói (như: ôi, chao ơi, trời ơi)?", options: ["Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp", "Thành phần phụ chú"], answer: 1 },
-        { id: "ar_04", q: "Trong Chương trình GDPT 2018 môn Ngữ văn, văn bản nghị luận xã hội yêu cầu cốt lõi điều gì?", options: ["Kể lại một kỉ niệm tuổi thơ", "Nêu rõ ý kiến, lí lẽ sắc bén và bằng chứng xác thực", "Miêu tả cảnh đẹp quê hương", "Tóm tắt cốt truyện dân gian"], answer: 1 },
-        { id: "ar_05", q: "Câu ghép có hai vế nối với nhau bằng cặp quan hệ từ 'Tuy ... nhưng ...' biểu thị quan hệ ý nghĩa gì?", options: ["Nguyên nhân – kết quả", "Điều kiện – kết quả", "Tương phản", "Tăng tiến"], answer: 2 },
-        { id: "ar_06", q: "Từ 'xuân' trong câu 'Mùa xuân là Tết trồng cây / Làm cho đất nước càng ngày càng xuân' có hiện tượng từ vựng nào?", options: ["Từ đồng âm", "Từ nhiều nghĩa (nghĩa gốc và nghĩa chuyển)", "Từ mượn", "Từ địa phương"], answer: 1 },
-        { id: "ar_07", q: "Khi trích dẫn trực tiếp một câu thơ vào bài văn nghị luận, ta cần đặt câu thơ trong dấu câu nào?", options: ["Dấu ngoặc đơn", "Dấu ngoặc kép", "Dấu chấm lửng", "Dấu gạch ngang"], answer: 1 },
-        { id: "ar_08", q: "Yếu tố nào KHÔNG thuộc đặc trưng cơ bản của văn bản truyện?", options: ["Cốt truyện", "Nhân vật", "Người kể chuyện", "Vần và nhịp thơ"], answer: 3 }
+        { q: "Trong bài thơ 'Đồng chí' (Chính Hữu), hình ảnh nào kết tinh vẻ đẹp tình đồng chí giữa chiến trường giá rét?", options: ["Ánh trăng đầu súng", "Đầu súng trăng treo", "Giếng nước gốc đa", "Mảnh trăng cuối rừng"], answer: 1 },
+        { q: "Biện pháp tu từ nào gọi sự vật bằng tên sự vật khác có quan hệ gần gũi (như bộ phận – toàn thể)?", options: ["Ẩn dụ", "Hoán dụ", "So sánh", "Nhân hóa"], answer: 1 },
+        { q: "Thành phần biệt lập nào dùng để bộc lộ tâm lí, cảm xúc của người nói (như: ôi, chao ơi, trời ơi)?", options: ["Thành phần tình thái", "Thành phần cảm thán", "Thành phần gọi – đáp", "Thành phần phụ chú"], answer: 1 },
+        { q: "Trong Chương trình GDPT 2018 môn Ngữ văn, văn bản nghị luận xã hội yêu cầu cốt lõi điều gì?", options: ["Kể lại một kỉ niệm tuổi thơ", "Nêu rõ ý kiến, lí lẽ sắc bén và bằng chứng xác thực", "Miêu tả cảnh đẹp quê hương", "Tóm tắt cốt truyện dân gian"], answer: 1 },
+        { q: "Câu ghép có hai vế nối với nhau bằng cặp quan hệ từ 'Tuy ... nhưng ...' biểu thị quan hệ ý nghĩa gì?", options: ["Nguyên nhân – kết quả", "Điều kiện – kết quả", "Tương phản", "Tăng tiến"], answer: 2 },
+        { q: "Từ 'xuân' trong câu 'Mùa xuân là Tết trồng cây / Làm cho đất nước càng ngày càng xuân' có hiện tượng từ vựng nào?", options: ["Từ đồng âm", "Từ nhiều nghĩa (nghĩa gốc và nghĩa chuyển)", "Từ mượn", "Từ địa phương"], answer: 1 },
+        { q: "Khi trích dẫn trực tiếp một câu thơ vào bài văn nghị luận, ta cần đặt câu thơ trong dấu câu nào?", options: ["Dấu ngoặc đơn", "Dấu ngoặc kép", "Dấu chấm lửng", "Dấu gạch ngang"], answer: 1 },
+        { q: "Yếu tố nào KHÔNG thuộc đặc trưng cơ bản của văn bản truyện?", options: ["Cốt truyện", "Nhân vật", "Người kể chuyện", "Vần và nhịp thơ"], answer: 3 }
       ],
       mockExams: [
         {
@@ -1442,17 +1097,15 @@
       ]
     };
 
-    const STORAGE_KEY = "nv_ts10_langson_cloud_v9";
+    const STORAGE_KEY = "nv_ts10_langson_standalone_v3";
     const DEFAULT_STATE = {
       student: null,
       points: 0,
       library: [...window.APP_DATA.library],
       readingExercises: [...window.APP_DATA.readingExercises],
       prompts: [...window.APP_DATA.writingPrompts],
-      arenaQuestions: [...window.APP_DATA.arenaQuestions],
       mockExams: [...window.APP_DATA.mockExams],
       submissions: [],
-      classAchievements: [],
       arenaBest: 0,
       readingCompleted: []
     };
@@ -1469,80 +1122,194 @@
         return {
           ...DEFAULT_STATE,
           ...saved,
-          library: Array.isArray(saved.library) ? saved.library : [...window.APP_DATA.library],
-          readingExercises: Array.isArray(saved.readingExercises) ? saved.readingExercises : [...window.APP_DATA.readingExercises],
-          prompts: Array.isArray(saved.prompts) ? saved.prompts : [...window.APP_DATA.writingPrompts],
-          arenaQuestions: Array.isArray(saved.arenaQuestions) ? saved.arenaQuestions : [...window.APP_DATA.arenaQuestions],
-          mockExams: Array.isArray(saved.mockExams) ? saved.mockExams : [...window.APP_DATA.mockExams],
-          classAchievements: Array.isArray(saved.classAchievements) ? saved.classAchievements : []
+          library: saved.library && saved.library.length ? saved.library : [...window.APP_DATA.library],
+          readingExercises: saved.readingExercises && saved.readingExercises.length ? saved.readingExercises : [...window.APP_DATA.readingExercises],
+          prompts: saved.prompts && saved.prompts.length ? saved.prompts : [...window.APP_DATA.writingPrompts],
+          mockExams: saved.mockExams && saved.mockExams.length ? saved.mockExams : [...window.APP_DATA.mockExams]
         };
       } catch (e) {
         return { ...DEFAULT_STATE };
       }
     }
 
-    function saveState(shouldSyncCloud = true) {
+    function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       updateHeaderAndStats();
-      if (shouldSyncCloud) {
-        syncCurrentStudentAchievementToCloud();
+    }
+
+    /* TRÍCH XUẤT CHỮ TỪ FILE WORD (.DOCX) VÀ PDF (.PDF) */
+    async function extractTextFromWordOrPdf(file) {
+      const fileName = file.name.toLowerCase();
+      if (fileName.endsWith(".docx")) {
+        if (typeof mammoth === "undefined") {
+          throw new Error("Thư viện đọc Word đang tải, vui lòng kiểm tra kết nối mạng và thử lại.");
+        }
+        const arrayBuffer = await file.arrayBuffer();
+        const result = await mammoth.extractRawText({ arrayBuffer });
+        return result.value || "";
+      } else if (fileName.endsWith(".pdf")) {
+        if (typeof pdfjsLib === "undefined") {
+          throw new Error("Thư viện đọc PDF đang tải, vui lòng kiểm tra kết nối mạng và thử lại.");
+        }
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        let fullText = "";
+        for (let i = 1; i <= pdf.numPages; i++) {
+          const page = await pdf.getPage(i);
+          const textContent = await page.getTextContent();
+          fullText += textContent.items.map(item => item.str).join(" ") + "\n";
+        }
+        return fullText;
       }
+      throw new Error("Chỉ hỗ trợ định dạng .docx hoặc .pdf.");
     }
 
-    function escapeHtml(str) {
-      return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+    async function xuLyTaiWordVaPdf() {
+      const fileInput = document.getElementById("multiDocUpload");
+      const statusEl = document.getElementById("uploadDocStatus");
+      const file = fileInput.files[0];
 
-    function getStudentEssayCount() {
-      if (!state.student) return state.submissions.length;
-      const myCode = (state.student.code || "").trim().toLowerCase();
-      const myName = (state.student.name || "").trim().toLowerCase();
-      const matched = state.submissions.filter(s =>
-        (myCode && (s.studentCode || "").trim().toLowerCase() === myCode) ||
-        (myName && (s.studentName || "").trim().toLowerCase() === myName)
-      );
-      return matched.length;
-    }
+      if (!file) {
+        statusEl.style.color = "#e53e3e";
+        statusEl.textContent = "⚠️ Vui lòng chọn một file Word (.docx) hoặc PDF (.pdf) từ máy tính!";
+        return;
+      }
 
-    function getUnlockedBadgeCount() {
-      let count = 0;
-      if (state.points >= 10) count++;
-      if (state.readingCompleted.length >= 1) count++;
-      if (getStudentEssayCount() >= 1) count++;
-      if (state.arenaBest >= 50) count++;
-      return count;
-    }
+      statusEl.style.color = "#2b6cb0";
+      statusEl.textContent = "⏳ Đang đọc dữ liệu từ tệp và đồng bộ sang các khu vực...";
 
-    async function syncCurrentStudentAchievementToCloud() {
-      if (!isCloudConnected || !db || !state.student) return;
-      const rawKey = `${state.student.code}_${state.student.name}`
-        .toLowerCase()
-        .replace(/[^a-z0-9_-]/g, "_");
-      const docId = "HS_" + rawKey;
-      const essayCount = getStudentEssayCount();
-      const record = {
-        id: docId,
-        studentName: state.student.name,
-        className: state.student.className,
-        studentCode: state.student.code,
-        points: Number(state.points || 0),
-        rankTitle: getRank(Number(state.points || 0)),
-        readingCount: Array.isArray(state.readingCompleted) ? state.readingCompleted.length : 0,
-        arenaBest: Number(state.arenaBest || 0),
-        essayCount: essayCount,
-        badgesUnlocked: getUnlockedBadgeCount(),
-        updatedAt: Date.now(),
-        updatedDate: new Date().toLocaleString("vi-VN")
-      };
       try {
-        await db.collection("bang_thanh_tich").doc(docId).set(record, { merge: true });
-      } catch (e) {
-        console.warn("Sync achievement error:", e);
+        const rawText = await extractTextFromWordOrPdf(file);
+        if (!rawText.trim()) {
+          throw new Error("Tệp trống hoặc là file PDF dạng ảnh chụp (scan) không chọn được chữ.");
+        }
+
+        const layTruong = (tenThe) => {
+          const regex = new RegExp(`\\[${tenThe}\\]:?\\s*([\\s\\S]*?)(?=\\[(?:KHU_VUC|TIEU_DE|NGU_LIEU|CAU_HOI|GOI_Y)\\]|$)`, "i");
+          const match = rawText.match(regex);
+          return match ? match[1].trim() : "";
+        };
+
+        const khuVuc = layTruong("KHU_VUC").toUpperCase();
+        const tieuDe = layTruong("TIEU_DE") || file.name.replace(/\.(docx|pdf)$/i, "");
+        const nguLieu = layTruong("NGU_LIEU") || rawText.trim();
+        const cauHoi = layTruong("CAU_HOI");
+        const goiY = layTruong("GOI_Y");
+
+        let tenKhuVucHienThi = "2. Thư viện Ngữ văn";
+
+        if (khuVuc.includes("DOC_HIEU")) {
+          // Tách câu hỏi trắc nghiệm nếu có dạng Câu 1: ... A. ... B. ... C. ... D. ... Đáp án: A
+          const parsedQuestions = [];
+          const qBlocks = cauHoi.split(/(?=Câu\s*\d+\s*[:.])/i).filter(b => b.trim());
+          qBlocks.forEach((blk, i) => {
+            const optMatch = blk.match(/A\.\s*([\s\S]*?)B\.\s*([\s\S]*?)C\.\s*([\s\S]*?)D\.\s*([\s\S]*?)(?=Đáp án|Giải thích|$)/i);
+            const ansMatch = blk.match(/Đáp án\s*:?\s*([A-D])/i);
+            if (optMatch) {
+              const qTitle = blk.split(/A\./)[0].replace(/^Câu\s*\d+\s*[:.]\s*/i, "").trim();
+              const ansMap = { A: 0, B: 1, C: 2, D: 3 };
+              parsedQuestions.push({
+                level: i === 0 ? "Nhận biết" : (i === 1 ? "Thông hiểu" : "Vận dụng"),
+                q: qTitle || `Câu hỏi ${i + 1}`,
+                options: [optMatch[1].trim(), optMatch[2].trim(), optMatch[3].trim(), optMatch[4].trim()],
+                answer: ansMatch ? (ansMap[ansMatch[1].toUpperCase()] ?? 0) : 0,
+                explanation: goiY || "Đối chiếu trực tiếp ngữ liệu đã cho."
+              });
+            }
+          });
+
+          if (!parsedQuestions.length) {
+            parsedQuestions.push({
+              level: "Đọc hiểu tổng hợp",
+              q: cauHoi || "Đọc kĩ ngữ liệu trên và đối chiếu gợi ý hướng dẫn chấm.",
+              options: [
+                "Đã nắm vững nội dung và trả lời theo gợi ý",
+                "Cần xem lại phần hướng dẫn chấm chi tiết",
+                "Đang luyện tập kĩ năng phân tích ngữ liệu",
+                "Hoàn thành bước đọc hiểu văn bản"
+              ],
+              answer: 0,
+              explanation: goiY || "Học sinh đối chiếu câu trả lời với hướng dẫn của giáo viên."
+            });
+          }
+
+          state.readingExercises.unshift({
+            id: "dh_upload_" + Date.now(),
+            title: tieuDe,
+            genre: "Ngữ liệu giáo viên tải lên (" + file.name + ")",
+            passage: nguLieu,
+            questions: parsedQuestions
+          });
+          initReadingSelect();
+          tenKhuVucHienThi = "4. Phòng luyện đọc hiểu";
+        } else if (khuVuc.includes("LUYEN_VIET")) {
+          state.prompts.unshift({
+            id: "lv_upload_" + Date.now(),
+            title: tieuDe,
+            outline: nguLieu + (cauHoi ? "\n\nYêu cầu:\n" + cauHoi : ""),
+            rubric: goiY || "Thang điểm 10 theo chuẩn Ngữ văn THCS."
+          });
+          syncPromptsToDropdowns();
+          tenKhuVucHienThi = "5. Xưởng viết văn & 6. AI đánh giá bài viết";
+        } else if (khuVuc.includes("THI_THU")) {
+          state.mockExams.unshift({
+            id: "tt_upload_" + Date.now(),
+            title: tieuDe,
+            durationMinutes: 120,
+            part1: {
+              title: "PHẦN I. ĐỌC HIỂU (4,0 điểm)",
+              text: nguLieu,
+              tasks: cauHoi ? cauHoi.split("\n").filter(x => x.trim()) : ["Thực hiện các yêu cầu đọc hiểu theo đề bài."]
+            },
+            part2: {
+              title: "PHẦN II. VIẾT (6,0 điểm)",
+              question1: goiY || "Thực hiện phần viết đoạn văn / bài văn nghị luận theo cấu trúc đề thi.",
+              question2: ""
+            }
+          });
+          initMockExamSelect();
+          tenKhuVucHienThi = "8. Thi thử vào 10";
+        } else {
+          state.library.unshift({
+            id: "tv_upload_" + Date.now(),
+            category: "Tài liệu giáo viên tải lên",
+            grade: "Lớp 9 - Ôn thi 10",
+            title: tieuDe,
+            summary: "Tài liệu đồng bộ từ tệp: " + file.name,
+            content: rawText.trim()
+          });
+          renderLibrary();
+          tenKhuVucHienThi = "2. Thư viện Ngữ văn";
+        }
+
+        saveState();
+        statusEl.style.color = "#2f855a";
+        statusEl.textContent = `✅ Đã đẩy "${tieuDe}" đồng bộ thành công sang khu vực [${tenKhuVucHienThi}]!`;
+        fileInput.value = "";
+      } catch (err) {
+        statusEl.style.color = "#e53e3e";
+        statusEl.textContent = "❌ Lỗi: " + err.message;
       }
+    }
+
+    function taiMauFileGanThe() {
+      const sampleText = `[KHU_VUC]: DOC_HIEU
+[TIEU_DE]: Đọc hiểu văn bản thông tin – Công viên địa chất toàn cầu UNESCO Lạng Sơn
+[NGU_LIEU]: Công viên địa chất Lạng Sơn trải dài trên diện tích gần 5.000 km², lưu giữ những dấu tích tiến hóa địa chất hàng trăm triệu năm cùng kho tàng văn hóa đặc sắc của đồng bào các dân tộc Tày, Nùng, Dao...
+[CAU_HOI]: Câu 1: Văn bản trên cung cấp thông tin chính về địa danh nào?
+A. Công viên địa chất Lạng Sơn
+B. Vịnh Hạ Long
+C. Cao nguyên đá Đồng Văn
+D. Tràng An Ninh Bình
+Đáp án: A
+[GOI_Y]: Học sinh xác định đúng đối tượng thuyết minh của văn bản thông tin.`;
+      const blob = new Blob([sampleText], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Mau_chuan_gan_the_Word_PDF.txt";
+      a.click();
     }
 
     function switchTab(tabId, btnEl) {
@@ -1557,14 +1324,8 @@
         const btns = document.querySelectorAll(".nav-btn");
         if (btns[idx]) btns[idx].classList.add("active");
       }
-      if (tabId === "kv7") updateArenaStatsUI();
-      if (tabId === "kv8") initMockExamSelect();
       if (tabId === "kv9") renderAchievements();
-      if (tabId === "kv10") {
-        renderManagePromptsLists();
-        renderTeacherSubmissions();
-        renderTeacherAchievementsBoard();
-      }
+      if (tabId === "kv10") renderTeacherSubmissions();
       const nav = document.querySelector(".nav-bar");
       if (nav) nav.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
@@ -1587,7 +1348,7 @@
         return;
       }
       state.student = { name, className, code };
-      saveState(true);
+      saveState();
       closeLoginModal();
     }
 
@@ -1615,15 +1376,15 @@
       const list = document.getElementById("libraryList");
       const items = state.library.filter(item =>
         (!cat || item.category === cat) &&
-        ((item.title || "").toLowerCase().includes(kw) || (item.summary || "").toLowerCase().includes(kw) || (item.content || "").toLowerCase().includes(kw))
+        (item.title.toLowerCase().includes(kw) || item.summary.toLowerCase().includes(kw) || item.content.toLowerCase().includes(kw))
       );
       list.innerHTML = items.map(it => `
         <div class="stage-card" style="background:#fff;">
-          <span class="stage-num">${(it.category || "").normalize("NFC")}</span>
-          <h3>${(it.title || "").normalize("NFC")}</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">${(it.summary || "").normalize("NFC")}</p>
-          <div style="font-size:0.88rem; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px;">${(it.content || "").normalize("NFC")}</div>
-          <button class="btn btn-primary btn-sm" onclick="askTutorFromLib('${(it.title || "").replace(/'/g, "\\'")}')">🤖 Hỏi Gia sư AI về chuyên mục này</button>
+          <span class="stage-num">${it.category}</span>
+          <h3>${it.title}</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:8px;">${it.summary}</p>
+          <div style="font-size:0.88rem; white-space:pre-line; background:#f8fafc; padding:10px; border-radius:10px; margin-bottom:10px; max-height:240px; overflow-y:auto;">${it.content}</div>
+          <button class="btn btn-primary btn-sm" onclick="askTutorFromLib('${it.title.replace(/'/g, "\\'")}')">🤖 Hỏi Gia sư AI về chuyên mục này</button>
         </div>
       `).join("") || "<p>Không tìm thấy tài liệu phù hợp.</p>";
     }
@@ -1631,47 +1392,6 @@
     function askTutorFromLib(title) {
       document.getElementById("tutorContext").value = title;
       switchTab("kv3");
-    }
-
-    async function addNewLibraryByTeacher() {
-      const category = document.getElementById("newLibCategory").value;
-      const title = document.getElementById("newLibTitle").value.trim();
-      const summary = document.getElementById("newLibSummary").value.trim();
-      const content = document.getElementById("newLibContent").value.trim();
-
-      if (!title || !content) {
-        alert("Vui lòng nhập đầy đủ Tên chuyên đề và Nội dung kiến thức chi tiết.");
-        return;
-      }
-
-      const newLibItem = {
-        id: "tv_gv_" + Date.now(),
-        category,
-        grade: "Lớp 9 - Ôn thi 10",
-        title,
-        summary: summary || "Tài liệu ôn luyện trọng tâm do Nhóm GV Ngữ văn THCS biên soạn.",
-        content,
-        createdAt: Date.now()
-      };
-
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("thu_vien_ngu_van").doc(newLibItem.id).set(newLibItem);
-        } catch (e) {
-          alert("Lỗi lưu lên Firebase: " + e.message);
-          return;
-        }
-      } else {
-        state.library.unshift(newLibItem);
-        saveState(false);
-        renderLibrary();
-        renderManagePromptsLists();
-      }
-
-      document.getElementById("newLibTitle").value = "";
-      document.getElementById("newLibSummary").value = "";
-      document.getElementById("newLibContent").value = "";
-      alert(`Đã lưu chuyên đề "${title}" lên đám mây và đồng bộ sang Thư viện Ngữ văn trên mọi thiết bị!`);
     }
 
     function buildLocalPedagogicalTutorReply(question, context) {
@@ -1703,7 +1423,7 @@
       const isLocalFile = window.location.protocol === "file:";
       try {
         if (isLocalFile) throw new Error("LOCAL_FILE_MODE");
-        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/ai-tutor", {
+        const res = await fetch("/.netlify/functions/ai-tutor", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question, context })
@@ -1714,54 +1434,35 @@
         box.style.display = "block";
         box.textContent = data.reply;
       } catch (e) {
-        status.innerHTML = `<div class="notice-box">ℹ️ Đang chạy chế độ gợi mở sư phạm cục bộ trên máy tính.</div>`;
+        status.innerHTML = `<div class="notice-box">ℹ️ Đang chạy chế độ gợi mở sư phạm cục bộ trên máy tính (khi đưa lên Netlify + OpenAI API sẽ kết nối trực tiếp mô hình ngôn ngữ lớn).</div>`;
         box.style.display = "block";
         box.textContent = buildLocalPedagogicalTutorReply(question, context);
       } finally {
         state.points += 10;
-        saveState(true);
+        saveState();
         btn.disabled = false;
       }
     }
 
-    function filterReadingByTopic() {
-      const chosenTopic = document.getElementById("readingTopicSelect").value;
+    function initReadingSelect() {
       const sel = document.getElementById("readingSelect");
-      const filtered = state.readingExercises
-        .map((ex, originalIndex) => ({ ...ex, originalIndex }))
-        .filter(ex => chosenTopic === "ALL" || (ex.topic || "Văn bản truyện ngắn") === chosenTopic);
-
-      if (!filtered.length) {
-        sel.innerHTML = `<option value="-1">(Chưa có đề nào trong thư mục chủ đề này)</option>`;
-        document.getElementById("readingMetaBadge").innerHTML = "";
-        document.getElementById("readingPassageBox").textContent = "Thư mục chủ đề này hiện chưa có đề luyện. Giáo viên có thể thêm đề mới tại Góc giáo viên.";
-        document.getElementById("readingQuestionsBox").innerHTML = "";
-        document.getElementById("readingResultBox").innerHTML = "";
-        return;
-      }
-
-      sel.innerHTML = filtered.map(ex => `<option value="${ex.originalIndex}">${ex.title.normalize("NFC")}</option>`).join("");
+      sel.innerHTML = state.readingExercises.map((ex, i) => `<option value="${i}">${ex.title} (${ex.genre})</option>`).join("");
       renderReadingExercise();
     }
 
-    function initReadingSelect() {
-      filterReadingByTopic();
-    }
-
     function renderReadingExercise() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10);
-      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
+      const idx = parseInt(document.getElementById("readingSelect").value, 10) || 0;
       const ex = state.readingExercises[idx];
-      document.getElementById("readingMetaBadge").innerHTML = `<span class="stage-num">📁 Thư mục: ${(ex.topic || ex.genre || "").normalize("NFC")}</span>`;
-      document.getElementById("readingPassageBox").textContent = (ex.passage || "").normalize("NFC");
+      if (!ex) return;
+      document.getElementById("readingPassageBox").textContent = ex.passage;
       document.getElementById("readingResultBox").innerHTML = "";
       document.getElementById("readingQuestionsBox").innerHTML = ex.questions.map((q, qi) => `
         <div class="card" style="background:#f8fafc; padding:14px;">
           <span class="stage-num">Mức độ: ${q.level}</span>
-          <p style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${(q.q || "").normalize("NFC")}</p>
+          <p style="font-weight:700; margin-bottom:8px;">Câu ${qi + 1}: ${q.q}</p>
           ${q.options.map((opt, oi) => `
             <label style="display:block; font-weight:400; margin:5px 0; cursor:pointer;">
-              <input type="radio" name="rq_${qi}" value="${oi}" style="width:auto; margin-right:8px;" /> ${(opt || "").normalize("NFC")}
+              <input type="radio" name="rq_${qi}" value="${oi}" style="width:auto; margin-right:8px;" /> ${opt}
             </label>
           `).join("")}
         </div>
@@ -1769,8 +1470,7 @@
     }
 
     function submitReading() {
-      const idx = parseInt(document.getElementById("readingSelect").value, 10);
-      if (isNaN(idx) || idx < 0 || !state.readingExercises[idx]) return;
+      const idx = parseInt(document.getElementById("readingSelect").value, 10) || 0;
       const ex = state.readingExercises[idx];
       let correct = 0;
       const details = ex.questions.map((q, qi) => {
@@ -1787,94 +1487,16 @@
       const earned = correct * 15;
       state.points += earned;
       if (!state.readingCompleted.includes(ex.id)) state.readingCompleted.push(ex.id);
-      saveState(true);
+      saveState();
       document.getElementById("readingResultBox").innerHTML = `
         <div class="notice-box"><strong>Kết quả: Đúng ${correct}/${ex.questions.length} câu (+${earned} điểm thưởng)</strong></div>
         ${details}
       `;
     }
 
-    function parseTeacherReadingQuestion(rawStr, levelName) {
-      const parts = rawStr.split("|").map(s => s.trim()).filter(Boolean);
-      const qText = parts[0] || `Câu hỏi mức độ ${levelName}`;
-      const rawOpts = parts.slice(1);
-      let answerIdx = 0;
-      const cleanOpts = (rawOpts.length ? rawOpts : ["Phương án A", "Phương án B", "Phương án C", "Phương án D"]).map((opt, i) => {
-        if (opt.startsWith("*")) {
-          answerIdx = i;
-          return opt.slice(1).trim();
-        }
-        return opt;
-      });
-      return {
-        level: levelName,
-        q: qText,
-        options: cleanOpts,
-        answer: answerIdx,
-        explanation: `Đáp án chính xác theo hướng dẫn chấm của giáo viên là: "${cleanOpts[answerIdx]}".`
-      };
-    }
-
-    async function addNewReadingByTeacher() {
-      const topic = document.getElementById("newReadingTopic").value;
-      const title = document.getElementById("newReadingTitle").value.trim();
-      const passage = document.getElementById("newReadingPassage").value.trim();
-      const q1Raw = document.getElementById("newReadingQ1").value.trim();
-      const q2Raw = document.getElementById("newReadingQ2").value.trim();
-      const q3Raw = document.getElementById("newReadingQ3").value.trim();
-
-      if (!title || !passage) {
-        alert("Vui lòng nhập đầy đủ Tiêu đề đề và Ngữ liệu văn bản đọc hiểu.");
-        return;
-      }
-
-      const newExercise = {
-        id: "dh_gv_" + Date.now(),
-        topic,
-        title,
-        genre: `${topic} (Ngữ liệu ngoài SGK)`,
-        passage,
-        createdAt: Date.now(),
-        questions: [
-          parseTeacherReadingQuestion(q1Raw || "Xác định phương thức biểu đạt chính của đoạn trích trên. | *Tự sự | Biểu cảm | Nghị luận | Thuyết minh", "Nhận biết"),
-          parseTeacherReadingQuestion(q2Raw || "Nêu nội dung chính của đoạn trích trên. | Phương án A | *Phương án B | Phương án C | Phương án D", "Thông hiểu"),
-          parseTeacherReadingQuestion(q3Raw || "Thông điệp ý nghĩa nhất rút ra từ văn bản là gì? | Phương án A | Phương án B | *Phương án C | Phương án D", "Vận dụng")
-        ]
-      };
-
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("bai_doc_hieu").doc(newExercise.id).set(newExercise);
-        } catch (e) {
-          alert("Lỗi lưu lên Firebase: " + e.message);
-          return;
-        }
-      } else {
-        state.readingExercises.unshift(newExercise);
-        saveState(false);
-        filterReadingByTopic();
-        renderManagePromptsLists();
-      }
-
-      document.getElementById("readingTopicSelect").value = topic;
-      filterReadingByTopic();
-      document.getElementById("newReadingTitle").value = "";
-      document.getElementById("newReadingPassage").value = "";
-      document.getElementById("newReadingQ1").value = "";
-      document.getElementById("newReadingQ2").value = "";
-      document.getElementById("newReadingQ3").value = "";
-      alert(`Đã lưu đề mới vào thư mục "${topic}" và đồng bộ lên đám mây cho toàn bộ học sinh!`);
-    }
-
     function syncPromptsToDropdowns() {
       const wSel = document.getElementById("workshopPromptSelect");
       const gSel = document.getElementById("graderPromptSelect");
-      if (!state.prompts.length) {
-        wSel.innerHTML = `<option value="-1">(Chưa có đề luyện viết nào)</option>`;
-        gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>`;
-        document.getElementById("workshopOutlineBox").textContent = "Chưa có đề luyện viết. Giáo viên có thể thêm đề tại Góc giáo viên.";
-        return;
-      }
       const opts = state.prompts.map((p, i) => `<option value="${i}">${p.title}</option>`).join("");
       wSel.innerHTML = opts;
       gSel.innerHTML = `<option value="">-- Nhập đề bài tùy chỉnh bên dưới --</option>` + opts;
@@ -1938,7 +1560,7 @@
       }
     }
 
-    function handleFileUpload(event) {
+    async function handleFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
       const info = document.getElementById("uploadPreviewInfo");
@@ -1952,24 +1574,31 @@
           uploadedImageBase64 = reader.result;
           img.src = uploadedImageBase64;
           img.style.display = "block";
-          info.textContent = `Đã tải ảnh bài làm: ${file.name}. AI sẽ trực tiếp đọc chữ viết từ ảnh này.`;
+          info.textContent = `Đã tải ảnh bài làm: ${file.name}. AI sẽ trực tiếp đọc chữ viết từ ảnh này khi kết nối OpenAI API.`;
         };
         reader.readAsDataURL(file);
-      } else if (file.name.endsWith(".txt")) {
+      } else if (file.name.toLowerCase().endsWith(".txt")) {
         const reader = new FileReader();
         reader.onload = () => {
           document.getElementById("graderEssayText").value = reader.result;
           info.textContent = `Đã đọc nội dung từ tệp văn bản: ${file.name}`;
         };
         reader.readAsText(file, "UTF-8");
-      } else {
-        info.textContent = `Đã chọn tệp ${file.name}. Với tệp Word/PDF, cô/em có thể sao chép nội dung dán vào khung bên trái hoặc chụp ảnh trang bài làm.`;
+      } else if (file.name.toLowerCase().endsWith(".docx") || file.name.toLowerCase().endsWith(".pdf")) {
+        info.textContent = `⏳ Đang trích xuất chữ từ tệp ${file.name}...`;
+        try {
+          const text = await extractTextFromWordOrPdf(file);
+          document.getElementById("graderEssayText").value = text.trim();
+          info.textContent = `✅ Đã trích xuất thành công nội dung từ ${file.name} vào khung bài làm!`;
+        } catch (err) {
+          info.textContent = `❌ Không đọc được tệp ${file.name}: ${err.message}`;
+        }
       }
     }
 
     function loadSampleForTesting() {
       const sample = window.APP_DATA.sampleTestSubmission;
-      const p = state.prompts.find(x => x.id === sample.promptId) || state.prompts[0] || { title: "Bàn về giá trị của lòng biết ơn trong cuộc sống.", rubric: "Thang điểm 10." };
+      const p = state.prompts.find(x => x.id === sample.promptId) || state.prompts[0];
       document.getElementById("graderPromptTitle").value = p.title;
       document.getElementById("graderRubric").value = p.rubric;
       document.getElementById("graderEssayText").value = sample.essay;
@@ -1994,7 +1623,7 @@
       const sampleQuote = sentences.length > 1 ? sentences[1].trim() : (essayText.slice(0, 90) || "Bài nộp qua ảnh chụp");
       return {
         detected_type: isParagraph ? "Đoạn văn Nghị luận xã hội (~200 chữ)" : "Bài văn Nghị luận Ngữ văn THCS",
-        clarification_notice: "Đang chạy chế độ đánh giá Rubric cục bộ trên máy tính.",
+        clarification_notice: "Đang chạy chế độ đánh giá Rubric cục bộ trên máy tính (khi triển khai lên Netlify + OpenAI API sẽ dùng AI phân tích ngữ nghĩa chuyên sâu).",
         total_score: total,
         max_score: 10,
         criteria_scores: [
@@ -2050,7 +1679,7 @@
       const isLocalFile = window.location.protocol === "file:";
       try {
         if (isLocalFile) throw new Error("LOCAL_FILE");
-        const res = await fetch("https://api-ngu-van-10.hieu240580.workers.dev/grade-essay", {
+        const res = await fetch("/.netlify/functions/grade-essay", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -2065,40 +1694,27 @@
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || "API_ERROR");
         r = data.result;
-        statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo và toàn văn bài làm đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
+        statusBox.innerHTML = `<div class="success-box">✅ AI đã hoàn tất phân tích! Điểm tham khảo đã được gửi về Góc giáo viên chờ xác nhận chính thức (+30 điểm thưởng).</div>`;
       } catch (err) {
         r = evaluateEssayLocally(promptTitle, essayText);
-        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn! Toàn văn bài làm và kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
+        statusBox.innerHTML = `<div class="success-box">✅ Đã hoàn tất chấm theo Rubric chuẩn (Chế độ chạy trực tiếp trên máy tính)! Kết quả đã gửi về Góc giáo viên (+30 điểm thưởng).</div>`;
       }
 
-      const safeImageForFirestore = uploadedImageBase64 && uploadedImageBase64.length < 750000 ? uploadedImageBase64 : "";
-      const submissionObj = {
+      state.points += 30;
+      state.submissions.unshift({
         id: "SUB_" + Date.now(),
-        createdAt: Date.now(),
         date: new Date().toLocaleString("vi-VN"),
         studentName: state.student ? state.student.name : "Học sinh tự do",
         className: state.student ? state.student.className : "9",
         studentCode: state.student ? state.student.code : "N/A",
         promptTitle,
         essayText: essayText || "[Bài nộp qua ảnh chụp chữ viết]",
-        imageBase64: safeImageForFirestore,
         aiScore: r.total_score,
         teacherScore: r.total_score,
         status: "Chờ GV xác nhận",
         aiFeedback: r
-      };
-
-      state.points += 30;
-      state.submissions.unshift(submissionObj);
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("ket_qua_hoc_sinh").doc(submissionObj.id).set(submissionObj);
-        } catch (e) {
-          console.warn("Save submission error:", e);
-        }
-      }
-
-      saveState(true);
+      });
+      saveState();
       renderAiFeedbackCard(r, resultContainer);
       btn.disabled = false;
     }
@@ -2161,73 +1777,9 @@
       `;
     }
 
-    // KHU VỰC 7: ĐẤU TRƯỜNG TRI THỨC ĐỒNG BỘ FIREBASE
     let arenaIdx = 0, arenaScore = 0, arenaCombo = 0, arenaTimeLeft = 15, arenaTimerId = null;
 
-    function updateArenaStatsUI() {
-      const countEl = document.getElementById("arenaTotalCount");
-      const introEl = document.getElementById("arenaIntroText");
-      const total = state.arenaQuestions.length;
-      if (countEl) countEl.textContent = total;
-      if (introEl) introEl.textContent = `Sẵn sàng chinh phục ${total} câu hỏi trắc nghiệm nhanh về Tiếng Việt, Văn học và Kĩ năng làm bài thi vào 10?`;
-    }
-
-    async function addNewArenaQuestionByTeacher() {
-      const qText = document.getElementById("newArenaQuestion").value.trim();
-      const rawOptsStr = document.getElementById("newArenaOptions").value.trim();
-      if (!qText || !rawOptsStr) {
-        alert("Vui lòng nhập đầy đủ Nội dung câu hỏi và 4 phương án trả lời.");
-        return;
-      }
-
-      const rawOpts = rawOptsStr.split("|").map(s => s.trim()).filter(Boolean);
-      if (rawOpts.length < 2) {
-        alert("Vui lòng nhập ít nhất 2 phương án trả lời cách nhau bởi dấu | (ví dụ: Đáp án A | *Đáp án B đúng | Đáp án C | Đáp án D).");
-        return;
-      }
-
-      let answerIdx = 0;
-      const cleanOpts = rawOpts.map((opt, i) => {
-        if (opt.startsWith("*")) {
-          answerIdx = i;
-          return opt.slice(1).trim();
-        }
-        return opt;
-      });
-
-      const newArenaItem = {
-        id: "ar_gv_" + Date.now(),
-        q: qText,
-        options: cleanOpts,
-        answer: answerIdx,
-        createdAt: Date.now()
-      };
-
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("dau_truong_tri_thuc").doc(newArenaItem.id).set(newArenaItem);
-        } catch (e) {
-          alert("Lỗi lưu lên Firebase: " + e.message);
-          return;
-        }
-      } else {
-        state.arenaQuestions.unshift(newArenaItem);
-        saveState(false);
-        updateArenaStatsUI();
-        renderManagePromptsLists();
-      }
-
-      document.getElementById("newArenaQuestion").value = "";
-      document.getElementById("newArenaOptions").value = "";
-      alert("Đã lưu câu hỏi mới lên đám mây và đồng bộ sang Đấu trường tri thức cho toàn bộ học sinh!");
-    }
-
     function startArena() {
-      const list = state.arenaQuestions;
-      if (!list || !list.length) {
-        alert("Hiện chưa có câu hỏi nào trong Đấu trường tri thức. Giáo viên có thể thêm câu hỏi tại Góc giáo viên.");
-        return;
-      }
       arenaIdx = 0; arenaScore = 0; arenaCombo = 0;
       document.getElementById("arenaScore").textContent = "0";
       document.getElementById("arenaCombo").textContent = "0";
@@ -2236,15 +1788,15 @@
 
     function showArenaQuestion() {
       clearInterval(arenaTimerId);
-      const list = state.arenaQuestions;
+      const list = window.APP_DATA.arenaQuestions;
       if (arenaIdx >= list.length) {
         state.points += arenaScore;
         if (arenaScore > state.arenaBest) state.arenaBest = arenaScore;
-        saveState(true);
+        saveState();
         document.getElementById("arenaArea").innerHTML = `
           <div class="success-box">
             <h3>🎉 Hoàn thành Đấu trường tri thức!</h3>
-            <p>Tổng điểm đạt được: <strong>${arenaScore} điểm</strong> (Đã cộng vào Bảng thành tích &amp; đồng bộ về Góc giáo viên).</p>
+            <p>Tổng điểm đạt được: <strong>${arenaScore} điểm</strong> (Đã cộng vào Bảng thành tích).</p>
           </div>
           <button class="btn btn-primary" onclick="startArena()">Chơi lại vòng mới</button>
         `;
@@ -2257,9 +1809,9 @@
       document.getElementById("arenaArea").innerHTML = `
         <div class="stage-card">
           <span class="stage-num">Câu ${arenaIdx + 1} / ${list.length}</span>
-          <h3 style="margin:8px 0;">${(item.q || "").normalize("NFC")}</h3>
+          <h3 style="margin:8px 0;">${item.q}</h3>
           <div class="grid-2" style="margin-top:10px;">
-            ${item.options.map((opt, i) => `<button class="btn btn-secondary" style="justify-content:flex-start; text-align:left;" onclick="answerArena(${i})">${String.fromCharCode(65+i)}. ${(opt || "").normalize("NFC")}</button>`).join("")}
+            ${item.options.map((opt, i) => `<button class="btn btn-secondary" style="justify-content:flex-start; text-align:left;" onclick="answerArena(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`).join("")}
           </div>
         </div>
       `;
@@ -2279,7 +1831,7 @@
 
     function answerArena(choice) {
       clearInterval(arenaTimerId);
-      const item = state.arenaQuestions[arenaIdx];
+      const item = window.APP_DATA.arenaQuestions[arenaIdx];
       if (choice === item.answer) {
         arenaCombo++;
         arenaScore += 10 + arenaCombo * 2;
@@ -2292,34 +1844,24 @@
       showArenaQuestion();
     }
 
-    // KHU VỰC 8: PHÒNG THI THỬ ĐỒNG BỘ FIREBASE
     function initMockExamSelect() {
       const sel = document.getElementById("mockExamSelect");
-      if (!sel) return;
-      if (!state.mockExams.length) {
-        sel.innerHTML = `<option value="-1">(Chưa có đề thi thử nào)</option>`;
-        document.getElementById("mockExamContainer").innerHTML = `<p style="color:var(--text-muted);">Hiện chưa có đề thi thử. Giáo viên có thể thêm đề tại Góc giáo viên.</p>`;
-        return;
-      }
-      sel.innerHTML = state.mockExams.map((ex, i) => `<option value="${i}">${(ex.title || "").normalize("NFC")}</option>`).join("");
+      sel.innerHTML = state.mockExams.map((m, i) => `<option value="${i}">${m.title}</option>`).join("");
       renderMockExams();
     }
 
     function renderMockExams() {
-      const sel = document.getElementById("mockExamSelect");
-      const idx = sel ? (parseInt(sel.value, 10) || 0) : 0;
-      const ex = state.mockExams[idx];
-      if (!ex) return;
-      const tasksText = Array.isArray(ex.part1.tasks) ? ex.part1.tasks.join("\n") : (ex.part1.tasks || "");
+      const idx = parseInt(document.getElementById("mockExamSelect").value, 10) || 0;
+      const ex = state.mockExams[idx] || state.mockExams[0];
       document.getElementById("mockExamContainer").innerHTML = `
         <div class="stage-card">
-          <span class="stage-num">Thời gian làm bài: ${ex.durationMinutes || 120} phút</span>
-          <h3>${(ex.title || "").normalize("NFC")}</h3>
+          <span class="stage-num">Thời gian làm bài: ${ex.durationMinutes} phút</span>
+          <h3>${ex.title}</h3>
           <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${(ex.part1.title || "PHẦN I. ĐỌC HIỂU (4,0 điểm)").normalize("NFC")}</strong>\n${(ex.part1.text || "").normalize("NFC")}\n\n${tasksText.normalize("NFC")}
+            <strong>${ex.part1.title}</strong>\n${ex.part1.text}\n\n${ex.part1.tasks.join("\n")}
           </div>
           <div class="notice-box" style="white-space:pre-line; background:#fff;">
-            <strong>${(ex.part2.title || "PHẦN II. VIẾT (6,0 điểm)").normalize("NFC")}</strong>\n${(ex.part2.question1 || "").normalize("NFC")}\n\n${(ex.part2.question2 || "").normalize("NFC")}
+            <strong>${ex.part2.title}</strong>\n${ex.part2.question1}${ex.part2.question2 ? "\n\n" + ex.part2.question2 : ""}
           </div>
           <label for="mockAnswerBox">Bài làm thi thử của em:</label>
           <textarea id="mockAnswerBox" rows="10" placeholder="Trình bày bài làm thi thử của em tại đây..."></textarea>
@@ -2329,76 +1871,17 @@
     }
 
     function sendMockToAi() {
-      const sel = document.getElementById("mockExamSelect");
-      const idx = sel ? (parseInt(sel.value, 10) || 0) : 0;
+      const idx = parseInt(document.getElementById("mockExamSelect").value, 10) || 0;
       const ex = state.mockExams[idx] || state.mockExams[0];
-      if (ex) {
-        document.getElementById("graderPromptTitle").value = `[${ex.title}] ${ex.part2.question1} / ${ex.part2.question2}`;
-      }
+      document.getElementById("graderPromptTitle").value = ex.part2.question1 + (ex.part2.question2 ? " / " + ex.part2.question2 : "");
       document.getElementById("graderEssayText").value = document.getElementById("mockAnswerBox").value;
       switchTab("kv6");
-    }
-
-    async function addNewMockExamByTeacher() {
-      const title = document.getElementById("newMockTitle").value.trim();
-      const durationMinutes = parseInt(document.getElementById("newMockDuration").value, 10) || 120;
-      const part1Text = document.getElementById("newMockPart1Text").value.trim();
-      const part1TasksRaw = document.getElementById("newMockPart1Tasks").value.trim();
-      const part2Q1 = document.getElementById("newMockPart2Q1").value.trim();
-      const part2Q2 = document.getElementById("newMockPart2Q2").value.trim();
-
-      if (!title || !part1Text || (!part2Q1 && !part2Q2)) {
-        alert("Vui lòng nhập đầy đủ Tên đề thi thử, Ngữ liệu Phần I và yêu cầu Phần II.");
-        return;
-      }
-
-      const tasksArr = part1TasksRaw
-        ? part1TasksRaw.split("\n").map(line => line.trim()).filter(Boolean)
-        : ["Câu 1 (1,0 điểm): Xác định phương thức biểu đạt chính của đoạn trích.", "Câu 2 (1,0 điểm): Nêu nội dung chính của văn bản.", "Câu 3 (1,0 điểm): Phân tích tác dụng biện pháp tu từ nổi bật.", "Câu 4 (1,0 điểm): Rút ra thông điệp ý nghĩa nhất đối với bản thân."];
-
-      const newMock = {
-        id: "thi_thu_gv_" + Date.now(),
-        title,
-        durationMinutes,
-        createdAt: Date.now(),
-        part1: {
-          title: "PHẦN I. ĐỌC HIỂU (4,0 điểm)",
-          text: part1Text,
-          tasks: tasksArr
-        },
-        part2: {
-          title: "PHẦN II. VIẾT (6,0 điểm)",
-          question1: part2Q1 || "Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 200 chữ) trình bày suy nghĩ của em về thông điệp rút ra từ ngữ liệu Phần I.",
-          question2: part2Q2 || "Câu 2 (4,0 điểm): Viết bài văn nghị luận phân tích một tác phẩm/đoạn trích văn học hiện đại."
-        }
-      };
-
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("de_thi_thu").doc(newMock.id).set(newMock);
-        } catch (e) {
-          alert("Lỗi lưu lên Firebase: " + e.message);
-          return;
-        }
-      } else {
-        state.mockExams.unshift(newMock);
-        saveState(false);
-        initMockExamSelect();
-        renderManagePromptsLists();
-      }
-
-      document.getElementById("newMockTitle").value = "";
-      document.getElementById("newMockPart1Text").value = "";
-      document.getElementById("newMockPart1Tasks").value = "";
-      document.getElementById("newMockPart2Q1").value = "";
-      document.getElementById("newMockPart2Q2").value = "";
-      alert("Đã lưu đề thi thử mới lên đám mây và đồng bộ sang Phòng thi thử cho toàn bộ học sinh!");
     }
 
     function renderAchievements() {
       document.getElementById("statTotalPoints").textContent = state.points;
       document.getElementById("statRankTitle").textContent = getRank(state.points);
-      document.getElementById("statEssayCount").textContent = getStudentEssayCount();
+      document.getElementById("statEssayCount").textContent = state.submissions.length;
 
       const chart = document.getElementById("progressBarChart");
       const recent = [...state.submissions].slice(0, 8).reverse();
@@ -2421,7 +1904,7 @@
       const badges = [
         { icon: "🌱", name: "Khởi hành Tri thức", desc: "Đăng nhập hoặc đạt 10 điểm đầu tiên", unlocked: state.points >= 10 },
         { icon: "📖", name: "Chuyên gia Đọc hiểu", desc: "Hoàn thành bài luyện đọc hiểu", unlocked: state.readingCompleted.length >= 1 },
-        { icon: "✍️", name: "Cây bút Chăm chỉ", desc: "Có ít nhất 1 bài viết được AI chấm", unlocked: getStudentEssayCount() >= 1 },
+        { icon: "✍️", name: "Cây bút Chăm chỉ", desc: "Có ít nhất 1 bài viết được AI chấm", unlocked: state.submissions.length >= 1 },
         { icon: "⚡", name: "Chiến thần Tốc độ", desc: "Đạt từ 50 điểm tại Đấu trường tri thức", unlocked: state.arenaBest >= 50 }
       ];
       document.getElementById("badgesGrid").innerHTML = badges.map(b => `
@@ -2439,447 +1922,92 @@
       if (pin === "201810") {
         document.getElementById("teacherLockCard").style.display = "none";
         document.getElementById("teacherDashboard").style.display = "block";
-        renderManagePromptsLists();
         renderTeacherSubmissions();
-        renderTeacherAchievementsBoard();
       } else {
         document.getElementById("teacherPinError").innerHTML = `<div class="error-box">Mã PIN chưa chính xác.</div>`;
       }
     }
 
-    async function addNewPromptByTeacher() {
+    function addNewPromptByTeacher() {
       const title = document.getElementById("newPromptTitle").value.trim();
       const outline = document.getElementById("newPromptOutline").value.trim();
       const rubric = document.getElementById("newPromptRubric").value.trim();
       if (!title) { alert("Vui lòng nhập nội dung đề bài mới."); return; }
-
-      const newPrompt = {
+      state.prompts.unshift({
         id: "gv_" + Date.now(),
         title,
         outline: outline || "1. Mở bài/Mở đoạn\n2. Thân bài/Thân đoạn\n3. Kết bài/Kết đoạn",
-        rubric: rubric || "Thang điểm 10 theo chuẩn Ngữ văn THCS.",
-        createdAt: Date.now()
-      };
-
-      if (isCloudConnected && db) {
-        try {
-          await db.collection("de_luyen_viet").doc(newPrompt.id).set(newPrompt);
-        } catch (e) {
-          alert("Lỗi lưu lên Firebase: " + e.message);
-          return;
-        }
-      } else {
-        state.prompts.unshift(newPrompt);
-        saveState(false);
-        syncPromptsToDropdowns();
-        renderManagePromptsLists();
-      }
-
+        rubric: rubric || "Thang điểm 10 theo chuẩn Ngữ văn THCS."
+      });
+      saveState();
+      syncPromptsToDropdowns();
       document.getElementById("newPromptTitle").value = "";
       document.getElementById("newPromptOutline").value = "";
       document.getElementById("newPromptRubric").value = "";
-      alert("Đã lưu đề mới lên đám mây và đồng bộ trực tiếp sang Xưởng viết văn của toàn bộ học sinh!");
-    }
-
-    function renderManagePromptsLists() {
-      const libBody = document.getElementById("manageLibraryListBody");
-      const rBody = document.getElementById("manageReadingListBody");
-      const wBody = document.getElementById("manageWritingListBody");
-      const aBody = document.getElementById("manageArenaListBody");
-      const mBody = document.getElementById("manageMockListBody");
-      if (!libBody || !rBody || !wBody || !aBody || !mBody) return;
-
-      if (!state.library.length) {
-        libBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có tài liệu nào trong Thư viện Ngữ văn.</td></tr>`;
-      } else {
-        libBody.innerHTML = state.library.map((item, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><span class="stage-num">${item.category || "Chuyên đề Ngữ văn"}</span></td>
-            <td><strong>${item.title}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteLibraryItem(${idx})">🗑️ Xóa mục</button></td>
-          </tr>
-        `).join("");
-      }
-
-      if (!state.readingExercises.length) {
-        rBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề đọc hiểu nào trong danh sách.</td></tr>`;
-      } else {
-        rBody.innerHTML = state.readingExercises.map((ex, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><span class="stage-num">${ex.topic || "Văn bản truyện ngắn"}</span></td>
-            <td><strong>${ex.title}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteReadingExercise(${idx})">🗑️ Xóa đề</button></td>
-          </tr>
-        `).join("");
-      }
-
-      if (!state.prompts.length) {
-        wBody.innerHTML = `<tr><td colspan="3" style="text-align:center;">Chưa có đề luyện viết nào trong danh sách.</td></tr>`;
-      } else {
-        wBody.innerHTML = state.prompts.map((p, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${p.title}</strong></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteWritingPrompt(${idx})">🗑️ Xóa đề</button></td>
-          </tr>
-        `).join("");
-      }
-
-      if (!state.arenaQuestions.length) {
-        aBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có câu hỏi nào trong Đấu trường tri thức.</td></tr>`;
-      } else {
-        aBody.innerHTML = state.arenaQuestions.map((ar, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${ar.q}</strong></td>
-            <td><span class="stage-num">${(ar.options && ar.options[ar.answer]) || ""}</span></td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteArenaQuestion(${idx})">🗑️ Xóa câu</button></td>
-          </tr>
-        `).join("");
-      }
-
-      if (!state.mockExams.length) {
-        mBody.innerHTML = `<tr><td colspan="4" style="text-align:center;">Chưa có đề thi thử nào trong danh sách.</td></tr>`;
-      } else {
-        mBody.innerHTML = state.mockExams.map((ex, idx) => `
-          <tr>
-            <td>${idx + 1}</td>
-            <td><strong>${ex.title}</strong></td>
-            <td>${ex.durationMinutes || 120} phút</td>
-            <td><button class="btn btn-danger btn-sm" onclick="deleteMockExam(${idx})">🗑️ Xóa đề</button></td>
-          </tr>
-        `).join("");
-      }
-    }
-
-    async function deleteLibraryItem(idx) {
-      const item = state.library[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa chuyên đề:\n"${item.title}" khỏi Thư viện Ngữ văn trên mọi thiết bị không?`)) return;
-
-      if (isCloudConnected && db && (item.docId || item.id)) {
-        try {
-          await db.collection("thu_vien_ngu_van").doc(item.docId || item.id).delete();
-        } catch (e) {
-          alert("Lỗi xóa trên Firebase: " + e.message);
-          return;
-        }
-      }
-      state.library.splice(idx, 1);
-      saveState(false);
-      renderLibrary();
-      renderManagePromptsLists();
-    }
-
-    async function deleteReadingExercise(idx) {
-      const item = state.readingExercises[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa đề đọc hiểu:\n"${item.title}" khỏi mọi thiết bị không?`)) return;
-
-      if (isCloudConnected && db && (item.docId || item.id)) {
-        try {
-          await db.collection("bai_doc_hieu").doc(item.docId || item.id).delete();
-        } catch (e) {
-          alert("Lỗi xóa trên Firebase: " + e.message);
-          return;
-        }
-      }
-      state.readingExercises.splice(idx, 1);
-      saveState(false);
-      filterReadingByTopic();
-      renderManagePromptsLists();
-    }
-
-    async function deleteWritingPrompt(idx) {
-      const item = state.prompts[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa đề luyện viết:\n"${item.title}" khỏi mọi thiết bị không?`)) return;
-
-      if (isCloudConnected && db && (item.docId || item.id)) {
-        try {
-          await db.collection("de_luyen_viet").doc(item.docId || item.id).delete();
-        } catch (e) {
-          alert("Lỗi xóa trên Firebase: " + e.message);
-          return;
-        }
-      }
-      state.prompts.splice(idx, 1);
-      saveState(false);
-      syncPromptsToDropdowns();
-      renderManagePromptsLists();
-    }
-
-    async function deleteArenaQuestion(idx) {
-      const item = state.arenaQuestions[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa câu hỏi Đấu trường:\n"${item.q}" khỏi mọi thiết bị không?`)) return;
-
-      if (isCloudConnected && db && (item.docId || item.id)) {
-        try {
-          await db.collection("dau_truong_tri_thuc").doc(item.docId || item.id).delete();
-        } catch (e) {
-          alert("Lỗi xóa trên Firebase: " + e.message);
-          return;
-        }
-      }
-      state.arenaQuestions.splice(idx, 1);
-      saveState(false);
-      updateArenaStatsUI();
-      renderManagePromptsLists();
-    }
-
-    async function deleteMockExam(idx) {
-      const item = state.mockExams[idx];
-      if (!item) return;
-      if (!confirm(`Cô có chắc chắn muốn xóa đề thi thử:\n"${item.title}" khỏi mọi thiết bị không?`)) return;
-
-      if (isCloudConnected && db && (item.docId || item.id)) {
-        try {
-          await db.collection("de_thi_thu").doc(item.docId || item.id).delete();
-        } catch (e) {
-          alert("Lỗi xóa trên Firebase: " + e.message);
-          return;
-        }
-      }
-      state.mockExams.splice(idx, 1);
-      saveState(false);
-      initMockExamSelect();
-      renderManagePromptsLists();
-    }
-
-    async function seedDefaultPromptsToCloud() {
-      if (!isCloudConnected || !db) {
-        alert("Chưa kết nối Firebase.");
-        return;
-      }
-      if (!confirm("Đẩy toàn bộ bộ tài liệu Thư viện Ngữ văn, đề Đọc hiểu, Luyện viết, Câu hỏi Đấu trường & Đề Thi thử mẫu lên Firebase Firestore?")) return;
-      try {
-        for (let k = 0; k < window.APP_DATA.library.length; k++) {
-          const lib = { ...window.APP_DATA.library[k], createdAt: Date.now() - k * 1000 };
-          await db.collection("thu_vien_ngu_van").doc(lib.id).set(lib);
-        }
-        for (let i = 0; i < window.APP_DATA.readingExercises.length; i++) {
-          const item = { ...window.APP_DATA.readingExercises[i], createdAt: Date.now() - i * 1000 };
-          await db.collection("bai_doc_hieu").doc(item.id).set(item);
-        }
-        for (let j = 0; j < window.APP_DATA.writingPrompts.length; j++) {
-          const p = { ...window.APP_DATA.writingPrompts[j], createdAt: Date.now() - j * 1000 };
-          await db.collection("de_luyen_viet").doc(p.id).set(p);
-        }
-        for (let m = 0; m < window.APP_DATA.arenaQuestions.length; m++) {
-          const ar = { ...window.APP_DATA.arenaQuestions[m], createdAt: Date.now() - m * 1000 };
-          await db.collection("dau_truong_tri_thuc").doc(ar.id).set(ar);
-        }
-        for (let n = 0; n < window.APP_DATA.mockExams.length; n++) {
-          const mk = { ...window.APP_DATA.mockExams[n], createdAt: Date.now() - n * 1000 };
-          await db.collection("de_thi_thu").doc(mk.id).set(mk);
-        }
-        alert("Đã đẩy toàn bộ bộ tài liệu Thư viện, đề mẫu, Đấu trường & Phòng Thi thử lên Firebase Firestore thành công!");
-      } catch (e) {
-        alert("Lỗi đồng bộ Firebase: " + e.message);
-      }
-    }
-
-    function countWordsHelper(str) {
-      const clean = (str || "").trim();
-      if (!clean || clean === "[Bài nộp qua ảnh chụp chữ viết]") return 0;
-      return clean.split(/\s+/).length;
+      alert("Đã thêm đề mới và đồng bộ trực tiếp sang Xưởng viết văn của học sinh!");
     }
 
     function renderTeacherSubmissions() {
       const tbody = document.getElementById("teacherSubmissionsBody");
-      if (!tbody) return;
       if (!state.submissions.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Chưa có bài nộp nào từ học sinh.</td></tr>`;
         return;
       }
-      tbody.innerHTML = state.submissions.map((s, idx) => {
-        const wCount = countWordsHelper(s.essayText);
-        const lengthLabel = s.imageBase64
-          ? (wCount > 0 ? `${wCount} từ + Ảnh` : "Ảnh viết tay")
-          : (wCount > 0 ? `${wCount} từ` : "N/A");
-        return `
-          <tr>
-            <td><strong>${escapeHtml(s.studentName)}</strong><br/><small>${escapeHtml(s.date)}</small></td>
-            <td>${escapeHtml(s.className)} / ${escapeHtml(s.studentCode)}</td>
-            <td>${escapeHtml(s.promptTitle)}</td>
-            <td><span style="font-size:0.84rem; color:var(--text-muted);">${lengthLabel}</span></td>
-            <td>${s.aiScore}</td>
-            <td><input type="number" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:76px; margin:0;" onchange="updateTeacherScore(${idx}, this.value)" /></td>
-            <td><span class="stage-num">${escapeHtml(s.status)}</span></td>
-            <td>
-              <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-primary btn-sm" onclick="openSubmissionEssayModal(${idx})">📄 Xem bài làm</button>
-                <button class="btn btn-success btn-sm" onclick="confirmSubmission(${idx})">✔ Xác nhận</button>
-              </div>
-            </td>
-          </tr>
-        `;
-      }).join("");
+      tbody.innerHTML = state.submissions.map((s, idx) => `
+        <tr>
+          <td><strong>${s.studentName}</strong><br/><small>${s.date}</small></td>
+          <td>${s.className} / ${s.studentCode}</td>
+          <td>${s.promptTitle}</td>
+          <td>${s.aiScore}</td>
+          <td><input type="number" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:78px; margin:0;" onchange="updateTeacherScore(${idx}, this.value)" /></td>
+          <td><span class="stage-num">${s.status}</span></td>
+          <td><button class="btn btn-success btn-sm" onclick="confirmSubmission(${idx})">✔ Xác nhận điểm</button></td>
+        </tr>
+      `).join("");
     }
 
-    function openSubmissionEssayModal(idx) {
-      const s = state.submissions[idx];
-      if (!s) return;
-      const wCount = countWordsHelper(s.essayText);
-      const fb = s.aiFeedback || {};
-      const criteriaHtml = Array.isArray(fb.criteria_scores) && fb.criteria_scores.length
-        ? `
-          <h3 style="margin-top:14px;">📊 Bảng điểm thành phần AI gợi ý (Tổng: ${s.aiScore} / 10 điểm)</h3>
-          <table>
-            <thead><tr><th>Tiêu chí</th><th>Điểm</th><th>Nhận xét AI</th></tr></thead>
-            <tbody>
-              ${fb.criteria_scores.map(c => `<tr><td>${escapeHtml(c.name)}</td><td><strong>${c.score}/${c.max}</strong></td><td>${escapeHtml(c.reason)}</td></tr>`).join("")}
-            </tbody>
-          </table>
-        `
-        : "";
-
-      const imageHtml = s.imageBase64
-        ? `<div style="margin:10px 0;"><p style="font-weight:700; margin-bottom:6px;">📷 Ảnh chụp bài làm viết tay của học sinh:</p><img src="${s.imageBase64}" alt="Ảnh bài viết học sinh" style="max-width:100%; border-radius:12px; border:1px solid #cbd5e0;" /></div>`
-        : "";
-
-      const body = document.getElementById("essayViewModalBody");
-      body.innerHTML = `
-        <div class="notice-box" style="margin-top:0;">
-          <div><strong>👤 Học sinh:</strong> ${escapeHtml(s.studentName)} &nbsp;|&nbsp; <strong>Lớp / SBD:</strong> ${escapeHtml(s.className)} / ${escapeHtml(s.studentCode)}</div>
-          <div style="margin-top:4px;"><strong>🕒 Thời gian nộp:</strong> ${escapeHtml(s.date)} &nbsp;|&nbsp; <strong>Trạng thái:</strong> <span class="stage-num" style="margin:0;">${escapeHtml(s.status)}</span></div>
-        </div>
-
-        <h3>📌 Đề bài:</h3>
-        <div style="background:#f8fafc; padding:10px 14px; border-radius:10px; border:1px solid #e2e8f0; font-weight:600;">${escapeHtml(s.promptTitle)}</div>
-
-        <h3>✍️ Toàn văn bài làm của học sinh ${wCount > 0 ? `(${wCount} từ)` : ""}:</h3>
-        <div class="essay-full-reader">${escapeHtml(s.essayText || "(Không có nội dung văn bản)")}</div>
-        ${imageHtml}
-        ${criteriaHtml}
-
-        <div class="stage-card" style="margin-top:16px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <label for="modalTeacherScoreInput" style="margin:0;">Điểm GV xác nhận (Thang 10):</label>
-            <input type="number" id="modalTeacherScoreInput" step="0.25" min="0" max="10" value="${s.teacherScore}" style="width:90px; margin:0;" />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-success" onclick="confirmSubmissionFromModal(${idx})">✔ Lưu điểm &amp; Xác nhận chính thức</button>
-            <button class="btn btn-secondary" onclick="closeEssayViewModal()">Đóng</button>
-          </div>
-        </div>
-      `;
-      document.getElementById("essayViewModal").classList.add("open");
+    function updateTeacherScore(idx, val) {
+      state.submissions[idx].teacherScore = parseFloat(val);
+      saveState();
     }
 
-    function closeEssayViewModal() {
-      document.getElementById("essayViewModal").classList.remove("open");
-    }
-
-    async function confirmSubmissionFromModal(idx) {
-      const inputEl = document.getElementById("modalTeacherScoreInput");
-      if (inputEl) {
-        await updateTeacherScore(idx, inputEl.value);
-      }
-      await confirmSubmission(idx);
-      closeEssayViewModal();
-    }
-
-    async function updateTeacherScore(idx, val) {
-      const s = state.submissions[idx];
-      if (!s) return;
-      s.teacherScore = parseFloat(val);
-      if (isCloudConnected && db && (s.docId || s.id)) {
-        await db.collection("ket_qua_hoc_sinh").doc(s.docId || s.id).update({ teacherScore: s.teacherScore });
-      }
-      saveState(false);
-    }
-
-    async function confirmSubmission(idx) {
-      const s = state.submissions[idx];
-      if (!s) return;
-      s.status = "GV đã xác nhận";
-      if (isCloudConnected && db && (s.docId || s.id)) {
-        await db.collection("ket_qua_hoc_sinh").doc(s.docId || s.id).update({ status: "GV đã xác nhận", teacherScore: s.teacherScore });
-      }
-      saveState(false);
+    function confirmSubmission(idx) {
+      state.submissions[idx].status = "GV đã xác nhận";
+      saveState();
       renderTeacherSubmissions();
     }
 
-    function getFilteredAchievements() {
-      const kw = (document.getElementById("achSearchInput")?.value || "").trim().toLowerCase();
-      const cls = (document.getElementById("achClassFilter")?.value || "").trim().toLowerCase();
-      return [...state.classAchievements]
-        .sort((a, b) => Number(b.points || 0) - Number(a.points || 0))
-        .filter(item =>
-          (!kw || (item.studentName || "").toLowerCase().includes(kw) || (item.studentCode || "").toLowerCase().includes(kw)) &&
-          (!cls || (item.className || "").toLowerCase().includes(cls))
-        );
-    }
-
-    function renderTeacherAchievementsBoard() {
-      const tbody = document.getElementById("teacherAchievementsBody");
-      if (!tbody) return;
-      const list = getFilteredAchievements();
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;">Chưa có dữ liệu thành tích học sinh đồng bộ từ Firebase (Học sinh cần bấm "Đăng nhập / Đổi HS" và làm bài để hệ thống tự động ghi nhận).</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = list.map((item, idx) => {
-        const medal = idx === 0 ? "🥇 1" : (idx === 1 ? "🥈 2" : (idx === 2 ? "🥉 3" : `${idx + 1}`));
-        return `
-          <tr>
-            <td><strong>${medal}</strong></td>
-            <td><strong>${escapeHtml(item.studentName || "")}</strong></td>
-            <td>${escapeHtml(item.className || "")} / ${escapeHtml(item.studentCode || "")}</td>
-            <td><strong style="color:#5b3cc4;">${item.points || 0}</strong></td>
-            <td><span class="stage-num">${escapeHtml(item.rankTitle || getRank(item.points || 0))}</span></td>
-            <td>${item.readingCount || 0} bài</td>
-            <td>${item.arenaBest || 0} đ</td>
-            <td>${item.essayCount || 0} bài</td>
-            <td>${item.badgesUnlocked || 0} / 4</td>
-            <td><small>${escapeHtml(item.updatedDate || "")}</small></td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function exportAchievementsCsvReport() {
-      const list = getFilteredAchievements();
-      const rows = [["Hang", "Ho va ten", "Lop", "Ma ho so / SBD", "Tong diem tich luy", "Danh hieu", "So bai Doc hieu", "Diem cao nhat Dau truong", "So bai viet da cham", "So huy hieu", "Cap nhat lan cuoi"]];
-      list.forEach((item, idx) => {
-        rows.push([
-          idx + 1,
-          `"${(item.studentName || "").replace(/"/g, '""')}"`,
-          `"${(item.className || "").replace(/"/g, '""')}"`,
-          `"${(item.studentCode || "").replace(/"/g, '""')}"`,
-          item.points || 0,
-          `"${(item.rankTitle || getRank(item.points || 0)).replace(/"/g, '""')}"`,
-          item.readingCount || 0,
-          item.arenaBest || 0,
-          item.essayCount || 0,
-          `${item.badgesUnlocked || 0}/4`,
-          `"${(item.updatedDate || "").replace(/"/g, '""')}"`
-        ]);
+    function exportCsvReport() {
+      const rows = [["Ho ten", "Lop", "Ma ho so/SBD", "Thoi gian", "De bai", "Diem AI", "Diem GV xac nhan", "Trang thai"]];
+      state.submissions.forEach(s => {
+        rows.push([s.studentName, s.className, s.studentCode, s.date, `"${s.promptTitle.replace(/"/g, '""')}"`, s.aiScore, s.teacherScore, s.status]);
       });
       const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Tong_hop_thanh_tich_lop_Ngu_van_10.csv";
+      a.download = "Bao_cao_on_thi_Ngu_van_10.csv";
       a.click();
     }
 
-    function exportCsvReport() {
-      const rows = [["Ho ten", "Lop", "Ma ho so/SBD", "Thoi gian", "De bai", "So tu", "Diem AI", "Diem GV xac nhan", "Trang thai"]];
-      state.submissions.forEach(s => {
-        rows.push([s.studentName, s.className, s.studentCode, s.date, `"${s.promptTitle.replace(/"/g, '""')}"`, countWordsHelper(s.essayText), s.aiScore, s.teacherScore, s.status]);
-      });
-      const csvContent = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
-      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    function exportHtmlSnapshot() {
+      // Đóng gói cả dữ liệu đã tải từ Word/PDF vào tệp HTML xuất ra để đưa lên GitHub chia sẻ cho toàn bộ học sinh
+      const syncedData = {
+        library: state.library,
+        readingExercises: state.readingExercises,
+        writingPrompts: state.prompts,
+        sampleTestSubmission: window.APP_DATA.sampleTestSubmission,
+        arenaQuestions: window.APP_DATA.arenaQuestions,
+        mockExams: state.mockExams
+      };
+      let html = document.documentElement.outerHTML;
+      html = html.replace(/window\.APP_DATA\s*=\s*\{[\s\S]*?\};\s*(?=const STORAGE_KEY)/, `window.APP_DATA = ${JSON.stringify(syncedData, null, 2)};\n\n    `);
+      const blob = new Blob(["<!DOCTYPE html>\n" + html], { type: "text/html;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "Bao_cao_bai_nop_Ngu_van_10.csv";
+      a.download = "index.html";
       a.click();
     }
 
@@ -2887,9 +2015,7 @@
     renderLibrary();
     initReadingSelect();
     syncPromptsToDropdowns();
-    updateArenaStatsUI();
     initMockExamSelect();
-    initFirebaseCloud();
   </script>
 </body>
 </html>
