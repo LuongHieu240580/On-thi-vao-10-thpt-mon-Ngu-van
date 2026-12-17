@@ -334,12 +334,11 @@
       <button class="tab-btn" data-zone="zone7" onclick="showZone('zone7')">7. Đấu trường tri thức</button>
       <button class="tab-btn" data-zone="zone8" onclick="showZone('zone8')">8. Thi thử vào 10</button>
       <button class="tab-btn" data-zone="zone9" onclick="showZone('zone9')">9. Bảng thành tích</button>
-      <button class="tab-btn" data-zone="zone10" onclick="showZone('zone10')">10. Góc giáo viên 🔒</button>
+      <button class="tab-btn" data-zone="zone10" onclick="showZone('zone10')">10. Góc giáo viên</button>
     </div>
   </div>
 
   <main>
-    <!-- KHU VỰC 1 -->
     <section id="zone1" class="zone active">
       <div class="card">
         <h2>Lộ trình 4 chặng chinh phục Ngữ văn vào lớp 10 THPT</h2>
@@ -373,7 +372,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 2 -->
     <section id="zone2" class="zone">
       <div class="card">
         <h2>Khu vực 2 – Thư viện Ngữ văn (5 Chủ đề trọng tâm)</h2>
@@ -383,11 +381,10 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 3 -->
     <section id="zone3" class="zone">
       <div class="card">
         <h2>Khu vực 3 – Gia sư AI (Gợi mở sư phạm, không làm bài thay)</h2>
-        <div class="alert">Gia sư AI hướng dẫn cách đọc hiểu, tìm ý và lập dàn ý theo 5 chủ đề GDPT 2018. Khi triển khai thực tế, có thể kết nối Netlify Function / Cloudflare Worker gọi API an toàn (không đưa API key vào frontend).</div>
+        <div class="alert">Gia sư AI hướng dẫn cách đọc hiểu, tìm ý và lập dàn ý theo 5 chủ đề GDPT 2018.</div>
         <label>Chủ đề cần hỏi</label>
         <select id="tutorTopic"></select>
         <label>Câu hỏi của em</label>
@@ -397,7 +394,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 4 -->
     <section id="zone4" class="zone">
       <div class="card">
         <h2>Khu vực 4 – Phòng luyện Đọc hiểu (3 mức độ: Nhận biết – Thông hiểu – Vận dụng)</h2>
@@ -406,7 +402,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 5 -->
     <section id="zone5" class="zone">
       <div class="card">
         <h2>Khu vực 5 – Xưởng viết văn</h2>
@@ -444,7 +439,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 6 -->
     <section id="zone6" class="zone">
       <div class="card">
         <h2>Khu vực 6 – AI đánh giá bài viết (Quy trình 7 bước &amp; Rubric thang 10)</h2>
@@ -467,7 +461,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 7 -->
     <section id="zone7" class="zone">
       <div class="card">
         <h2>Khu vực 7 – Đấu trường tri thức (20 giây/câu · Chuỗi Combo)</h2>
@@ -483,7 +476,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 8 -->
     <section id="zone8" class="zone">
       <div class="card">
         <h2>Khu vực 8 – Phòng thi thử vào lớp 10 (5 Chủ đề)</h2>
@@ -492,7 +484,6 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 9 -->
     <section id="zone9" class="zone">
       <div class="card">
         <h2>Khu vực 9 – Bảng thành tích &amp; Tiến bộ học tập</h2>
@@ -511,11 +502,10 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 10 - GÓC GIÁO VIÊN -->
     <section id="zone10" class="zone">
       <div class="card" id="teacherLockCard">
         <h2>Khu vực 10 – Góc giáo viên (Bảo vệ bằng mã PIN)</h2>
-        <p class="muted">Nhập mã PIN quản trị để mở bảng điều khiển thêm, xem, duyệt nhận xét AI, xuất báo cáo và <strong>xóa nội dung bị lỗi</strong>.</p>
+        <p class="muted">Nhập mã PIN quản trị để mở bảng điều khiển thêm, xem, duyệt nhận xét AI, xuất báo cáo và <strong>xóa nội dung bị lỗi</strong> (bấm 2 lần vào nút Xóa để xác nhận xóa ngay).</p>
         <div style="max-width:300px;">
           <label>Mã PIN quản trị (mặc định: 1234)</label>
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN..." />
@@ -533,6 +523,7 @@
               <button class="btn btn-danger btn-sm" onclick="lockTeacher()">Khóa lại</button>
             </div>
           </div>
+          <div id="teacherStatusBar" class="alert" style="display:none;margin-top:10px;"></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
           <div class="teacher-tabs">
             <button class="btn btn-primary btn-sm" onclick="showTeacherTab('tAdd')">+ Thêm nội dung / Giao đề</button>
@@ -540,7 +531,6 @@
             <button class="btn btn-outline btn-sm" onclick="showTeacherTab('tSubmissions')">Bài nộp HS &amp; Duyệt điểm AI</button>
           </div>
 
-          <!-- Tab Thêm -->
           <div id="tAdd" class="teacher-tab">
             <div class="grid-2">
               <div>
@@ -572,8 +562,8 @@
             </div>
           </div>
 
-          <!-- Tab Quản lý & Xóa -->
           <div id="tManage" class="teacher-tab" style="display:none;">
+            <p class="muted">Mẹo: Bấm <strong>Xóa</strong> lần 1 để bật chế độ <strong>Xác nhận xóa</strong>, bấm thêm lần nữa để xóa hẳn khỏi danh sách.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
               <select id="tFilterType" style="max-width:260px;margin:0;" onchange="renderTeacherManage()">
                 <option value="all">Tất cả khu vực</option>
@@ -588,7 +578,6 @@
             <div id="tManageTable"></div>
           </div>
 
-          <!-- Tab Bài nộp HS -->
           <div id="tSubmissions" class="teacher-tab" style="display:none;">
             <div id="tSubTable"></div>
           </div>
@@ -597,7 +586,6 @@
     </section>
   </main>
 
-  <!-- Modal Đăng nhập học sinh -->
   <div class="modal-backdrop" id="loginModal">
     <div class="modal">
       <h2 style="margin-top:0;color:var(--primary);">Đăng nhập học sinh</h2>
@@ -683,12 +671,21 @@
     let arenaCombo = 0;
     let arenaScore = 0;
     let currentArenaQ = null;
+    let pendingDeleteId = null;
+    let pendingDeleteTimer = null;
 
     function saveAll() {
       localStorage.setItem(KEYS.items, JSON.stringify(items));
       localStorage.setItem(KEYS.subs, JSON.stringify(subs));
       localStorage.setItem(KEYS.student, JSON.stringify(student));
       localStorage.setItem(KEYS.scores, JSON.stringify(scores));
+    }
+
+    function showTeacherNotice(msg) {
+      const bar = document.getElementById("teacherStatusBar");
+      if (!bar) return;
+      bar.style.display = "block";
+      bar.innerText = msg;
     }
 
     function topicName(id) {
@@ -777,7 +774,7 @@
     function askTutor() {
       const topic = document.getElementById("tutorTopic").value;
       const q = document.getElementById("tutorQuestion").value.trim();
-      if (!q) { alert("Em hãy nhập câu hỏi trước nhé."); return; }
+      if (!q) { showTeacherNotice("Vui lòng nhập câu hỏi trước khi gửi."); return; }
       document.getElementById("tutorAnswer").innerHTML = `
         <div class="stage-card">
           <span class="tag">${topicName(topic)}</span>
@@ -900,7 +897,7 @@
       const prompt = document.getElementById("gradePrompt").value.trim() || "Bài viết tự do";
       const text = document.getElementById("gradeText").value.trim();
       if (text.length < 20) {
-        alert("Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự để đánh giá.");
+        document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn">Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự để đánh giá.</div>`;
         return;
       }
       const words = text.split(/\s+/).length;
@@ -1005,7 +1002,7 @@
       const cls = document.getElementById("loginClass").value.trim();
       const code = document.getElementById("loginCode").value.trim();
       if (!name || !cls || !/^[a-zA-Z0-9]+$/.test(code)) {
-        alert("Vui lòng nhập đầy đủ Họ tên, Lớp và Mã HS chỉ gồm chữ cái và số (không kí tự đặc biệt).");
+        closeLoginModal();
         return;
       }
       student = { name, cls, code };
@@ -1022,19 +1019,20 @@
       document.getElementById("studentRankBadge").innerText = totalPts >= 50 ? "Học giả Văn học" : "Tân binh Văn học";
     }
 
-    // Góc giáo viên
     function unlockTeacher() {
       const pin = document.getElementById("teacherPinInput").value.trim();
       if (pin !== TEACHER_PIN) {
-        alert("Mã PIN không đúng. Mã PIN mặc định là: 1234");
+        showTeacherNotice("Mã PIN không đúng (mặc định là 1234).");
         return;
       }
       document.getElementById("teacherLockCard").style.display = "none";
       document.getElementById("teacherPanel").style.display = "block";
+      showTeacherNotice("Đã mở khóa Góc giáo viên. Bấm Xóa 2 lần để xóa hẳn mục.");
       renderTeacherManage();
       renderTeacherSubmissions();
     }
     function lockTeacher() {
+      pendingDeleteId = null;
       document.getElementById("teacherLockCard").style.display = "block";
       document.getElementById("teacherPanel").style.display = "none";
       document.getElementById("teacherPinInput").value = "";
@@ -1054,7 +1052,7 @@
       const content = document.getElementById("tItemContent").value.trim();
       const answer = document.getElementById("tItemAnswer").value.trim();
       if (!title || !content) {
-        alert("Cô vui lòng nhập đầy đủ Tiêu đề và Nội dung.");
+        showTeacherNotice("Vui lòng nhập đầy đủ Tiêu đề và Nội dung trước khi đưa lên hệ thống.");
         return;
       }
       items.unshift({
@@ -1069,29 +1067,53 @@
       renderReading();
       renderExams();
       renderTeacherManage();
-      alert("Đã đưa nội dung lên hệ thống thành công!");
+      showTeacherNotice("Đã thêm nội dung mới lên hệ thống.");
     }
 
     function xoaNoiDungGV(id) {
-      if (!confirm("Cô có chắc chắn muốn XÓA mục này không? Dữ liệu sẽ bị xóa đồng bộ khỏi danh sách và các khu vực học sinh.")) {
+      const targetId = String(id);
+      if (pendingDeleteId !== targetId) {
+        pendingDeleteId = targetId;
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderTeacherManage();
+        }, 5000);
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa hẳn mục này.");
+        renderTeacherManage();
         return;
       }
-      items = items.filter(it => String(it.id) !== String(id));
+      pendingDeleteId = null;
+      clearTimeout(pendingDeleteTimer);
+      items = items.filter(it => String(it.id) !== targetId);
       saveAll();
       renderTeacherManage();
       renderLibrary();
       renderReading();
       renderExams();
+      showTeacherNotice("Đã xóa mục khỏi hệ thống và cập nhật danh sách.");
     }
 
     function xoaBaiNopGV(id) {
-      if (!confirm("Cô có chắc chắn muốn XÓA bài nộp này không?")) {
+      const targetId = String(id);
+      if (pendingDeleteId !== targetId) {
+        pendingDeleteId = targetId;
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderTeacherSubmissions();
+        }, 5000);
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa bài nộp này.");
+        renderTeacherSubmissions();
         return;
       }
-      subs = subs.filter(s => String(s.id) !== String(id));
+      pendingDeleteId = null;
+      clearTimeout(pendingDeleteTimer);
+      subs = subs.filter(s => String(s.id) !== targetId);
       saveAll();
       renderTeacherSubmissions();
       renderAchievements();
+      showTeacherNotice("Đã xóa bài nộp của học sinh.");
     }
 
     function renderTeacherManage() {
@@ -1114,18 +1136,25 @@
               <th>Khu vực</th>
               <th>Chủ đề</th>
               <th>Tiêu đề &amp; Nội dung</th>
-              <th style="width:90px;">Thao tác</th>
+              <th style="width:120px;">Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            ${filtered.map(it => `
-              <tr>
-                <td><span class="tag">${labelType[it.type] || it.type}</span></td>
-                <td>${topicName(it.topic)}</td>
-                <td><strong>${it.title}</strong><br/><span class="muted">${it.content.slice(0, 140)}...</span></td>
-                <td><button class="btn btn-danger btn-sm" onclick="xoaNoiDungGV('${it.id}')">Xóa</button></td>
-              </tr>
-            `).join("")}
+            ${filtered.map(it => {
+              const isConfirm = pendingDeleteId === String(it.id);
+              return `
+                <tr>
+                  <td><span class="tag">${labelType[it.type] || it.type}</span></td>
+                  <td>${topicName(it.topic)}</td>
+                  <td><strong>${it.title}</strong><br/><span class="muted">${it.content.slice(0, 140)}...</span></td>
+                  <td>
+                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaNoiDungGV('${it.id}')">
+                      ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>`;
     }
@@ -1144,19 +1173,26 @@
               <th>Đề bài</th>
               <th>Điểm AI</th>
               <th>Ghi chú GV</th>
-              <th style="width:90px;">Thao tác</th>
+              <th style="width:120px;">Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            ${subs.map(s => `
-              <tr>
-                <td><strong>${s.studentName}</strong><br/><span class="muted">Lớp ${s.studentClass} · ${s.studentCode}</span></td>
-                <td>${s.prompt}<br/><span class="muted">${s.createdAt}</span></td>
-                <td><strong>${s.aiScore}</strong></td>
-                <td>${s.teacherNote}</td>
-                <td><button class="btn btn-danger btn-sm" onclick="xoaBaiNopGV('${s.id}')">Xóa</button></td>
-              </tr>
-            `).join("")}
+            ${subs.map(s => {
+              const isConfirm = pendingDeleteId === String(s.id);
+              return `
+                <tr>
+                  <td><strong>${s.studentName}</strong><br/><span class="muted">Lớp ${s.studentClass} · ${s.studentCode}</span></td>
+                  <td>${s.prompt}<br/><span class="muted">${s.createdAt}</span></td>
+                  <td><strong>${s.aiScore}</strong></td>
+                  <td>${s.teacherNote}</td>
+                  <td>
+                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaBaiNopGV('${s.id}')">
+                      ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>`;
     }
