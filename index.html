@@ -305,7 +305,32 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+    .attach-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin: 6px 0 10px;
+    }
+    .attach-preview {
+      margin-bottom: 10px;
+      padding: 8px 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      font-size: 12.5px;
+    }
+    .attach-preview img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 6px;
+      display: block;
+      margin-top: 6px;
+      border: 1px solid #e2e8f0;
+    }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 </head>
 <body>
   <header>
@@ -517,7 +542,7 @@
         <h2>Khu vực 10 – Góc giáo viên (Bảo vệ bằng mã PIN)</h2>
         <p class="muted">Nhập mã PIN quản trị để mở bảng điều khiển thêm, xem, duyệt nhận xét AI, xuất báo cáo và <strong>xóa nội dung bị lỗi</strong>.</p>
         <div style="max-width:300px;">
-          <label>Mã PIN quản trị (mặc định: 1234)</label>
+          <label>Mã PIN quản trị giáo viên</label>
           <input type="password" id="teacherPinInput" placeholder="Nhập mã PIN..." />
           <button class="btn btn-primary" onclick="unlockTeacher()">Mở khóa Góc giáo viên</button>
         </div>
@@ -533,6 +558,7 @@
               <button class="btn btn-danger btn-sm" onclick="lockTeacher()">Khóa lại</button>
             </div>
           </div>
+          <div id="teacherStatusBar" class="alert" style="display:none;margin-top:10px;"></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
           <div class="teacher-tabs">
             <button class="btn btn-primary btn-sm" onclick="showTeacherTab('tAdd')">+ Thêm nội dung / Giao đề</button>
@@ -559,21 +585,38 @@
                   <option value="Vận dụng">Vận dụng</option>
                   <option value="Đề chuẩn">Đề chuẩn</option>
                 </select>
+                <div class="stage-card" style="margin-top:8px;">
+                  <strong style="font-size:13px;">Đính kèm / Dán từ Word, PDF hoặc Ảnh máy tính</strong>
+                  <p class="muted" style="margin:4px 0 8px;">Cô có thể bấm chọn tệp (.docx, .pdf, .txt, .png, .jpg) hoặc nhấn <strong>Ctrl + V</strong> ngay trong ô Nội dung để dán ảnh/văn bản.</p>
+                  <div class="attach-toolbar">
+                    <label class="btn btn-outline btn-sm" style="margin:0;">
+                      Chọn Word / PDF / TXT
+                      <input type="file" id="tDocFileInput" accept=".docx,.pdf,.txt" style="display:none;" onchange="handleTeacherDocFile(event)" />
+                    </label>
+                    <label class="btn btn-outline btn-sm" style="margin:0;">
+                      Tải ảnh từ máy tính
+                      <input type="file" id="tImgFileInput" accept="image/*" style="display:none;" onchange="handleTeacherImageFile(event)" />
+                    </label>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="clearTeacherAttachment()">Xóa tệp/ảnh đính kèm</button>
+                  </div>
+                  <div id="tAttachmentPreview" class="attach-preview" style="display:none;"></div>
+                </div>
               </div>
               <div>
                 <label>Tiêu đề / Tên bài / Tên đề</label>
                 <input type="text" id="tItemTitle" placeholder="Ví dụ: Đọc hiểu đoạn trích Truyện Lục Vân Tiên..." />
-                <label>Nội dung / Ngữ liệu / Câu hỏi</label>
-                <textarea id="tItemContent" placeholder="Nhập nội dung kiến thức, ngữ liệu hoặc yêu cầu đề bài..."></textarea>
+                <label>Nội dung / Ngữ liệu / Câu hỏi (hỗ trợ dán trực tiếp Ctrl + V)</label>
+                <textarea id="tItemContent" onpaste="handleTeacherPaste(event)" placeholder="Nhập nội dung, dán văn bản hoặc dán ảnh chụp từ máy tính (Ctrl + V)..."></textarea>
                 <label>Đáp án / Hướng dẫn chấm</label>
                 <textarea id="tItemAnswer" style="min-height:70px;" placeholder="Nhập đáp án hoặc thang điểm..."></textarea>
-                <button class="btn btn-primary" onclick="addTeacherItem()">Đưa lên hệ thống</button>
+                <button type="button" class="btn btn-primary" onclick="addTeacherItem()">Đưa lên hệ thống</button>
               </div>
             </div>
           </div>
 
           <!-- Tab Quản lý & Xóa -->
           <div id="tManage" class="teacher-tab" style="display:none;">
+            <p class="muted">Mẹo: Bấm <strong>Xóa</strong> lần 1 để bật chế độ <strong>Xác nhận xóa</strong>, bấm thêm lần nữa trong 5 giây để xóa hẳn khỏi danh sách.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
               <select id="tFilterType" style="max-width:260px;margin:0;" onchange="renderTeacherManage()">
                 <option value="all">Tất cả khu vực</option>
@@ -623,7 +666,14 @@
       { id: "cd5", name: "CHỦ ĐỀ 5. Kiến thức tiếng Việt trọng tâm trong đọc hiểu và viết" }
     ];
 
-    const TEACHER_PIN = "1234";
+    const TEACHER_PIN_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+
+    async function hashPinText(pin) {
+      const enc = new TextEncoder().encode(String(pin || ""));
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
     const KEYS = {
       items: "nv_items_v2",
       subs: "nv_subs_v2",
@@ -683,12 +733,21 @@
     let arenaCombo = 0;
     let arenaScore = 0;
     let currentArenaQ = null;
+    let pendingDeleteId = null;
+    let pendingDeleteTimer = null;
 
     function saveAll() {
       localStorage.setItem(KEYS.items, JSON.stringify(items));
       localStorage.setItem(KEYS.subs, JSON.stringify(subs));
       localStorage.setItem(KEYS.student, JSON.stringify(student));
       localStorage.setItem(KEYS.scores, JSON.stringify(scores));
+    }
+
+    function showTeacherNotice(msg) {
+      const bar = document.getElementById("teacherStatusBar");
+      if (!bar) return;
+      bar.style.display = "block";
+      bar.innerText = msg;
     }
 
     function topicName(id) {
@@ -762,8 +821,8 @@
             <strong>${it.title}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          <p style="margin:6px 0;">${it.content}</p>
-          <button class="btn btn-outline btn-sm" onclick="askAboutItem('${it.topic}', '${it.title.replace(/'/g, "\\'")}')">Hỏi Gia sư AI về bài này</button>
+          <p style="margin:6px 0;">${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          <button class="btn btn-outline btn-sm" onclick="askAboutItem('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Hỏi Gia sư AI về bài này</button>
         </div>
       `).join("");
     }
@@ -777,7 +836,7 @@
     function askTutor() {
       const topic = document.getElementById("tutorTopic").value;
       const q = document.getElementById("tutorQuestion").value.trim();
-      if (!q) { alert("Em hãy nhập câu hỏi trước nhé."); return; }
+      if (!q) { showTeacherNotice("Vui lòng nhập câu hỏi trước khi gửi."); return; }
       document.getElementById("tutorAnswer").innerHTML = `
         <div class="stage-card">
           <span class="tag">${topicName(topic)}</span>
@@ -803,7 +862,7 @@
             <strong>${it.title}</strong>
             <span class="tag">${it.level}</span>
           </div>
-          <p>${it.content}</p>
+          <p>${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
           <button class="btn btn-outline btn-sm" onclick="toggleAns('ans-${it.id}')">Xem gợi ý đáp án</button>
           <div id="ans-${it.id}" style="display:none;margin-top:8px;" class="alert"><strong>Đáp án gợi ý:</strong> ${it.answer || "Chưa có đáp án."}</div>
         </div>
@@ -828,8 +887,8 @@
             <strong>${it.title}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          <p>${it.content}</p>
-          <button class="btn btn-primary btn-sm" onclick="doExamInWorkshop('${it.topic}', '${it.title.replace(/'/g, "\\'")}')">Làm đề này tại Xưởng viết văn</button>
+          <p>${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          <button class="btn btn-primary btn-sm" onclick="doExamInWorkshop('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Làm đề này tại Xưởng viết văn</button>
         </div>
       `).join("");
     }
@@ -900,7 +959,7 @@
       const prompt = document.getElementById("gradePrompt").value.trim() || "Bài viết tự do";
       const text = document.getElementById("gradeText").value.trim();
       if (text.length < 20) {
-        alert("Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự để đánh giá.");
+        document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn">Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự để đánh giá.</div>`;
         return;
       }
       const words = text.split(/\s+/).length;
@@ -1005,7 +1064,7 @@
       const cls = document.getElementById("loginClass").value.trim();
       const code = document.getElementById("loginCode").value.trim();
       if (!name || !cls || !/^[a-zA-Z0-9]+$/.test(code)) {
-        alert("Vui lòng nhập đầy đủ Họ tên, Lớp và Mã HS chỉ gồm chữ cái và số (không kí tự đặc biệt).");
+        closeLoginModal();
         return;
       }
       student = { name, cls, code };
@@ -1023,18 +1082,21 @@
     }
 
     // Góc giáo viên
-    function unlockTeacher() {
+    async function unlockTeacher() {
       const pin = document.getElementById("teacherPinInput").value.trim();
-      if (pin !== TEACHER_PIN) {
-        alert("Mã PIN không đúng. Mã PIN mặc định là: 1234");
+      const inputHash = await hashPinText(pin);
+      if (inputHash !== TEACHER_PIN_HASH) {
+        showTeacherNotice("Mã PIN quản trị không chính xác. Vui lòng kiểm tra lại.");
         return;
       }
       document.getElementById("teacherLockCard").style.display = "none";
       document.getElementById("teacherPanel").style.display = "block";
+      showTeacherNotice("Đã mở khóa Góc giáo viên. Bấm Xóa 2 lần để xóa hẳn mục.");
       renderTeacherManage();
       renderTeacherSubmissions();
     }
     function lockTeacher() {
+      pendingDeleteId = null;
       document.getElementById("teacherLockCard").style.display = "block";
       document.getElementById("teacherPanel").style.display = "none";
       document.getElementById("teacherPinInput").value = "";
@@ -1046,6 +1108,120 @@
       if (id === "tSubmissions") renderTeacherSubmissions();
     }
 
+    let attachedFileData = null;
+
+    function renderAttachmentPreview() {
+      const box = document.getElementById("tAttachmentPreview");
+      if (!attachedFileData) {
+        box.style.display = "none";
+        box.innerHTML = "";
+        return;
+      }
+      box.style.display = "block";
+      if (attachedFileData.kind === "image") {
+        box.innerHTML = `<div><strong>Ảnh đã chọn:</strong> ${attachedFileData.name}</div><img src="${attachedFileData.dataUrl}" alt="${attachedFileData.name}" />`;
+      } else {
+        box.innerHTML = `<div><strong>Tài liệu đã trích xuất:</strong> ${attachedFileData.name} (${attachedFileData.kind.toUpperCase()})</div><div class="muted" style="margin-top:4px;">Đã đưa nội dung vào ô Nội dung / Ngữ liệu / Câu hỏi để cô kiểm tra trước khi đăng.</div>`;
+      }
+    }
+
+    function clearTeacherAttachment() {
+      attachedFileData = null;
+      const docInp = document.getElementById("tDocFileInput");
+      const imgInp = document.getElementById("tImgFileInput");
+      if (docInp) docInp.value = "";
+      if (imgInp) imgInp.value = "";
+      renderAttachmentPreview();
+    }
+
+    function attachImageDataUrl(dataUrl, fileName) {
+      attachedFileData = { kind: "image", name: fileName || "anh-dan.png", dataUrl };
+      if (!document.getElementById("tItemTitle").value.trim() && fileName) {
+        document.getElementById("tItemTitle").value = fileName.replace(/\.[^/.]+$/, "");
+      }
+      renderAttachmentPreview();
+    }
+
+    function handleTeacherImageFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => attachImageDataUrl(e.target.result, file.name);
+      reader.readAsDataURL(file);
+    }
+
+    function handleTeacherPaste(ev) {
+      const cbData = ev.clipboardData;
+      if (!cbData) return;
+      if (cbData.items && cbData.items.length) {
+        for (let i = 0; i < cbData.items.length; i++) {
+          const item = cbData.items[i];
+          if (item.type && item.type.indexOf("image/") === 0) {
+            const file = item.getAsFile();
+            if (file) {
+              ev.preventDefault();
+              const reader = new FileReader();
+              reader.onload = e => attachImageDataUrl(e.target.result, "anh-paste-" + Date.now() + ".png");
+              reader.readAsDataURL(file);
+              return;
+            }
+          }
+        }
+      }
+    }
+
+    async function handleTeacherDocFile(ev) {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      if (!document.getElementById("tItemTitle").value.trim()) {
+        document.getElementById("tItemTitle").value = file.name.replace(/\.[^/.]+$/, "");
+      }
+      try {
+        if (lower.endsWith(".docx")) {
+          if (typeof mammoth === "undefined") {
+            showTeacherNotice("Thư viện đọc tệp Word chưa tải xong. Cô kiểm tra kết nối mạng rồi thử lại.");
+            return;
+          }
+          const arrayBuffer = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer });
+          const extracted = (res.value || "").trim();
+          const contentEl = document.getElementById("tItemContent");
+          contentEl.value = contentEl.value.trim() ? (contentEl.value.trim() + "\n\n" + extracted) : extracted;
+          attachedFileData = { kind: "docx", name: file.name };
+          renderAttachmentPreview();
+        } else if (lower.endsWith(".pdf")) {
+          if (typeof pdfjsLib === "undefined") {
+            showTeacherNotice("Thư viện đọc tệp PDF chưa tải xong. Cô kiểm tra kết nối mạng rồi thử lại.");
+            return;
+          }
+          pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const buf = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+          let fullText = "";
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const txtContent = await page.getTextContent();
+            const pageStr = txtContent.items.map(x => x.str).join(" ").trim();
+            if (pageStr) fullText += pageStr + "\n\n";
+          }
+          const cleaned = fullText.trim();
+          const contentEl = document.getElementById("tItemContent");
+          contentEl.value = contentEl.value.trim() ? (contentEl.value.trim() + "\n\n" + cleaned) : cleaned;
+          attachedFileData = { kind: "pdf", name: file.name };
+          renderAttachmentPreview();
+        } else {
+          const txt = await file.text();
+          const contentEl = document.getElementById("tItemContent");
+          contentEl.value = contentEl.value.trim() ? (contentEl.value.trim() + "\n\n" + txt.trim()) : txt.trim();
+          attachedFileData = { kind: "txt", name: file.name };
+          renderAttachmentPreview();
+        }
+      } catch (err) {
+        showTeacherNotice("Không đọc được nội dung tệp này: " + (err && err.message ? err.message : err));
+      }
+    }
+
     function addTeacherItem() {
       const type = document.getElementById("tItemType").value;
       const topic = document.getElementById("tItemTopic").value;
@@ -1053,45 +1229,77 @@
       const title = document.getElementById("tItemTitle").value.trim();
       const content = document.getElementById("tItemContent").value.trim();
       const answer = document.getElementById("tItemAnswer").value.trim();
-      if (!title || !content) {
-        alert("Cô vui lòng nhập đầy đủ Tiêu đề và Nội dung.");
+      const hasImage = attachedFileData && attachedFileData.kind === "image" && attachedFileData.dataUrl;
+      if (!title || (!content && !hasImage)) {
+        showTeacherNotice("Vui lòng nhập đầy đủ Tiêu đề và Nội dung (hoặc đính kèm ảnh).");
         return;
       }
       items.unshift({
         id: type + "-" + Date.now(),
-        type, topic, level, title, content, answer
+        type,
+        topic,
+        level,
+        title,
+        content: content || ("[Ảnh đính kèm: " + (attachedFileData.name || "hinh-anh") + "]"),
+        answer,
+        imageUrl: hasImage ? attachedFileData.dataUrl : ""
       });
       saveAll();
       document.getElementById("tItemTitle").value = "";
       document.getElementById("tItemContent").value = "";
       document.getElementById("tItemAnswer").value = "";
+      clearTeacherAttachment();
       renderLibrary();
       renderReading();
       renderExams();
       renderTeacherManage();
-      alert("Đã đưa nội dung lên hệ thống thành công!");
+      showTeacherNotice("Đã đưa nội dung mới lên hệ thống thành công!");
     }
 
     function xoaNoiDungGV(id) {
-      if (!confirm("Cô có chắc chắn muốn XÓA mục này không? Dữ liệu sẽ bị xóa đồng bộ khỏi danh sách và các khu vực học sinh.")) {
+      const targetId = String(id);
+      if (pendingDeleteId !== targetId) {
+        pendingDeleteId = targetId;
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderTeacherManage();
+        }, 5000);
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa hẳn mục này.");
+        renderTeacherManage();
         return;
       }
-      items = items.filter(it => String(it.id) !== String(id));
+      pendingDeleteId = null;
+      clearTimeout(pendingDeleteTimer);
+      items = items.filter(it => String(it.id) !== targetId);
       saveAll();
       renderTeacherManage();
       renderLibrary();
       renderReading();
       renderExams();
+      showTeacherNotice("Đã xóa mục khỏi hệ thống và cập nhật danh sách.");
     }
 
     function xoaBaiNopGV(id) {
-      if (!confirm("Cô có chắc chắn muốn XÓA bài nộp này không?")) {
+      const targetId = String(id);
+      if (pendingDeleteId !== targetId) {
+        pendingDeleteId = targetId;
+        clearTimeout(pendingDeleteTimer);
+        pendingDeleteTimer = setTimeout(() => {
+          pendingDeleteId = null;
+          renderTeacherSubmissions();
+        }, 5000);
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa bài nộp này.");
+        renderTeacherSubmissions();
         return;
       }
-      subs = subs.filter(s => String(s.id) !== String(id));
+      pendingDeleteId = null;
+      clearTimeout(pendingDeleteTimer);
+      subs = subs.filter(s => String(s.id) !== targetId);
       saveAll();
       renderTeacherSubmissions();
       renderAchievements();
+      showTeacherNotice("Đã xóa bài nộp của học sinh.");
     }
 
     function renderTeacherManage() {
@@ -1114,18 +1322,25 @@
               <th>Khu vực</th>
               <th>Chủ đề</th>
               <th>Tiêu đề &amp; Nội dung</th>
-              <th style="width:90px;">Thao tác</th>
+              <th style="width:120px;">Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            ${filtered.map(it => `
-              <tr>
-                <td><span class="tag">${labelType[it.type] || it.type}</span></td>
-                <td>${topicName(it.topic)}</td>
-                <td><strong>${it.title}</strong><br/><span class="muted">${it.content.slice(0, 140)}...</span></td>
-                <td><button class="btn btn-danger btn-sm" onclick="xoaNoiDungGV('${it.id}')">Xóa</button></td>
-              </tr>
-            `).join("")}
+            ${filtered.map(it => {
+              const isConfirm = pendingDeleteId === String(it.id);
+              return `
+                <tr>
+                  <td><span class="tag">${labelType[it.type] || it.type}</span></td>
+                  <td>${topicName(it.topic)}</td>
+                  <td><strong>${it.title}</strong><br/><span class="muted">${it.content.slice(0, 140)}...</span></td>
+                  <td>
+                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaNoiDungGV('${it.id}')">
+                      ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>`;
     }
@@ -1144,19 +1359,26 @@
               <th>Đề bài</th>
               <th>Điểm AI</th>
               <th>Ghi chú GV</th>
-              <th style="width:90px;">Thao tác</th>
+              <th style="width:120px;">Thao tác</th>
             </tr>
           </thead>
           <tbody>
-            ${subs.map(s => `
-              <tr>
-                <td><strong>${s.studentName}</strong><br/><span class="muted">Lớp ${s.studentClass} · ${s.studentCode}</span></td>
-                <td>${s.prompt}<br/><span class="muted">${s.createdAt}</span></td>
-                <td><strong>${s.aiScore}</strong></td>
-                <td>${s.teacherNote}</td>
-                <td><button class="btn btn-danger btn-sm" onclick="xoaBaiNopGV('${s.id}')">Xóa</button></td>
-              </tr>
-            `).join("")}
+            ${subs.map(s => {
+              const isConfirm = pendingDeleteId === String(s.id);
+              return `
+                <tr>
+                  <td><strong>${s.studentName}</strong><br/><span class="muted">Lớp ${s.studentClass} · ${s.studentCode}</span></td>
+                  <td>${s.prompt}<br/><span class="muted">${s.createdAt}</span></td>
+                  <td><strong>${s.aiScore}</strong></td>
+                  <td>${s.teacherNote}</td>
+                  <td>
+                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaBaiNopGV('${s.id}')">
+                      ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
+                    </button>
+                  </td>
+                </tr>
+              `;
+            }).join("")}
           </tbody>
         </table>`;
     }
