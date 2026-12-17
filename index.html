@@ -195,9 +195,20 @@
     .item-row {
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
       background: #fff;
+    }
+    .doc-content {
+      white-space: pre-wrap;
+      line-height: 1.75;
+      font-size: 14.5px;
+      color: #1e293b;
+      margin: 8px 0 10px;
+      text-align: justify;
+    }
+    .doc-content p {
+      margin: 6px 0;
     }
     .item-header {
       display: flex;
@@ -750,6 +761,24 @@
       bar.innerText = msg;
     }
 
+    function escapeHtmlSafe(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatDocContent(text) {
+      if (!text) return "";
+      let safe = escapeHtmlSafe(text);
+      // Tự động xuống dòng trước các mục lớn nếu văn bản dán vào bị dính liền
+      safe = safe.replace(/\s+(PHẦN\s+[IVX0-9]+[\.:])/g, "\n\n$1");
+      safe = safe.replace(/\s+([1-9]\d*\.\s+(?=[A-ZÀÁẠẢÃÂẦẤẬẨẪĂẰẮẶẲẴÈÉẸẺẼÊỀẾỆỂỄÌÍỊỈĨÒÓỌỎÕÔỒỐỘỔỖƠỜỚỢỞỠÙÚỤỦŨƯỪỨỰỬỮỲÝỴỶỸĐ]))/g, "\n$1");
+      safe = safe.replace(/\s+([-–+]\s+(?=Bước|Khái niệm|Các thể thơ|Vần|Từ ngữ|Nhân vật|Bố cục|Dạng|Lưu ý))/g, "\n  $1");
+      return safe;
+    }
+
     function topicName(id) {
       const t = TOPICS.find(x => x.id === id);
       return t ? t.name : id;
@@ -821,7 +850,7 @@
             <strong>${it.title}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          <p style="margin:6px 0;">${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          <div class="doc-content">${formatDocContent(it.content)}</div>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
           <button class="btn btn-outline btn-sm" onclick="askAboutItem('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Hỏi Gia sư AI về bài này</button>
         </div>
       `).join("");
@@ -862,7 +891,7 @@
             <strong>${it.title}</strong>
             <span class="tag">${it.level}</span>
           </div>
-          <p>${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          <div class="doc-content">${formatDocContent(it.content)}</div>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
           <button class="btn btn-outline btn-sm" onclick="toggleAns('ans-${it.id}')">Xem gợi ý đáp án</button>
           <div id="ans-${it.id}" style="display:none;margin-top:8px;" class="alert"><strong>Đáp án gợi ý:</strong> ${it.answer || "Chưa có đáp án."}</div>
         </div>
@@ -887,7 +916,7 @@
             <strong>${it.title}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          <p>${it.content}</p>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          <div class="doc-content">${formatDocContent(it.content)}</div>${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
           <button class="btn btn-primary btn-sm" onclick="doExamInWorkshop('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Làm đề này tại Xưởng viết văn</button>
         </div>
       `).join("");
@@ -1185,7 +1214,7 @@
           }
           const arrayBuffer = await file.arrayBuffer();
           const res = await mammoth.extractRawText({ arrayBuffer });
-          const extracted = (res.value || "").trim();
+          const extracted = (res.value || "").replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
           const contentEl = document.getElementById("tItemContent");
           contentEl.value = contentEl.value.trim() ? (contentEl.value.trim() + "\n\n" + extracted) : extracted;
           attachedFileData = { kind: "docx", name: file.name };
