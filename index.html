@@ -206,9 +206,7 @@
       margin: 8px 0 10px;
       text-align: justify;
     }
-    .doc-content p {
-      margin: 6px 0;
-    }
+    .doc-content p { margin: 6px 0; }
     .doc-table {
       width: 100%;
       border-collapse: collapse;
@@ -231,9 +229,7 @@
       text-align: left;
       line-height: 1.55;
     }
-    .doc-table tr:nth-child(even) td {
-      background: #f8fafc;
-    }
+    .doc-table tr:nth-child(even) td { background: #f8fafc; }
     .doc-callout {
       background: #f0f9ff;
       border: 1px solid #bae6fd;
@@ -244,9 +240,7 @@
       color: #0f172a;
       line-height: 1.7;
     }
-    .doc-callout strong {
-      color: #0369a1;
-    }
+    .doc-callout strong { color: #0369a1; }
     .word-rich-content {
       line-height: 1.7;
       font-size: 14.5px;
@@ -254,9 +248,7 @@
       margin: 8px 0 10px;
       overflow-x: auto;
     }
-    .word-rich-content p {
-      margin: 6px 0;
-    }
+    .word-rich-content p { margin: 6px 0; }
     .word-rich-content h1, .word-rich-content h2, .word-rich-content h3, .word-rich-content h4 {
       color: #1e3a8a;
       margin: 12px 0 6px;
@@ -266,9 +258,7 @@
       margin: 6px 0 6px 22px;
       padding: 0;
     }
-    .word-rich-content li {
-      margin: 4px 0;
-    }
+    .word-rich-content li { margin: 4px 0; }
     .word-rich-content table {
       width: 100%;
       border-collapse: collapse;
@@ -288,9 +278,7 @@
       color: #fff;
       font-weight: 700;
     }
-    .word-rich-content table tr:first-child td {
-      font-weight: 600;
-    }
+    .word-rich-content table tr:first-child td { font-weight: 600; }
     .word-rich-content img {
       max-width: 100%;
       height: auto;
@@ -435,15 +423,93 @@
       margin-top: 6px;
       border: 1px solid #e2e8f0;
     }
+    /* Lưới xem trước nhiều ảnh bài làm của HS */
+    .multi-img-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .multi-img-item {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+    }
+    .multi-img-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+      display: block;
+    }
+    .multi-img-remove {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(220, 38, 38, 0.92);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .sub-thumb-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .sub-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      cursor: pointer;
+    }
+    .img-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      align-items: center;
+      justify-content: center;
+      z-index: 1200;
+      padding: 20px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .img-lightbox.open { display: flex; }
+    .img-lightbox img {
+      max-width: 92vw;
+      max-height: 80vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      background: #fff;
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <!-- Firebase Compat SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
   <header>
     <div class="sub">CHƯƠNG TRÌNH GDPT 2018 · ÔN THI VÀO LỚP 10 THPT</div>
     <h1>HÀNH TRÌNH KHÁM PHÁ TRI THỨC NGỮ VĂN</h1>
-    <p>Nền tảng học tập tương tác tích hợp AI sư phạm &amp; Góc quản trị giáo viên (có chế độ xem và xóa đồng bộ)</p>
+    <p>Nền tảng học tập tương tác tích hợp AI sư phạm &amp; Góc quản trị giáo viên (có chế độ xem và xóa đồng bộ Firebase)</p>
   </header>
 
   <div class="student-bar">
@@ -451,6 +517,7 @@
       <span id="studentInfoText">Khách học tập (Chưa đăng nhập HS)</span>
       <span class="badge" id="studentScoreBadge">0 điểm</span>
       <span class="badge" id="studentRankBadge">Tân binh Văn học</span>
+      <span class="badge" id="cloudSyncBadge">Đang kết nối đám mây...</span>
     </div>
     <button class="btn btn-accent" onclick="openLoginModal()">Đăng nhập / Đổi HS</button>
   </div>
@@ -556,13 +623,14 @@
               <button class="btn btn-outline btn-sm" onclick="resetTimer()">Đặt lại giờ</button>
             </div>
             <label>Nội dung bài viết của em (gõ trực tiếp hoặc dán từ Word)</label>
-            <textarea id="writeContent" style="min-height:220px;" oninput="updateWriteStats()" placeholder="Bắt đầu viết bài tại đây..."></textarea>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <textarea id="writeContent" style="min-height:220px;" oninput="updateWriteStats()" placeholder="Bắt đầu viết bài tại đây... (hoặc chụp/tải nhiều ảnh bài viết tay bên dưới)"></textarea>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
               <button class="btn btn-primary" onclick="sendToAIGrader()">Gửi thẳng sang AI đánh giá (Khu vực 6)</button>
               <label class="btn btn-outline btn-sm" style="margin:0;display:inline-flex;align-items:center;">
-                Tải ảnh bài viết (xem trước)
-                <input type="file" accept="image/*" style="display:none;" onchange="previewUploadedImage(event, 'writeImgPreview')" />
+                📷 Tải nhiều ảnh bài viết
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="handleMultiImageUpload(event, 'write')" />
               </label>
+              <button type="button" class="btn btn-outline btn-sm" id="writeClearImgsBtn" style="display:none;" onclick="clearMultiImages('write')">Xóa tất cả ảnh</button>
             </div>
             <div id="writeImgPreview" style="margin-top:10px;"></div>
           </div>
@@ -580,19 +648,20 @@
     <section id="zone6" class="zone">
       <div class="card">
         <h2>Khu vực 6 – AI đánh giá bài viết (Quy trình 7 bước &amp; Rubric thang 10)</h2>
-        <div class="alert alert-warn">Lưu ý sư phạm: Điểm và nhận xét từ AI mang tính tham khảo để giáo viên kiểm tra, điều chỉnh và xác nhận điểm chính thức tại Góc giáo viên.</div>
+        <div class="alert alert-warn">Lưu ý sư phạm: Điểm và nhận xét từ AI mang tính tham khảo để giáo viên kiểm tra, điều chỉnh và xác nhận điểm chính thức tại Góc giáo viên. Học sinh có thể <strong>chọn hoặc chụp nhiều ảnh trang giấy cùng lúc</strong> để nộp bài viết tay.</div>
         <label>Chủ đề / Dạng bài</label>
         <select id="gradeTopic"></select>
         <label>Đề bài</label>
         <input type="text" id="gradePrompt" placeholder="Nhập đề bài hoặc chuyển từ Xưởng viết văn sang..." />
-        <label>Bài làm của học sinh (nhập trực tiếp, dán văn bản hoặc tải ảnh)</label>
-        <textarea id="gradeText" style="min-height:170px;" placeholder="Dán bài làm vào đây..."></textarea>
+        <label>Bài làm của học sinh (nhập trực tiếp, dán văn bản hoặc tải nhiều ảnh bên dưới)</label>
+        <textarea id="gradeText" style="min-height:170px;" placeholder="Dán bài làm vào đây... (Nếu em nộp bằng ảnh chụp, có thể ghi chú ngắn như 'Em nộp bài viết tay 3 trang')"></textarea>
         <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-          <button class="btn btn-primary" onclick="runAIEvaluation()">Phân tích &amp; Chấm điểm (Thang 10)</button>
+          <button class="btn btn-primary" onclick="runAIEvaluation()">Phân tích, Nộp bài &amp; Chấm điểm (Thang 10)</button>
           <label class="btn btn-outline btn-sm" style="margin:0;">
-            Đính kèm ảnh bài viết
-            <input type="file" accept="image/*" style="display:none;" onchange="previewUploadedImage(event, 'gradeImgPreview')" />
+            📷 Đính kèm nhiều ảnh bài viết
+            <input type="file" accept="image/*" multiple style="display:none;" onchange="handleMultiImageUpload(event, 'grade')" />
           </label>
+          <button type="button" class="btn btn-outline btn-sm" id="gradeClearImgsBtn" style="display:none;" onclick="clearMultiImages('grade')">Xóa tất cả ảnh</button>
         </div>
         <div id="gradeImgPreview" style="margin-top:10px;"></div>
         <div id="gradeResult" style="margin-top:14px;"></div>
@@ -723,7 +792,7 @@
 
           <!-- Tab Quản lý & Xóa -->
           <div id="tManage" class="teacher-tab" style="display:none;">
-            <p class="muted">Mẹo: Bấm <strong>Xóa</strong> lần 1 để bật chế độ <strong>Xác nhận xóa</strong>, bấm thêm lần nữa trong 5 giây để xóa hẳn khỏi danh sách.</p>
+            <p class="muted">Mẹo: Bấm <strong>Xóa</strong> lần 1 để bật chế độ <strong>Xác nhận xóa</strong>, bấm thêm lần nữa trong 5 giây để xóa hẳn khỏi Firebase và web.</p>
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;">
               <select id="tFilterType" style="max-width:260px;margin:0;" onchange="renderTeacherManage()">
                 <option value="all">Tất cả khu vực</option>
@@ -740,6 +809,7 @@
 
           <!-- Tab Bài nộp HS -->
           <div id="tSubmissions" class="teacher-tab" style="display:none;">
+            <p class="muted">Bấm vào từng ảnh thu nhỏ của học sinh để phóng to xem rõ nét.</p>
             <div id="tSubTable"></div>
           </div>
         </div>
@@ -764,7 +834,33 @@
     </div>
   </div>
 
+  <!-- Lightbox phóng to ảnh bài làm -->
+  <div class="img-lightbox" id="imgLightbox" onclick="closeLightbox()">
+    <img id="lightboxImg" src="" alt="Xem ảnh bài làm" onclick="event.stopPropagation()" />
+    <button type="button" class="btn btn-accent" onclick="closeLightbox()">Đóng ảnh</button>
+  </div>
+
   <script>
+    // Cấu hình Firebase Firestore của dự án On-thi-vao-10-THPT-mon-Ngu-van
+    const firebaseConfig = {
+      apiKey: "AIzaSyADulGo3OJtwwwm-PMiUIxinUp3XmvLckU",
+      authDomain: "on-thi-vao-10-thpt-mon-ngu-van.firebaseapp.com",
+      projectId: "on-thi-vao-10-thpt-mon-ngu-van",
+      storageBucket: "on-thi-vao-10-thpt-mon-ngu-van.firebasestorage.app",
+      messagingSenderId: "837665748034",
+      appId: "1:837665748034:web:26414a02f9819476f829db"
+    };
+
+    let db = null;
+    try {
+      if (typeof firebase !== "undefined") {
+        if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+        db = firebase.firestore();
+      }
+    } catch (e) {
+      console.error("Lỗi khởi tạo Firebase:", e);
+    }
+
     const TOPICS = [
       { id: "cd1", name: "CHỦ ĐỀ 1. ĐỌC HIỂU VĂN BẢN THƠ & VIẾT ĐOẠN VĂN NGHỊ LUẬN VỀ TÁC PHẨM THƠ" },
       { id: "cd2", name: "CHỦ ĐỀ 2. ĐỌC HIỂU VĂN BẢN TRUYỆN & VIẾT ĐOẠN VĂN NGHỊ LUẬN VỀ TÁC PHẨM TRUYỆN" },
@@ -788,35 +884,24 @@
       scores: "nv_scores_v2"
     };
 
-    const DEFAULT_ITEMS = [
-      {
-        id: "lib-1",
-        type: "library",
-        topic: "cd1",
-        level: "Nhận biết",
-        title: "Cách nhận diện thể thơ và biện pháp tu từ trong đọc hiểu thơ",
-        content: "Kiểm tra số tiếng mỗi dòng (thất ngôn, lục bát, tự do), cách gieo vần, ngắt nhịp. Khi nêu tác dụng biện pháp tu từ cần đủ 3 ý: gọi tên & chỉ ra từ ngữ, tác dụng gợi hình/gợi cảm, ý nghĩa biểu đạt cảm xúc của tác giả.",
-        answer: "Áp dụng theo công thức: Chỉ ra -> Nêu tác dụng nghệ thuật -> Liên hệ nội dung/tư tưởng."
-      },
-      {
-        id: "read-1",
-        type: "reading",
-        topic: "cd2",
-        level: "Thông hiểu",
-        title: "Đọc hiểu đoạn trích truyện: Chi tiết nghệ thuật tiêu biểu",
-        content: "Câu hỏi: Trong một văn bản truyện ngắn, vì sao người ta nói 'chi tiết nhỏ làm nên nhà văn lớn'?",
-        answer: "Vì chi tiết tiêu biểu giúp khắc họa sâu sắc tính cách nhân vật, thúc đẩy cốt truyện và thể hiện chủ đề tư tưởng của tác phẩm."
-      },
-      {
-        id: "exam-1",
-        type: "exam",
-        topic: "cd3",
-        level: "Đề chuẩn",
-        title: "Đề thi thử mẫu – Nghị luận xã hội (200 chữ)",
-        content: "Viết đoạn văn khoảng 200 chữ trình bày suy nghĩ của em về ý nghĩa của tinh thần tự học đối với học sinh lớp 9.",
-        answer: "Đủ bố cục Mở - Thân - Kết; giải thích tự học, nêu vai trò, dẫn chứng thực tế, bài học nhận thức và hành động."
+    const COLLECTION_BY_TYPE = {
+      library: "thu_vien_ngu_van",
+      reading: "bai_doc_hieu",
+      exam: "de_luyen_viet"
+    };
+
+    function mapLegacyCategoryToTopicId(rawCat, titleText) {
+      const s = (String(rawCat || "") + " " + String(titleText || "")).toLowerCase();
+      if (["cd1", "cd2", "cd3", "cd4", "cd5"].includes(String(rawCat || "").trim())) {
+        return String(rawCat).trim();
       }
-    ];
+      if (s.includes("thơ") || s.includes("lục bát") || s.includes("biện pháp tu từ")) return "cd1";
+      if (s.includes("truyện") || s.includes("nhân vật") || s.includes("người kể")) return "cd2";
+      if (s.includes("thông tin") || s.includes("báo chí") || s.includes("sa pô")) return "cd4";
+      if (s.includes("tiếng việt") || s.includes("thành phần biệt lập") || s.includes("liên kết câu")) return "cd5";
+      if (s.includes("nghị luận") || s.includes("xã hội") || s.includes("văn học")) return "cd3";
+      return "cd1";
+    }
 
     const ARENA_QUESTIONS = [
       { q: "Biện pháp tu từ nào lặp lại một từ/cụm từ ở đầu câu để nhấn mạnh?", opts: ["Ẩn dụ", "Điệp ngữ", "Hoán dụ", "Nói giảm"], a: 1 },
@@ -825,10 +910,15 @@
       { q: "Thành phần biệt lập thể hiện tình cảm, cảm xúc của người nói gọi là:", opts: ["Phụ chú", "Gọi - đáp", "Cảm thán", "Tình thái"], a: 2 }
     ];
 
-    let items = JSON.parse(localStorage.getItem(KEYS.items)) || DEFAULT_ITEMS.slice();
+    let items = JSON.parse(localStorage.getItem(KEYS.items)) || [];
     let subs = JSON.parse(localStorage.getItem(KEYS.subs)) || [];
     let student = JSON.parse(localStorage.getItem(KEYS.student)) || null;
     let scores = JSON.parse(localStorage.getItem(KEYS.scores)) || [7.5, 8.0];
+
+    // Mảng lưu nhiều ảnh bài viết của HS
+    let writeImages = [];
+    let gradeImages = [];
+    const MAX_STUDENT_IMAGES = 6;
 
     let activeLibTopic = "all";
     let activeReadTopic = "all";
@@ -843,11 +933,198 @@
     let pendingDeleteId = null;
     let pendingDeleteTimer = null;
 
-    function saveAll() {
-      localStorage.setItem(KEYS.items, JSON.stringify(items));
-      localStorage.setItem(KEYS.subs, JSON.stringify(subs));
-      localStorage.setItem(KEYS.student, JSON.stringify(student));
-      localStorage.setItem(KEYS.scores, JSON.stringify(scores));
+    function setSyncBadge(text) {
+      const el = document.getElementById("cloudSyncBadge");
+      if (el) el.innerText = text;
+    }
+
+    function saveAllLocal() {
+      try {
+        localStorage.setItem(KEYS.items, JSON.stringify(items));
+        localStorage.setItem(KEYS.subs, JSON.stringify(subs));
+        localStorage.setItem(KEYS.student, JSON.stringify(student));
+        localStorage.setItem(KEYS.scores, JSON.stringify(scores));
+      } catch (e) {
+        console.warn("Bộ nhớ cục bộ đầy (thường do ảnh lớn):", e);
+      }
+    }
+
+    // Lightbox phóng to ảnh
+    function openLightbox(src) {
+      const box = document.getElementById("imgLightbox");
+      const img = document.getElementById("lightboxImg");
+      if (!box || !img) return;
+      img.src = src;
+      box.classList.add("open");
+    }
+    function closeLightbox() {
+      const box = document.getElementById("imgLightbox");
+      if (box) box.classList.remove("open");
+    }
+
+    // Nén ảnh tự động để có thể lưu nhiều ảnh lên Firebase Firestore (giới hạn 1MB/tài liệu)
+    function compressImageFile(file, maxWidth = 900, quality = 0.62) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = e => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxWidth) {
+              h = Math.round((h * maxWidth) / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleMultiImageUpload(ev, target) {
+      const files = Array.from(ev.target.files || []);
+      if (!files.length) return;
+      const arr = target === "write" ? writeImages : gradeImages;
+      const remaining = MAX_STUDENT_IMAGES - arr.length;
+      if (remaining <= 0) {
+        alert("Em đã đính kèm tối đa " + MAX_STUDENT_IMAGES + " ảnh cho một bài nộp.");
+        ev.target.value = "";
+        return;
+      }
+      const selected = files.slice(0, remaining);
+      for (const f of selected) {
+        try {
+          const dataUrl = await compressImageFile(f, 900, 0.62);
+          arr.push(dataUrl);
+        } catch (err) {
+          console.error("Lỗi đọc/nén ảnh:", err);
+        }
+      }
+      ev.target.value = "";
+      renderMultiImages(target);
+    }
+
+    function removeMultiImage(target, index) {
+      const arr = target === "write" ? writeImages : gradeImages;
+      arr.splice(index, 1);
+      renderMultiImages(target);
+    }
+
+    function clearMultiImages(target) {
+      if (target === "write") writeImages = [];
+      else gradeImages = [];
+      renderMultiImages(target);
+    }
+
+    function renderMultiImages(target) {
+      const arr = target === "write" ? writeImages : gradeImages;
+      const containerId = target === "write" ? "writeImgPreview" : "gradeImgPreview";
+      const clearBtnId = target === "write" ? "writeClearImgsBtn" : "gradeClearImgsBtn";
+      const box = document.getElementById(containerId);
+      const clearBtn = document.getElementById(clearBtnId);
+      if (!box) return;
+      if (clearBtn) clearBtn.style.display = arr.length ? "inline-block" : "none";
+      if (!arr.length) {
+        box.innerHTML = "";
+        return;
+      }
+      box.innerHTML = `
+        <div class="muted">Đã chọn <strong>${arr.length}/${MAX_STUDENT_IMAGES}</strong> ảnh (bấm vào ảnh để phóng to, bấm × để xóa):</div>
+        <div class="multi-img-grid">
+          ${arr.map((src, i) => `
+            <div class="multi-img-item">
+              <img src="${src}" alt="Trang ${i + 1}" onclick="openLightbox('${src}')" />
+              <button type="button" class="multi-img-remove" title="Xóa ảnh này" onclick="removeMultiImage('${target}', ${i})">×</button>
+            </div>
+          `).join("")}
+        </div>`;
+    }
+
+    function getSubmissionImages(s) {
+      if (Array.isArray(s.images) && s.images.length) return s.images;
+      if (s.imageUrl) return [s.imageUrl];
+      return [];
+    }
+
+    // Lắng nghe đồng bộ thời gian thực từ Firebase Firestore
+    function initCloudSync() {
+      if (!db) {
+        setSyncBadge("Chưa kết nối Firebase (Đang dùng dữ liệu máy)");
+        return;
+      }
+      setSyncBadge("Đã kết nối Firebase · Đang đồng bộ...");
+
+      const cloudBuckets = { library: [], reading: [], exam: [] };
+      const rebuildItems = () => {
+        const merged = [...cloudBuckets.library, ...cloudBuckets.reading, ...cloudBuckets.exam];
+        merged.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        items = merged;
+        saveAllLocal();
+        renderLibrary();
+        renderReading();
+        renderExams();
+        renderTeacherManage();
+        setSyncBadge("Đã đồng bộ Firebase (" + items.length + " mục)");
+      };
+
+      const normalizeDoc = (type, doc) => {
+        const d = doc.data() || {};
+        const title = d.title || d.name || d.prompt || ("Tài liệu " + doc.id);
+        let content = d.content || d.passage || d.summary || "";
+        if (!content && Array.isArray(d.questions)) {
+          content = d.questions.map((q, idx) => `Câu ${idx + 1}: ${q.q || q.question || ""}`).join("\n");
+        }
+        const rawTopic = d.topic || d.category || "";
+        const topic = mapLegacyCategoryToTopicId(rawTopic, title);
+        return {
+          id: doc.id,
+          type: type,
+          topic: topic,
+          level: d.level || d.grade || "Đề chuẩn",
+          title: title,
+          content: content,
+          richHtml: d.richHtml || "",
+          answer: d.answer || "",
+          imageUrl: d.imageUrl || "",
+          createdAtMs: Number(d.createdAtMs || d.createdAt || 0)
+        };
+      };
+
+      db.collection(COLLECTION_BY_TYPE.library).onSnapshot(snap => {
+        cloudBuckets.library = snap.docs.map(doc => normalizeDoc("library", doc));
+        rebuildItems();
+      }, err => {
+        console.error("Lỗi đồng bộ thu_vien_ngu_van:", err);
+        setSyncBadge("Lỗi đọc Firebase");
+      });
+
+      db.collection(COLLECTION_BY_TYPE.reading).onSnapshot(snap => {
+        cloudBuckets.reading = snap.docs.map(doc => normalizeDoc("reading", doc));
+        rebuildItems();
+      }, err => console.error("Lỗi đồng bộ bai_doc_hieu:", err));
+
+      db.collection(COLLECTION_BY_TYPE.exam).onSnapshot(snap => {
+        cloudBuckets.exam = snap.docs.map(doc => normalizeDoc("exam", doc));
+        rebuildItems();
+      }, err => console.error("Lỗi đồng bộ de_luyen_viet:", err));
+
+      db.collection("ket_qua_hoc_sinh").onSnapshot(snap => {
+        const cloudSubs = snap.docs.map(doc => ({ id: doc.id, ...(doc.data() || {}) }));
+        cloudSubs.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
+        subs = cloudSubs;
+        saveAllLocal();
+        renderTeacherSubmissions();
+        renderAchievements();
+      }, err => console.error("Lỗi đồng bộ ket_qua_hoc_sinh:", err));
     }
 
     function showTeacherNotice(msg) {
@@ -876,7 +1153,6 @@
         .map(line => line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(cell => cell.trim()))
         .filter(cells => cells.length > 0 && !cells.every(c => /^[:\-\s]+$/.test(c)));
       if (!parsedRows.length) return "";
-      // Nếu chỉ có 1 dòng và 1 cột -> hiển thị thành khung ghi chú nền sáng, chữ rõ ràng
       if (parsedRows.length === 1 && parsedRows[0].length === 1) {
         return `<div class="doc-callout">${renderCellWithBreaks(parsedRows[0][0])}</div>`;
       }
@@ -891,8 +1167,6 @@
     }
 
     function detectAndRenderWordTableBlocks(lines) {
-      // Nhận diện khối bảng từ Word khi các dòng 3 cột lặp lại theo chu kỳ:
-      // [Tên thể thơ] -> [Đặc điểm số tiếng / dòng] -> [Quy luật vần và nhịp tiêu biểu]
       const outLines = [];
       let i = 0;
       while (i < lines.length) {
@@ -907,10 +1181,7 @@
             const c1 = lines[j].trim();
             const c2 = lines[j + 1].trim();
             const c3 = lines[j + 2].trim();
-            // Dừng nếu gặp phần mới hoặc hết danh sách thể thơ
-            if (!c1 || c1.startsWith("2.") || c1.startsWith("PHẦN") || c1.startsWith("- ")) {
-              break;
-            }
+            if (!c1 || c1.startsWith("2.") || c1.startsWith("PHẦN") || c1.startsWith("- ")) break;
             rows.push([c1, c2, c3]);
             j += 3;
           }
@@ -960,8 +1231,7 @@
       };
       const flushQuote = () => {
         if (quoteBuf.length) {
-          const joined = quoteBuf.join("\n");
-          out += `<div class="doc-callout" style="white-space:pre-line;">${escapeHtmlSafe(joined)}</div>`;
+          out += `<div class="doc-callout" style="white-space:pre-line;">${escapeHtmlSafe(quoteBuf.join("\n"))}</div>`;
           quoteBuf = [];
         }
       };
@@ -969,27 +1239,20 @@
       lines.forEach(line => {
         const trimmed = line.trim();
         if (trimmed.startsWith("__HTML_BLOCK__") && trimmed.endsWith("__END_HTML_BLOCK__")) {
-          flushTable();
-          flushText();
-          flushQuote();
+          flushTable(); flushText(); flushQuote();
           out += trimmed.replace("__HTML_BLOCK__", "").replace("__END_HTML_BLOCK__", "");
         } else if (trimmed.startsWith(">")) {
-          flushTable();
-          flushText();
+          flushTable(); flushText();
           quoteBuf.push(trimmed.replace(/^>\s?/, ""));
         } else if (trimmed.startsWith("|") && trimmed.endsWith("|") && trimmed.split("|").length >= 2) {
-          flushText();
-          flushQuote();
+          flushText(); flushQuote();
           tableBuf.push(trimmed);
         } else {
-          flushTable();
-          flushQuote();
+          flushTable(); flushQuote();
           textBuf.push(line);
         }
       });
-      flushTable();
-      flushQuote();
-      flushText();
+      flushTable(); flushQuote(); flushText();
       return out;
     }
 
@@ -1026,6 +1289,7 @@
       renderReading();
       renderExams();
       renderAchievements();
+      initCloudSync();
     }
 
     function renderTopicBars() {
@@ -1051,7 +1315,7 @@
       const list = items.filter(it =>
         it.type === "library" &&
         (activeLibTopic === "all" || it.topic === activeLibTopic) &&
-        (it.title.toLowerCase().includes(q) || it.content.toLowerCase().includes(q))
+        (String(it.title || "").toLowerCase().includes(q) || String(it.content || "").toLowerCase().includes(q))
       );
       const el = document.getElementById("libList");
       if (!list.length) {
@@ -1061,11 +1325,11 @@
       el.innerHTML = list.map(it => `
         <div class="item-row">
           <div class="item-header">
-            <strong>${it.title}</strong>
+            <strong>${escapeHtmlSafe(it.title)}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
-          <button class="btn btn-outline btn-sm" onclick="askAboutItem('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Hỏi Gia sư AI về bài này</button>
+          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" onclick="openLightbox('${it.imageUrl}')" />` : ""}
+          <button class="btn btn-outline btn-sm" onclick="askAboutItem('${it.topic}', '${String(it.title).replace(/'/g, "\\'")}')">Hỏi Gia sư AI về bài này</button>
         </div>
       `).join("");
     }
@@ -1085,7 +1349,7 @@
           <span class="tag">${topicName(topic)}</span>
           <p><strong>Gợi ý sư phạm (không làm bài thay):</strong></p>
           <ol>
-            <li><strong>Đọc kỹ yêu cầu:</strong> Xác định từ khóa chính trong câu hỏi "${q}".</li>
+            <li><strong>Đọc kỹ yêu cầu:</strong> Xác định từ khóa chính trong câu hỏi "${escapeHtmlSafe(q)}".</li>
             <li><strong>Tìm ý trọng tâm:</strong> Xác định phương thức biểu đạt, biện pháp tu từ hoặc luận điểm liên quan.</li>
             <li><strong>Tự diễn đạt:</strong> Trình bày bằng lời văn mạch lạc, bám sát ngữ liệu và không bịa dẫn chứng.</li>
           </ol>
@@ -1102,19 +1366,19 @@
       el.innerHTML = list.map(it => `
         <div class="item-row">
           <div class="item-header">
-            <strong>${it.title}</strong>
-            <span class="tag">${it.level}</span>
+            <strong>${escapeHtmlSafe(it.title)}</strong>
+            <span class="tag">${escapeHtmlSafe(it.level)}</span>
           </div>
-          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
+          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" onclick="openLightbox('${it.imageUrl}')" />` : ""}
           <button class="btn btn-outline btn-sm" onclick="toggleAns('ans-${it.id}')">Xem gợi ý đáp án</button>
-          <div id="ans-${it.id}" style="display:none;margin-top:8px;" class="alert"><strong>Đáp án gợi ý:</strong> ${it.answer || "Chưa có đáp án."}</div>
+          <div id="ans-${it.id}" style="display:none;margin-top:8px;" class="alert"><strong>Đáp án gợi ý:</strong> ${escapeHtmlSafe(it.answer || "Chưa có đáp án.")}</div>
         </div>
       `).join("");
     }
 
     function toggleAns(id) {
       const el = document.getElementById(id);
-      el.style.display = el.style.display === "none" ? "block" : "none";
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
     }
 
     function renderExams() {
@@ -1127,11 +1391,11 @@
       el.innerHTML = list.map(it => `
         <div class="item-row">
           <div class="item-header">
-            <strong>${it.title}</strong>
+            <strong>${escapeHtmlSafe(it.title)}</strong>
             <span class="tag">${topicName(it.topic)}</span>
           </div>
-          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" />` : ""}
-          <button class="btn btn-primary btn-sm" onclick="doExamInWorkshop('${it.topic}', '${it.title.replace(/'/g, "\'")}')">Làm đề này tại Xưởng viết văn</button>
+          ${it.richHtml ? `<div class="word-rich-content">${it.richHtml}</div>` : `<div class="doc-content">${formatDocContent(it.content)}</div>`}${it.imageUrl ? `<img src="${it.imageUrl}" style="max-width:100%;max-height:240px;border-radius:8px;margin:6px 0;border:1px solid var(--border);" onclick="openLightbox('${it.imageUrl}')" />` : ""}
+          <button class="btn btn-primary btn-sm" onclick="doExamInWorkshop('${it.topic}', '${String(it.title).replace(/'/g, "\\'")}')">Làm đề này tại Xưởng viết văn</button>
         </div>
       `).join("");
     }
@@ -1180,56 +1444,74 @@
       document.getElementById("timerTag").innerText = "00:00";
     }
 
-    function previewUploadedImage(ev, targetId) {
-      const file = ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        document.getElementById(targetId).innerHTML = `<img src="${e.target.result}" style="max-width:100%;max-height:220px;border-radius:8px;border:1px solid var(--border);" />`;
-      };
-      reader.readAsDataURL(file);
-    }
-
+    // Chuyển cả văn bản lẫn toàn bộ danh sách ảnh từ Khu vực 5 sang Khu vực 6
     function sendToAIGrader() {
       document.getElementById("gradeTopic").value = document.getElementById("writeTopic").value;
       document.getElementById("gradePrompt").value = document.getElementById("writePrompt").value;
       document.getElementById("gradeText").value = document.getElementById("writeContent").value;
+      gradeImages = writeImages.slice();
+      renderMultiImages("grade");
       showZone("zone6");
     }
 
-    function runAIEvaluation() {
+    async function runAIEvaluation() {
       const topic = document.getElementById("gradeTopic").value;
       const prompt = document.getElementById("gradePrompt").value.trim() || "Bài viết tự do";
       const text = document.getElementById("gradeText").value.trim();
-      if (text.length < 20) {
-        document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn">Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự để đánh giá.</div>`;
+      const hasImages = gradeImages.length > 0;
+
+      if (text.length < 20 && !hasImages) {
+        document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn">Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự HOẶC đính kèm ít nhất 1 ảnh bài viết tay.</div>`;
         return;
       }
-      const words = text.split(/\s+/).length;
-      const score = Math.min(9.5, Math.max(5.5, Number((5.5 + words / 60).toFixed(1))));
-      const feedback = `Điểm tham khảo: ${score}/10. Bố cục rõ ràng (${words} từ). Ưu điểm: Đúng trọng tâm đề bài. Cần cải thiện: Bổ sung thêm dẫn chứng cụ thể và câu liên kết chặt chẽ giữa các ý.`;
+
+      const words = text ? text.split(/\s+/).length : 0;
+      const score = text.length >= 20
+        ? Math.min(9.5, Math.max(5.5, Number((5.5 + words / 60).toFixed(1))))
+        : "Chờ GV chấm ảnh";
+      const feedback = text.length >= 20
+        ? `Điểm tham khảo: ${score}/10. Bố cục rõ ràng (${words} từ)${hasImages ? `, kèm ${gradeImages.length} ảnh bài viết tay` : ""}. Ưu điểm: Đúng trọng tâm đề bài. Cần cải thiện: Bổ sung thêm dẫn chứng cụ thể và câu liên kết chặt chẽ giữa các ý.`
+        : `Đã nhận bài nộp bằng ${gradeImages.length} ảnh chụp bài viết tay. Bài làm đã được gửi lên Góc giáo viên để cô kiểm tra và chấm điểm chính thức.`;
+
       document.getElementById("gradeResult").innerHTML = `
         <div class="stage-card">
-          <h3>Kết quả đánh giá (Tham khảo)</h3>
-          <p><strong>Điểm tổng:</strong> <span class="tag" style="font-size:14px;">${score} / 10</span></p>
+          <h3>Kết quả đánh giá &amp; Nộp bài</h3>
+          <p><strong>Điểm tổng:</strong> <span class="tag" style="font-size:14px;">${typeof score === "number" ? score + " / 10" : score}</span></p>
           <p><strong>Nhận xét chi tiết:</strong> ${feedback}</p>
         </div>`;
+
       const stu = student || { name: "Khách học tập", cls: "Chưa rõ", code: "KHACH" };
-      subs.unshift({
-        id: "sub-" + Date.now(),
+      const subId = "sub-" + Date.now();
+      const subObj = {
+        id: subId,
         studentName: stu.name,
         studentClass: stu.cls,
         studentCode: stu.code,
         topic: topic,
         prompt: prompt,
-        content: text,
+        content: text || `[Học sinh nộp bài viết tay bằng ${gradeImages.length} ảnh chụp]`,
+        images: gradeImages.slice(),
+        imageCount: gradeImages.length,
         aiScore: score,
         teacherNote: "Chờ giáo viên xác nhận",
-        createdAt: new Date().toLocaleString("vi-VN")
-      });
-      scores.push(score);
-      saveAll();
+        createdAt: new Date().toLocaleString("vi-VN"),
+        createdAtMs: Date.now()
+      };
+
+      subs.unshift(subObj);
+      if (typeof score === "number") scores.push(score);
+      saveAllLocal();
       updateStudentBar();
+
+      if (db) {
+        try {
+          await db.collection("ket_qua_hoc_sinh").doc(subId).set(subObj);
+          document.getElementById("gradeResult").innerHTML += `<div class="alert">✅ Đã đồng bộ bài làm${hasImages ? ` (kèm ${gradeImages.length} ảnh)` : ""} lên Góc giáo viên!</div>`;
+        } catch (err) {
+          console.error("Lỗi gửi bài lên Firebase:", err);
+          document.getElementById("gradeResult").innerHTML += `<div class="alert alert-warn">⚠️ Lỗi đồng bộ Firebase (nếu gửi quá nhiều ảnh nặng, hãy bớt số lượng ảnh xuống 2–4 ảnh/lần): ${escapeHtmlSafe(err && err.message ? err.message : err)}</div>`;
+        }
+      }
     }
 
     function startArena() {
@@ -1282,26 +1564,31 @@
           <small>Lần ${i + 1}</small>
         </div>
       `).join("");
-      const avg = scores.length ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : 0;
+      const numericScores = scores.filter(x => typeof x === "number");
+      const avg = numericScores.length ? (numericScores.reduce((a, b) => a + b, 0) / numericScores.length).toFixed(1) : 0;
       document.getElementById("badgeList").innerHTML = `
         <div class="item-row"><strong>Điểm trung bình:</strong> ${avg}/10</div>
         <div class="item-row"><strong>Huy hiệu hiện tại:</strong> ${avg >= 8 ? "Bút vàng Xuất sắc" : "Tân binh Chăm chỉ"}</div>`;
       const mySubs = subs.filter(s => !student || s.studentCode === student.code);
       document.getElementById("historyTable").innerHTML = mySubs.length ? `
         <table>
-          <thead><tr><th>Thời gian</th><th>Đề bài</th><th>Điểm AI</th><th>Ghi chú GV</th></tr></thead>
+          <thead><tr><th>Thời gian</th><th>Đề bài &amp; Ảnh nộp</th><th>Điểm AI</th><th>Ghi chú GV</th></tr></thead>
           <tbody>
-            ${mySubs.map(s => `<tr><td>${s.createdAt}</td><td>${s.prompt}</td><td>${s.aiScore}</td><td>${s.teacherNote}</td></tr>`).join("")}
+            ${mySubs.map(s => {
+              const imgs = getSubmissionImages(s);
+              return `<tr>
+                <td>${escapeHtmlSafe(s.createdAt)}</td>
+                <td>${escapeHtmlSafe(s.prompt)}${imgs.length ? `<div class="muted">${imgs.length} ảnh đính kèm</div><div class="sub-thumb-grid">${imgs.map(src => `<img src="${src}" class="sub-thumb" onclick="openLightbox('${src}')" />`).join("")}</div>` : ""}</td>
+                <td>${escapeHtmlSafe(s.aiScore)}</td>
+                <td>${escapeHtmlSafe(s.teacherNote)}</td>
+              </tr>`;
+            }).join("")}
           </tbody>
         </table>` : `<p class="muted">Chưa có bài nộp nào.</p>`;
     }
 
-    function openLoginModal() {
-      document.getElementById("loginModal").classList.add("open");
-    }
-    function closeLoginModal() {
-      document.getElementById("loginModal").classList.remove("open");
-    }
+    function openLoginModal() { document.getElementById("loginModal").classList.add("open"); }
+    function closeLoginModal() { document.getElementById("loginModal").classList.remove("open"); }
     function saveStudentLogin() {
       const name = document.getElementById("loginName").value.trim();
       const cls = document.getElementById("loginClass").value.trim();
@@ -1311,7 +1598,7 @@
         return;
       }
       student = { name, cls, code };
-      saveAll();
+      saveAllLocal();
       updateStudentBar();
       closeLoginModal();
     }
@@ -1334,7 +1621,7 @@
       }
       document.getElementById("teacherLockCard").style.display = "none";
       document.getElementById("teacherPanel").style.display = "block";
-      showTeacherNotice("Đã mở khóa Góc giáo viên. Bấm Xóa 2 lần để xóa hẳn mục.");
+      showTeacherNotice("Đã mở khóa Góc giáo viên. Mọi thay đổi sẽ đồng bộ trực tiếp lên Firebase Firestore.");
       renderTeacherManage();
       renderTeacherSubmissions();
     }
@@ -1362,7 +1649,7 @@
       }
       box.style.display = "block";
       if (attachedFileData.kind === "image") {
-        box.innerHTML = `<div><strong>Ảnh đã chọn:</strong> ${attachedFileData.name}</div><img src="${attachedFileData.dataUrl}" alt="${attachedFileData.name}" />`;
+        box.innerHTML = `<div><strong>Ảnh đã chọn:</strong> ${escapeHtmlSafe(attachedFileData.name)}</div><img src="${attachedFileData.dataUrl}" alt="${escapeHtmlSafe(attachedFileData.name)}" />`;
       } else if (attachedFileData.richHtml) {
         box.innerHTML = `<div><strong>Đã giữ nguyên định dạng Word:</strong> ${escapeHtmlSafe(attachedFileData.name)}</div><div class="word-rich-content word-rich-preview">${attachedFileData.richHtml}</div>`;
       } else {
@@ -1445,9 +1732,7 @@
           tempDiv.innerHTML = richHtml;
           const plainText = (tempDiv.innerText || "").replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
           const contentEl = document.getElementById("tItemContent");
-          if (!contentEl.value.trim()) {
-            contentEl.value = plainText;
-          }
+          if (!contentEl.value.trim()) contentEl.value = plainText;
           attachedFileData = { kind: "docx", name: file.name, richHtml: richHtml };
           renderAttachmentPreview();
         } else if (lower.endsWith(".pdf")) {
@@ -1482,7 +1767,7 @@
       }
     }
 
-    function addTeacherItem() {
+    async function addTeacherItem() {
       const type = document.getElementById("tItemType").value;
       const topic = document.getElementById("tItemTopic").value;
       const level = document.getElementById("tItemLevel").value;
@@ -1491,34 +1776,47 @@
       const answer = document.getElementById("tItemAnswer").value.trim();
       const hasImage = attachedFileData && attachedFileData.kind === "image" && attachedFileData.dataUrl;
       const hasRichHtml = attachedFileData && attachedFileData.richHtml;
+
       if (!title || (!content && !hasImage && !hasRichHtml)) {
         showTeacherNotice("Vui lòng nhập đầy đủ Tiêu đề và Nội dung (hoặc đính kèm tệp Word/ảnh).");
         return;
       }
-      items.unshift({
-        id: type + "-" + Date.now(),
-        type,
-        topic,
-        level,
-        title,
+
+      const newId = type + "_gv_" + Date.now();
+      const newDoc = {
+        id: newId,
+        type: type,
+        topic: topic,
+        category: topicName(topic),
+        level: level,
+        title: title,
         content: content || ("[Ảnh đính kèm: " + (attachedFileData.name || "hinh-anh") + "]"),
         richHtml: hasRichHtml ? attachedFileData.richHtml : "",
-        answer,
-        imageUrl: hasImage ? attachedFileData.dataUrl : ""
-      });
-      saveAll();
-      document.getElementById("tItemTitle").value = "";
-      document.getElementById("tItemContent").value = "";
-      document.getElementById("tItemAnswer").value = "";
-      clearTeacherAttachment();
-      renderLibrary();
-      renderReading();
-      renderExams();
-      renderTeacherManage();
-      showTeacherNotice("Đã đưa nội dung mới lên hệ thống thành công!");
+        answer: answer,
+        imageUrl: hasImage ? attachedFileData.dataUrl : "",
+        createdAt: Date.now(),
+        createdAtMs: Date.now()
+      };
+
+      if (!db) {
+        showTeacherNotice("Chưa kết nối được Firebase Firestore. Vui lòng kiểm tra mạng và tải lại trang.");
+        return;
+      }
+
+      try {
+        showTeacherNotice("Đang đẩy nội dung lên Firebase Firestore...");
+        await db.collection(COLLECTION_BY_TYPE[type]).doc(newId).set(newDoc);
+        document.getElementById("tItemTitle").value = "";
+        document.getElementById("tItemContent").value = "";
+        document.getElementById("tItemAnswer").value = "";
+        clearTeacherAttachment();
+        showTeacherNotice("Đã đồng bộ nội dung mới lên Firebase thành công! Học sinh, phụ huynh và Google Sites đều đã thấy bài này.");
+      } catch (err) {
+        showTeacherNotice("Lỗi lưu lên Firebase (nếu ảnh quá nặng hãy giảm dung lượng): " + (err && err.message ? err.message : err));
+      }
     }
 
-    function xoaNoiDungGV(id) {
+    async function xoaNoiDungGV(id, type) {
       const targetId = String(id);
       if (pendingDeleteId !== targetId) {
         pendingDeleteId = targetId;
@@ -1527,22 +1825,29 @@
           pendingDeleteId = null;
           renderTeacherManage();
         }, 5000);
-        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa hẳn mục này.");
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa hẳn mục này khỏi Firebase.");
         renderTeacherManage();
         return;
       }
       pendingDeleteId = null;
       clearTimeout(pendingDeleteTimer);
-      items = items.filter(it => String(it.id) !== targetId);
-      saveAll();
-      renderTeacherManage();
-      renderLibrary();
-      renderReading();
-      renderExams();
-      showTeacherNotice("Đã xóa mục khỏi hệ thống và cập nhật danh sách.");
+      try {
+        if (db && COLLECTION_BY_TYPE[type]) {
+          await db.collection(COLLECTION_BY_TYPE[type]).doc(targetId).delete();
+        }
+        items = items.filter(it => String(it.id) !== targetId);
+        saveAllLocal();
+        renderTeacherManage();
+        renderLibrary();
+        renderReading();
+        renderExams();
+        showTeacherNotice("Đã xóa mục khỏi Firebase và đồng bộ trên toàn hệ thống.");
+      } catch (err) {
+        showTeacherNotice("Lỗi xóa trên Firebase: " + (err && err.message ? err.message : err));
+      }
     }
 
-    function xoaBaiNopGV(id) {
+    async function xoaBaiNopGV(id) {
       const targetId = String(id);
       if (pendingDeleteId !== targetId) {
         pendingDeleteId = targetId;
@@ -1551,17 +1856,22 @@
           pendingDeleteId = null;
           renderTeacherSubmissions();
         }, 5000);
-        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa bài nộp này.");
+        showTeacherNotice("Bấm 'Xác nhận xóa' lần nữa trong 5 giây để xóa bài nộp này khỏi Firebase.");
         renderTeacherSubmissions();
         return;
       }
       pendingDeleteId = null;
       clearTimeout(pendingDeleteTimer);
-      subs = subs.filter(s => String(s.id) !== targetId);
-      saveAll();
-      renderTeacherSubmissions();
-      renderAchievements();
-      showTeacherNotice("Đã xóa bài nộp của học sinh.");
+      try {
+        if (db) await db.collection("ket_qua_hoc_sinh").doc(targetId).delete();
+        subs = subs.filter(s => String(s.id) !== targetId);
+        saveAllLocal();
+        renderTeacherSubmissions();
+        renderAchievements();
+        showTeacherNotice("Đã xóa bài nộp của học sinh khỏi Firebase.");
+      } catch (err) {
+        showTeacherNotice("Lỗi xóa bài nộp: " + (err && err.message ? err.message : err));
+      }
     }
 
     function renderTeacherManage() {
@@ -1594,9 +1904,9 @@
                 <tr>
                   <td><span class="tag">${labelType[it.type] || it.type}</span></td>
                   <td>${topicName(it.topic)}</td>
-                  <td><strong>${it.title}</strong><br/><span class="muted">${it.content.slice(0, 140)}...</span></td>
+                  <td><strong>${escapeHtmlSafe(it.title)}</strong><br/><span class="muted">${escapeHtmlSafe(String(it.content || "").slice(0, 140))}...</span></td>
                   <td>
-                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaNoiDungGV('${it.id}')">
+                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaNoiDungGV('${it.id}', '${it.type}')">
                       ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
                     </button>
                   </td>
@@ -1618,7 +1928,7 @@
           <thead>
             <tr>
               <th>Học sinh</th>
-              <th>Đề bài</th>
+              <th>Đề bài &amp; Bài làm / Ảnh chụp</th>
               <th>Điểm AI</th>
               <th>Ghi chú GV</th>
               <th style="width:120px;">Thao tác</th>
@@ -1627,12 +1937,18 @@
           <tbody>
             ${subs.map(s => {
               const isConfirm = pendingDeleteId === String(s.id);
+              const imgs = getSubmissionImages(s);
               return `
                 <tr>
-                  <td><strong>${s.studentName}</strong><br/><span class="muted">Lớp ${s.studentClass} · ${s.studentCode}</span></td>
-                  <td>${s.prompt}<br/><span class="muted">${s.createdAt}</span></td>
-                  <td><strong>${s.aiScore}</strong></td>
-                  <td>${s.teacherNote}</td>
+                  <td><strong>${escapeHtmlSafe(s.studentName)}</strong><br/><span class="muted">Lớp ${escapeHtmlSafe(s.studentClass)} · ${escapeHtmlSafe(s.studentCode)}</span></td>
+                  <td>
+                    <strong>${escapeHtmlSafe(s.prompt)}</strong><br/>
+                    <span class="muted">${escapeHtmlSafe(s.createdAt)}</span>
+                    ${s.content ? `<div style="margin-top:4px;white-space:pre-line;font-size:12.5px;">${escapeHtmlSafe(String(s.content).slice(0, 260))}${String(s.content).length > 260 ? "..." : ""}</div>` : ""}
+                    ${imgs.length ? `<div class="muted" style="margin-top:4px;"><strong>${imgs.length} ảnh bài làm:</strong></div><div class="sub-thumb-grid">${imgs.map(src => `<img src="${src}" class="sub-thumb" title="Bấm để phóng to" onclick="openLightbox('${src}')" />`).join("")}</div>` : ""}
+                  </td>
+                  <td><strong>${escapeHtmlSafe(s.aiScore)}</strong></td>
+                  <td>${escapeHtmlSafe(s.teacherNote)}</td>
                   <td>
                     <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaBaiNopGV('${s.id}')">
                       ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
@@ -1646,9 +1962,10 @@
     }
 
     function exportCSV() {
-      let csv = "\uFEFFHọc sinh,Lớp,Mã HS,Đề bài,Điểm AI,Thời gian\n";
+      let csv = "\uFEFFHọc sinh,Lớp,Mã HS,Đề bài,Số ảnh,Điểm AI,Thời gian\n";
       subs.forEach(s => {
-        csv += `"${s.studentName}","${s.studentClass}","${s.studentCode}","${s.prompt.replace(/"/g, '""')}","${s.aiScore}","${s.createdAt}"\n`;
+        const imgs = getSubmissionImages(s);
+        csv += `"${String(s.studentName || "").replace(/"/g, '""')}","${String(s.studentClass || "").replace(/"/g, '""')}","${String(s.studentCode || "").replace(/"/g, '""')}","${String(s.prompt || "").replace(/"/g, '""')}","${imgs.length}","${s.aiScore}","${s.createdAt}"\n`;
       });
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
