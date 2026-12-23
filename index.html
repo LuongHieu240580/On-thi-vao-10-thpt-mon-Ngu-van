@@ -585,7 +585,7 @@
     <section id="zone4" class="zone">
       <div class="card">
         <h2>Khu vực 4 – Phòng luyện Đọc hiểu (3 mức độ: Nhận biết – Thông hiểu – Vận dụng)</h2>
-        <p class="muted">Học sinh làm bài trực tiếp, tải tệp Word (.docx) hoặc chụp/tải nhiều ảnh bài làm. Phần gợi ý đáp án mặc định ẩn đối với học sinh và chỉ mở khóa khi Giáo viên bật hoặc sau khi đã nộp bài (tùy cài đặt của GV).</p>
+        <p class="muted">Học sinh làm bài trực tiếp, tải tệp Word (.docx) hoặc chụp/tải nhiều ảnh bài làm. Gợi ý đáp án / Hướng dẫn chấm được ẩn hoàn toàn đối với học sinh và chỉ hiển thị cho Giáo viên trong Khu vực 10 (Góc giáo viên).</p>
         <div class="topic-bar" id="readTopicBar"></div>
         <div id="readList"></div>
       </div>
@@ -1658,11 +1658,11 @@
                 📷 Tải nhiều ảnh bài làm
                 <input type="file" accept="image/*" multiple style="display:none;" onchange="handleMultiImageUpload(event, 'reading', '${safeId}')" />
               </label>
-              <button type="button" id="btn-goiy-${safeId}" class="btn btn-outline btn-sm" style="display:${isTeacherUnlocked ? 'inline-block' : 'none'};" onclick="toggleAns('ans-${safeId}')">Xem gợi ý đáp án</button>
+              
             </div>
             <div id="read-preview-${safeId}" class="multi-img-grid"></div>
             <div id="read-status-${safeId}" style="margin-top:8px;"></div>
-            <div id="ans-${safeId}" style="display:none;margin-top:8px;" class="alert"><strong>Đáp án gợi ý:</strong> ${escapeHtmlSafe(it.answer || "Chưa có đáp án.")}</div>
+            
           </div>
         </div>
       `;
@@ -1687,8 +1687,7 @@
       if (res) {
         const st = document.getElementById("read-status-" + safeId);
         if (st) st.innerHTML = `<div class="alert alert-success">Đã nộp bài Đọc hiểu thành công về Góc giáo viên!</div>`;
-        const btnGoiY = document.getElementById("btn-goiy-" + safeId);
-        if (btnGoiY) btnGoiY.style.display = "inline-block";
+
       }
     }
 
@@ -2405,7 +2404,7 @@
                 <tr>
                   <td><span class="tag">${labelType[it.type] || it.type}</span></td>
                   <td>${topicName(it.topic)}</td>
-                  <td><strong>${escapeHtmlSafe(it.title)}</strong><br/><span class="muted">${escapeHtmlSafe(String(it.content || "").slice(0, 140))}...</span></td>
+                  <td><strong>${escapeHtmlSafe(it.title)}</strong><br/><span class="muted">${escapeHtmlSafe(String(it.content || "").slice(0, 140))}...</span>${it.answer ? `<div style="margin-top:6px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleAns('gv-ans-${String(it.id).replace(/[^a-zA-Z0-9_-]/g, "")}')">👁 Xem đáp án / HD chấm</button><div id="gv-ans-${String(it.id).replace(/[^a-zA-Z0-9_-]/g, "")}" style="display:none;margin-top:6px;white-space:pre-line;" class="alert">${escapeHtmlSafe(it.answer)}</div></div>` : ''}</td>
                   <td>
                     <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaNoiDungGV('${it.id}', '${it.type}')">
                       ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
@@ -2445,7 +2444,7 @@
               return `
                 <tr>
                   <td><strong>${escapeHtmlSafe(s.studentName)}</strong><br/><span class="muted">Lớp ${escapeHtmlSafe(s.studentClass)} · ${escapeHtmlSafe(s.studentCode)}</span></td>
-                  <td><span class="tag">${escapeHtmlSafe(s.areaLabel || "Bài luyện tập")}</span><br/>${escapeHtmlSafe(s.prompt)}<br/><span class="muted">${escapeHtmlSafe(formatDisplayTime(s.createdAtMs || s.createdAt))}</span></td>
+                  <td><span class="tag">${escapeHtmlSafe(s.areaLabel || "Bài luyện tập")}</span><br/>${escapeHtmlSafe(s.prompt)}<br/><span class="muted">${escapeHtmlSafe(formatDisplayTime(s.createdAtMs || s.createdAt))}</span>${(() => { const matchItem = items.find(x => x.title && s.prompt && x.title.trim() === s.prompt.trim() && x.answer); return matchItem ? `<div style="margin-top:4px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleAns('sub-ans-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, "")}')">👁 HD chấm</button><div id="sub-ans-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, "")}" style="display:none;margin-top:4px;white-space:pre-line;" class="alert">${escapeHtmlSafe(matchItem.answer)}</div></div>` : ''; })()}</td>
                   <td>${escapeHtmlSafe(String(s.content || "").slice(0, 100))}${imgCount ? `<br/><small style="color:#6d28d9;">📷 ${imgCount} ảnh đính kèm</small>` : ""}</td>
                   <td><strong>${s.aiScore ?? "—"}</strong></td>
                   <td>${escapeHtmlSafe(s.teacherNote || "Chờ xác nhận")}</td>
