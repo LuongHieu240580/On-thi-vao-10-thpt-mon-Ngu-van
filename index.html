@@ -874,6 +874,47 @@
     </div>
   </div>
 
+  <!-- Modal Xem bài làm & Xác nhận/Duyệt bài của GV -->
+  <div class="modal-backdrop" id="reviewModal">
+    <div class="modal" style="max-width:720px;max-height:90vh;overflow-y:auto;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <h2 style="margin:0;color:var(--primary);">Chi tiết bài nộp &amp; Xác nhận / Duyệt</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="closeReviewModal()">Đóng</button>
+      </div>
+      <div id="reviewStudentMeta" class="alert" style="margin-bottom:10px;"></div>
+      <div style="margin-bottom:10px;">
+        <label>Nội dung bài làm của học sinh:</label>
+        <div id="reviewContent" class="stage-card" style="white-space:pre-line;max-height:220px;overflow-y:auto;margin-top:4px;"></div>
+      </div>
+      <div id="reviewImages" class="multi-img-grid" style="margin-bottom:12px;"></div>
+      <div id="reviewAnswerGuideBox" style="display:none;margin-bottom:12px;">
+        <label>Hướng dẫn chấm / Đáp án:</label>
+        <div id="reviewAnswerGuide" class="alert" style="white-space:pre-line;margin-top:4px;"></div>
+      </div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:12px 0;" />
+      <div class="grid-2">
+        <div>
+          <label>Điểm chính thức / Duyệt điểm AI (thang 10)</label>
+          <input type="number" id="reviewScoreInput" step="0.1" min="0" max="10" placeholder="Ví dụ: 8.5" />
+        </div>
+        <div>
+          <label>Trạng thái xác nhận</label>
+          <select id="reviewStatusInput">
+            <option value="Đã xác nhận / Đã duyệt">✅ Đã xác nhận / Đã duyệt</option>
+            <option value="Cần bổ sung / Làm lại">⚠ Cần bổ sung / Làm lại</option>
+            <option value="Chờ giáo viên xác nhận">⏳ Chờ giáo viên xác nhận</option>
+          </select>
+        </div>
+      </div>
+      <label>Nhận xét / Ghi chú của Giáo viên</label>
+      <textarea id="reviewNoteInput" style="min-height:80px;" placeholder="Nhập lời phê hoặc hướng dẫn sửa bài cho học sinh..."></textarea>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+        <button type="button" class="btn btn-outline" onclick="closeReviewModal()">Hủy</button>
+        <button type="button" class="btn btn-success" onclick="saveTeacherReview()">✅ Lưu &amp; Xác nhận duyệt</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     // Cấu hình Firebase Firestore của dự án On-thi-vao-10-THPT-mon-Ngu-van
     const firebaseConfig = {
@@ -2492,6 +2533,108 @@
         </table>`;
     }
 
+    let activeReviewSubId = null;
+
+    function openReviewModal(subId) {
+      const s = subs.find(x => String(x.id) === String(subId));
+      if (!s) return;
+      activeReviewSubId = String(s.id);
+
+      document.getElementById("reviewStudentMeta").innerHTML = `
+        <strong>${escapeHtmlSafe(s.studentName)}</strong> (Lớp ${escapeHtmlSafe(s.studentClass)} · ${escapeHtmlSafe(s.studentCode)})<br/>
+        <span class="tag" style="margin-top:4px;">${escapeHtmlSafe(s.areaLabel || "Bài luyện tập")}</span>
+        <strong>${escapeHtmlSafe(s.prompt)}</strong><br/>
+        <small class="muted">Thời gian nộp: ${escapeHtmlSafe(formatDisplayTime(s.createdAtMs || s.createdAt))}</small>
+      `;
+
+      document.getElementById("reviewContent").textContent = s.content || "(Học sinh chỉ nộp ảnh hoặc không nhập văn bản)";
+
+      const imgBox = document.getElementById("reviewImages");
+      const imgs = Array.isArray(s.images) ? s.images : [];
+      imgBox.innerHTML = imgs.map((url, i) => `
+        <a href="${url}" target="_blank" rel="noopener" style="display:inline-block;border:1px solid #cbd5e1;border-radius:8px;padding:4px;background:#fff;text-decoration:none;color:#334155;">
+          <img src="${url}" alt="Ảnh ${i + 1}" style="max-width:200px;max-height:220px;border-radius:4px;display:block;" />
+          <div style="font-size:11px;text-align:center;margin-top:4px;">Trang ${i + 1} (Bấm xem lớn)</div>
+        </a>
+      `).join("");
+
+      const matchItem = items.find(x => x.title && s.prompt && x.title.trim() === s.prompt.trim() && x.answer);
+      const guideBox = document.getElementById("reviewAnswerGuideBox");
+      if (matchItem) {
+        guideBox.style.display = "block";
+        document.getElementById("reviewAnswerGuide").textContent = matchItem.answer;
+      } else {
+        guideBox.style.display = "none";
+      }
+
+      document.getElementById("reviewScoreInput").value = (s.aiScore !== null && s.aiScore !== undefined) ? s.aiScore : "";
+      document.getElementById("reviewStatusInput").value = s.reviewStatus || "Đã xác nhận / Đã duyệt";
+      document.getElementById("reviewNoteInput").value = (s.teacherNote && s.teacherNote !== "Chờ giáo viên xác nhận") ? s.teacherNote : "";
+
+      document.getElementById("reviewModal").classList.add("open");
+    }
+
+    function closeReviewModal() {
+      activeReviewSubId = null;
+      document.getElementById("reviewModal").classList.remove("open");
+    }
+
+    async function saveTeacherReview() {
+      if (!activeReviewSubId) return;
+      const idx = subs.findIndex(x => String(x.id) === String(activeReviewSubId));
+      if (idx === -1) return;
+
+      const rawScore = document.getElementById("reviewScoreInput").value.trim();
+      const newScore = rawScore === "" ? subs[idx].aiScore : Number(rawScore);
+      const newStatus = document.getElementById("reviewStatusInput").value;
+      const newNote = document.getElementById("reviewNoteInput").value.trim() || newStatus;
+
+      const updates = {
+        aiScore: newScore,
+        reviewStatus: newStatus,
+        teacherNote: newNote,
+        reviewedAt: Date.now()
+      };
+
+      try {
+        if (db) {
+          await db.collection("ket_qua_hoc_sinh").doc(activeReviewSubId).update(updates);
+        }
+        subs[idx] = { ...subs[idx], ...updates };
+        saveAllLocal();
+        closeReviewModal();
+        renderTeacherSubmissions();
+        renderAchievements();
+        showTeacherNotice("Đã xác nhận/duyệt bài và đồng bộ điểm, nhận xét lên Firebase Firestore.");
+      } catch (err) {
+        showTeacherNotice("Lỗi cập nhật duyệt bài lên Firebase: " + (err && err.message ? err.message : err));
+      }
+    }
+
+    async function duyetNhanhBaiNopGV(subId) {
+      const idx = subs.findIndex(x => String(x.id) === String(subId));
+      if (idx === -1) return;
+      const updates = {
+        reviewStatus: "Đã xác nhận / Đã duyệt",
+        teacherNote: (subs[idx].teacherNote && subs[idx].teacherNote !== "Chờ giáo viên xác nhận")
+          ? subs[idx].teacherNote
+          : "Đã xác nhận",
+        reviewedAt: Date.now()
+      };
+      try {
+        if (db) {
+          await db.collection("ket_qua_hoc_sinh").doc(String(subId)).update(updates);
+        }
+        subs[idx] = { ...subs[idx], ...updates };
+        saveAllLocal();
+        renderTeacherSubmissions();
+        renderAchievements();
+        showTeacherNotice("Đã duyệt nhanh bài làm của học sinh " + subs[idx].studentName + ".");
+      } catch (err) {
+        showTeacherNotice("Lỗi duyệt nhanh trên Firebase: " + (err && err.message ? err.message : err));
+      }
+    }
+
     function renderTeacherSubmissions() {
       const el = document.getElementById("tSubTable");
       const filterArea = document.getElementById("tSubFilterArea")?.value || "all";
@@ -2509,24 +2652,39 @@
               <th>Bài làm / Ảnh</th>
               <th>Điểm AI</th>
               <th>Ghi chú GV</th>
-              <th style="width:120px;">Thao tác</th>
+              <th style="width:170px;">Thao tác</th>
             </tr>
           </thead>
           <tbody>
             ${rows.map(s => {
               const isConfirm = pendingDeleteId === String(s.id);
               const imgCount = Array.isArray(s.images) ? s.images.length : 0;
+              const isApproved = s.reviewStatus === "Đã xác nhận / Đã duyệt" || (s.teacherNote && s.teacherNote.includes("Đã xác nhận"));
               return `
                 <tr>
                   <td><strong>${escapeHtmlSafe(s.studentName)}</strong><br/><span class="muted">Lớp ${escapeHtmlSafe(s.studentClass)} · ${escapeHtmlSafe(s.studentCode)}</span></td>
                   <td><span class="tag">${escapeHtmlSafe(s.areaLabel || "Bài luyện tập")}</span><br/>${escapeHtmlSafe(s.prompt)}<br/><span class="muted">${escapeHtmlSafe(formatDisplayTime(s.createdAtMs || s.createdAt))}</span>${(() => { const matchItem = items.find(x => x.title && s.prompt && x.title.trim() === s.prompt.trim() && x.answer); return matchItem ? `<div style="margin-top:4px;"><button type="button" class="btn btn-outline btn-sm" onclick="toggleAns('sub-ans-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, "")}')">👁 HD chấm</button><div id="sub-ans-${String(s.id).replace(/[^a-zA-Z0-9_-]/g, "")}" style="display:none;margin-top:4px;white-space:pre-line;" class="alert">${escapeHtmlSafe(matchItem.answer)}</div></div>` : ''; })()}</td>
-                  <td>${escapeHtmlSafe(String(s.content || "").slice(0, 100))}${imgCount ? `<br/><small style="color:#6d28d9;">📷 ${imgCount} ảnh đính kèm</small>` : ""}</td>
-                  <td><strong>${s.aiScore ?? "—"}</strong></td>
-                  <td>${escapeHtmlSafe(s.teacherNote || "Chờ xác nhận")}</td>
                   <td>
-                    <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaBaiNopGV('${s.id}')">
-                      ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
-                    </button>
+                    ${escapeHtmlSafe(String(s.content || "").slice(0, 100))}
+                    ${imgCount ? `<br/><a href="javascript:void(0)" onclick="openReviewModal('${s.id}')" style="color:#6d28d9;font-size:12.5px;font-weight:600;text-decoration:none;">📷 ${imgCount} ảnh đính kèm (Xem)</a>` : ""}
+                  </td>
+                  <td><strong>${s.aiScore ?? "—"}</strong></td>
+                  <td>
+                    <span class="tag" style="background:${isApproved ? '#dcfce7' : '#fef3c7'};color:${isApproved ? '#166534' : '#92400e'};margin-bottom:4px;">
+                      ${isApproved ? '✔ Đã duyệt' : '⏳ Chờ duyệt'}
+                    </span><br/>
+                    ${escapeHtmlSafe(s.teacherNote || "Chờ xác nhận")}
+                  </td>
+                  <td>
+                    <div style="display:flex;flex-direction:column;gap:5px;">
+                      <button type="button" class="btn btn-success btn-sm" onclick="openReviewModal('${s.id}')">
+                        ${isApproved ? '✏️ Sửa duyệt' : '✅ Xác nhận / Duyệt'}
+                      </button>
+                      ${!isApproved ? `<button type="button" class="btn btn-outline btn-sm" onclick="duyetNhanhBaiNopGV('${s.id}')">✔ Duyệt nhanh</button>` : ''}
+                      <button type="button" class="btn ${isConfirm ? 'btn-accent' : 'btn-danger'} btn-sm" onclick="xoaBaiNopGV('${s.id}')">
+                        ${isConfirm ? 'Xác nhận xóa' : 'Xóa'}
+                      </button>
+                    </div>
                   </td>
                 </tr>
               `;
