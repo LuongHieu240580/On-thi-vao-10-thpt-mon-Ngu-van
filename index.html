@@ -489,6 +489,7 @@
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 </head>
 <body>
   <header>
@@ -749,6 +750,13 @@
               <button type="button" class="btn btn-danger btn-sm" onclick="lockTeacher()">Khóa lại</button>
             </div>
           </div>
+          <div id="sites-auth-warning" style="display:none; background:#fff3cd; border:1px solid #ffe69c; color:#664d03; padding:10px 14px; border-radius:8px; margin-top:10px; font-size:13px; line-height:1.5;">
+            <strong>⚠ Lưu ý dành cho Giáo viên:</strong> Cô đang mở trang qua Google Sites nên phiên đăng nhập Firebase không tự động đồng bộ. Để <strong>thêm, sửa, xóa</strong> không bị lỗi quyền, vui lòng bấm:
+            <a href="https://luonghieu240580.github.io/On-thi-vao-10-thpt-mon-Ngu-van/" target="_blank" rel="noopener" style="display:inline-block; margin-left:6px; padding:4px 10px; background:#3b2d8f; color:#fff; text-decoration:none; border-radius:6px; font-weight:600;">Mở trang GitHub Pages ↗</a>
+          </div>
+          <div style="margin-top:10px; display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+            <span id="teacherAuthStatusBadge" class="tag" style="background:#fef3c7;color:#92400e;">Đang kiểm tra trạng thái đăng nhập Firebase...</span>
+          </div>
           <div id="teacherStatusBar" class="alert" style="display:none;margin-top:10px;"></div>
           <hr style="border:none;border-top:1px solid var(--border);margin:14px 0;" />
           <div class="teacher-tabs">
@@ -878,13 +886,39 @@
     };
 
     let db = null;
+    let auth = null;
+    let currentTeacherUser = null;
     try {
       if (typeof firebase !== "undefined") {
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         db = firebase.firestore();
+        if (typeof firebase.auth === "function") {
+          auth = firebase.auth();
+          auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+          auth.onAuthStateChanged((user) => {
+            currentTeacherUser = user;
+            updateTeacherAuthUI();
+          });
+        }
       }
     } catch (e) {
       console.error("Lỗi khởi tạo Firebase:", e);
+    }
+
+    function updateTeacherAuthUI() {
+      const badge = document.getElementById("teacherAuthStatusBadge");
+      if (!badge) return;
+      if (currentTeacherUser && currentTeacherUser.email) {
+        badge.className = "tag";
+        badge.style.background = "#dcfce7";
+        badge.style.color = "#166534";
+        badge.textContent = "✔ Đã xác thực Firebase: " + currentTeacherUser.email;
+      } else {
+        badge.className = "tag";
+        badge.style.background = "#fef3c7";
+        badge.style.color = "#92400e";
+        badge.textContent = "⚠ Chưa đăng nhập Firebase Auth (cần mở Phân quyền GV & Phân lớp)";
+      }
     }
 
     const TOPICS = [
@@ -1410,6 +1444,11 @@
       renderExams();
       renderAchievements();
       initCloudSync();
+      updateTeacherAuthUI();
+      if (window.self !== window.top || !window.location.hostname.includes("github.io")) {
+        const warnBox = document.getElementById("sites-auth-warning");
+        if (warnBox) warnBox.style.display = "block";
+      }
     }
 
     function renderTopicBars() {
@@ -2331,6 +2370,11 @@
 
       if (!db) {
         showTeacherNotice("Chưa kết nối được Firebase Firestore. Vui lòng kiểm tra mạng và tải lại trang.");
+        return;
+      }
+
+      if (auth && !auth.currentUser) {
+        showTeacherNotice("Chưa có phiên đăng nhập Firebase Auth trên trang này. Cô vui lòng mở tab GitHub Pages và bấm nút 'Phân quyền GV & Phân lớp' để đăng nhập trước khi lưu.");
         return;
       }
 
