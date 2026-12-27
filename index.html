@@ -663,43 +663,20 @@
       </div>
     </section>
 
-    <!-- KHU VỰC 7: ĐẤU TRƯỜNG TRI THỨC THEO FORMAT ĐƯỜNG LÊN ĐỈNH OLYMPIA -->
+    <!-- KHU VỰC 7 -->
     <section id="zone7" class="zone">
       <div class="card">
-        <h2>Khu vực 7 – Đấu trường tri thức (Format Đường lên đỉnh Olympia · 5 Chủ đề)</h2>
-        <p class="muted" style="margin-top:0;">Mỗi chủ đề là một cuộc thi gồm 4 chặng liên hoàn: <strong>Khởi động → Vượt chướng ngại vật → Tăng tốc → Về đích</strong>. Hệ thống tự động bốc câu hỏi từ ngân hàng câu hỏi của chủ đề em chọn (kể cả câu hỏi cô giáo mới thêm ở Góc giáo viên).</p>
+        <h2>Khu vực 7 – Đấu trường tri thức (20 giây/câu · Chuỗi Combo · 5 Chủ đề)</h2>
         <div class="topic-bar" id="arenaTopicBar"></div>
-
-        <!-- Thanh 4 chặng Olympia -->
-        <div id="olympiaStages" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:12px 0;">
-          <div id="stage-badge-1" class="stage-card" style="padding:10px;text-align:center;border:2px solid #cbd5e1;">
-            <div style="font-weight:700;font-size:13px;">1. Khởi động</div>
-            <div class="muted" style="font-size:11.5px;">5 câu · 10đ/câu · 15s</div>
-          </div>
-          <div id="stage-badge-2" class="stage-card" style="padding:10px;text-align:center;border:2px solid #cbd5e1;">
-            <div style="font-weight:700;font-size:13px;">2. Vượt chướng ngại vật</div>
-            <div class="muted" style="font-size:11.5px;">4 câu · 20đ/câu · 20s</div>
-          </div>
-          <div id="stage-badge-3" class="stage-card" style="padding:10px;text-align:center;border:2px solid #cbd5e1;">
-            <div style="font-weight:700;font-size:13px;">3. Tăng tốc</div>
-            <div class="muted" style="font-size:11.5px;">4 câu · 30đ/câu · 25s</div>
-          </div>
-          <div id="stage-badge-4" class="stage-card" style="padding:10px;text-align:center;border:2px solid #cbd5e1;">
-            <div style="font-weight:700;font-size:13px;">4. Về đích</div>
-            <div class="muted" style="font-size:11.5px;">3 câu · Gói điểm + Ngôi sao hi vọng</div>
-          </div>
-        </div>
-
         <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px;">
-          <span class="tag" id="arenaTimer">Thời gian: --</span>
-          <span class="tag" id="arenaCombo">Chặng: Chưa bắt đầu</span>
-          <span class="tag" id="arenaScore" style="background:#dcfce7;color:#166534;">Tổng điểm: 0</span>
-          <button type="button" class="btn btn-primary btn-sm" onclick="startArena()">🏁 Bắt đầu cuộc thi Olympia</button>
+          <span class="tag" id="arenaTimer">Thời gian: 20s</span>
+          <span class="tag" id="arenaCombo">Combo: 0</span>
+          <span class="tag" id="arenaScore">Điểm phiên này: 0</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="startArena()">Bắt đầu lượt chơi mới</button>
           <button type="button" class="btn btn-success btn-sm" onclick="submitArenaScoreToTeacher()">📤 Nộp kết quả đấu trường cho GV</button>
         </div>
-
         <div id="arenaBox" class="stage-card">
-          Chọn một chủ đề phía trên rồi bấm <strong>🏁 Bắt đầu cuộc thi Olympia</strong> để chinh phục cả 4 chặng: <strong>Khởi động → Vượt chướng ngại vật → Tăng tốc → Về đích</strong>!
+          Chọn chủ đề phía trên rồi bấm <strong>Bắt đầu lượt chơi mới</strong> để thử sức với câu hỏi trắc nghiệm tốc độ!
         </div>
         <div id="arenaStatus" style="margin-top:8px;"></div>
       </div>
@@ -1884,7 +1861,29 @@
     }
 
     // --- KHU VỰC 6 (AI ĐÁNH GIÁ BÀI VIẾT) ---
+    const AI_WORKER_URL = "https://api-ngu-van-10.hieu240580.workers.dev";
+
+    async function callGeminiGrader({ topic, prompt, text, images }) {
+      const res = await fetch(AI_WORKER_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          topic: topicName(topic),
+          prompt,
+          text,
+          images: (images || []).map(x => typeof x === "string" ? x : x.dataUrl)
+        })
+      });
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => ({}));
+        throw new Error(errBody.error || `Lỗi kết nối AI (${res.status})`);
+      }
+      return await res.json();
+    }
+
+    let isSubmittingGrade = false;
     async function runAIEvaluation() {
+      if (isSubmittingGrade) return;
       const topic = document.getElementById("gradeTopic").value;
       const prompt = document.getElementById("gradePrompt").value.trim() || "Bài viết tự do";
       const text = document.getElementById("gradeText").value.trim();
@@ -1892,51 +1891,61 @@
         document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn">Vui lòng nhập nội dung bài làm tối thiểu 20 ký tự hoặc đính kèm ảnh chụp bài viết.</div>`;
         return;
       }
-      const words = text ? text.split(/\s+/).length : 0;
-      const score = text
-        ? Math.min(9.5, Math.max(5.5, Number((5.5 + words / 60).toFixed(1))))
-        : 7.5;
-      const feedback = text
-        ? `Điểm tham khảo: ${score}/10. Bố cục rõ ràng (${words} từ${gradeImages.length ? `, kèm ${gradeImages.length} ảnh` : ""}). Ưu điểm: Đúng trọng tâm đề bài. Cần cải thiện: Bổ sung thêm dẫn chứng cụ thể và câu liên kết chặt chẽ giữa các ý.`
-        : `Điểm tham khảo: ${score}/10 (Đã tiếp nhận ${gradeImages.length} ảnh chụp bài viết). Giáo viên sẽ xem chi tiết các trang ảnh và xác nhận điểm chính thức.`;
 
-      document.getElementById("gradeResult").innerHTML = `
-        <div class="stage-card">
-          <h3>Kết quả đánh giá (Tham khảo)</h3>
-          <p><strong>Điểm tổng:</strong> <span class="tag" style="font-size:14px;">${score} / 10</span></p>
-          <p><strong>Nhận xét chi tiết:</strong> ${escapeHtmlSafe(feedback)}</p>
-        </div>`;
+      isSubmittingGrade = true;
+      const btn = document.querySelector('#zone6 button[onclick="runAIEvaluation()"]');
+      if (btn) { btn.disabled = true; btn.innerText = "AI đang đọc ảnh & chấm bài..."; }
+      document.getElementById("gradeResult").innerHTML = `<div class="alert">⏳ Gemini AI đang đọc bài làm${gradeImages.length ? ` (${gradeImages.length} ảnh viết tay)` : ""} và chấm điểm theo thang 10...</div>`;
 
-      await submitStudentWork({
-        area: "KV6_AI_CHAM",
-        areaLabel: "6. AI đánh giá bài viết",
-        topic,
-        prompt,
-        content: text,
-        images: gradeImages,
-        aiScore: score,
-        aiFeedback: feedback
-      });
+      try {
+        const aiData = await callGeminiGrader({ topic, prompt, text, images: gradeImages });
+        const score = typeof aiData.score === "number" ? aiData.score : null;
+        const transcript = aiData.transcript || "";
+        const feedback = aiData.feedback || "Đã hoàn tất phân tích bài viết.";
+
+        document.getElementById("gradeResult").innerHTML = `
+          <div class="stage-card">
+            <h3>Kết quả chấm điểm từ Gemini AI</h3>
+            <p><strong>Điểm AI:</strong> <span class="tag" style="font-size:14px;">${score !== null ? score + " / 10" : "Chưa xác định"}</span></p>
+            ${transcript ? `<p><strong>Nội dung AI đọc được từ ảnh:</strong><br/><em>${escapeHtmlSafe(transcript)}</em></p>` : ""}
+            <p><strong>Nhận xét chi tiết:</strong> ${escapeHtmlSafe(feedback)}</p>
+          </div>`;
+
+        await submitStudentWork({
+          area: "KV6_AI_CHAM",
+          areaLabel: "6. AI đánh giá bài viết",
+          topic,
+          prompt,
+          content: text || (transcript ? `[AI đọc từ ảnh] ${transcript}` : ""),
+          images: gradeImages,
+          aiScore: score,
+          aiFeedback: feedback,
+          teacherNote: "Chờ giáo viên xác nhận"
+        });
+      } catch (err) {
+        console.error("Lỗi chấm AI KV6:", err);
+        document.getElementById("gradeResult").innerHTML = `<div class="alert alert-warn"><strong>Không gọi được Gemini AI:</strong> ${escapeHtmlSafe(err.message)}. Bài viết vẫn sẽ được lưu để giáo viên xem trực tiếp.</div>`;
+        await submitStudentWork({
+          area: "KV6_AI_CHAM",
+          areaLabel: "6. AI đánh giá bài viết",
+          topic,
+          prompt,
+          content: text,
+          images: gradeImages,
+          aiScore: null,
+          aiFeedback: "Lỗi gọi AI: " + err.message,
+          teacherNote: "Chờ GV chấm (AI lỗi)"
+        });
+      } finally {
+        isSubmittingGrade = false;
+        if (btn) { btn.disabled = false; btn.innerText = "Phân tích & Chấm điểm (Thang 10)"; }
+      }
     }
 
-    // --- KHU VỰC 7 (ĐẤU TRƯỜNG TRI THỨC - FORMAT ĐƯỜNG LÊN ĐỈNH OLYMPIA 4 CHẶNG) ---
-    const OLYMPIA_CONFIG = [
-      { id: 1, name: "Khởi động", count: 5, points: 10, time: 15, desc: "Trả lời nhanh 5 câu trắc nghiệm kiến thức nền tảng. Đúng +10đ/câu." },
-      { id: 2, name: "Vượt chướng ngại vật", count: 4, points: 20, time: 20, desc: "4 hàng ngang thử thách! Đúng +20đ/câu, đúng cả 4 câu thưởng thêm +20đ giải mã CNV." },
-      { id: 3, name: "Tăng tốc", count: 4, points: 30, time: 25, desc: "4 câu hỏi tốc độ. Trả lời đúng càng nhanh điểm thưởng càng cao (tối đa +30đ + thưởng tốc độ)!" },
-      { id: 4, name: "Về đích", count: 3, points: 30, time: 30, desc: "3 câu hỏi quyết định. Em có thể bật ⭐ Ngôi sao hi vọng trước khi trả lời (đúng x2, sai -1/2 điểm)!" }
-    ];
-
-    let olympiaStageIdx = 0; // 0..3
-    let olympiaQIdx = 0;     // question index inside current stage
-    let olympiaStagePools = [[], [], [], []];
-    let olympiaStageScores = [0, 0, 0, 0];
-    let olympiaCnvCorrect = 0;
-    let olympiaStarActive = false;
-    let olympiaStarUsed = false;
-    let olympiaInProgress = false;
-
-    function getArenaPoolForTopic() {
+    // --- KHU VỰC 7 (ĐẤU TRƯỜNG TRI THỨC - PHÂN CHIA 5 CHỦ ĐỀ) ---
+    function startArena() {
+      clearInterval(arenaInt);
+      arenaTimeLeft = 20;
       const customArenaQs = items
         .filter(it => it.type === "arena")
         .map(it => {
@@ -1955,263 +1964,58 @@
       const pool = activeArenaTopic === "all"
         ? allArenaQs
         : allArenaQs.filter(q => q.topic === activeArenaTopic);
-      return (pool.length ? pool : allArenaQs).slice();
-    }
-
-    function shuffleArr(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
-    }
-
-    function updateOlympiaStageUI() {
-      OLYMPIA_CONFIG.forEach((st, idx) => {
-        const el = document.getElementById("stage-badge-" + st.id);
-        if (!el) return;
-        if (olympiaInProgress && idx === olympiaStageIdx) {
-          el.style.borderColor = "#3b2d8f";
-          el.style.background = "#eef2ff";
-        } else if (idx < olympiaStageIdx || (!olympiaInProgress && olympiaStageScores.some(x => x > 0))) {
-          el.style.borderColor = "#16a34a";
-          el.style.background = "#dcfce7";
-        } else {
-          el.style.borderColor = "#cbd5e1";
-          el.style.background = "#f8fafc";
-        }
-      });
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
-      document.getElementById("arenaCombo").innerText = olympiaInProgress
-        ? `Chặng ${cfg.id}/4: ${cfg.name}`
-        : `Chặng: Hoàn thành`;
-      document.getElementById("arenaScore").innerText = "Tổng điểm: " + arenaScore;
-    }
-
-    function startArena() {
-      clearInterval(arenaInt);
-      const shuffled = shuffleArr(getArenaPoolForTopic());
-      let cursor = 0;
-      olympiaStagePools = OLYMPIA_CONFIG.map(cfg => {
-        const out = [];
-        for (let i = 0; i < cfg.count; i++) {
-          out.push(shuffled[cursor % shuffled.length]);
-          cursor++;
-        }
-        return out;
-      });
-      olympiaStageIdx = 0;
-      olympiaQIdx = 0;
-      olympiaStageScores = [0, 0, 0, 0];
-      olympiaCnvCorrect = 0;
-      olympiaStarActive = false;
-      olympiaStarUsed = false;
-      olympiaInProgress = true;
-      arenaScore = 0;
-      arenaCombo = 0;
-      document.getElementById("arenaStatus").innerHTML = "";
-      showOlympiaStageIntro();
-    }
-
-    function showOlympiaStageIntro() {
-      clearInterval(arenaInt);
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
-      updateOlympiaStageUI();
-      document.getElementById("arenaTimer").innerText = `Thời gian: ${cfg.time}s/câu`;
-      document.getElementById("arenaBox").innerHTML = `
-        <div style="text-align:center;padding:12px 6px;">
-          <span class="stage-pill">CHẶNG ${cfg.id} / 4</span>
-          <h3 style="margin:6px 0;color:var(--primary);font-size:20px;">${cfg.name.toUpperCase()}</h3>
-          <p class="muted" style="margin:6px auto 14px;max-width:560px;">${cfg.desc}</p>
-          <button type="button" class="btn btn-primary" onclick="nextOlympiaQuestion()">Bắt đầu chặng ${cfg.name} ➜</button>
-        </div>`;
-    }
-
-    function toggleOlympiaStar() {
-      if (olympiaStarUsed || olympiaStageIdx !== 3) return;
-      olympiaStarActive = !olympiaStarActive;
-      const btn = document.getElementById("olympiaStarBtn");
-      if (btn) {
-        btn.style.background = olympiaStarActive ? "#f59e0b" : "#fff";
-        btn.style.color = olympiaStarActive ? "#fff" : "#92400e";
-        btn.innerText = olympiaStarActive ? "⭐ ĐÃ BẬT NGÔI SAO HI VỌNG (x2 / -15đ)" : "☆ Chọn Ngôi sao hi vọng (x2 điểm)";
-      }
-    }
-
-    function nextOlympiaQuestion() {
-      clearInterval(arenaInt);
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
-      if (olympiaQIdx >= cfg.count) {
-        // Chuyển chặng
-        if (olympiaStageIdx === 1 && olympiaCnvCorrect === cfg.count) {
-          arenaScore += 20;
-          olympiaStageScores[1] += 20;
-        }
-        olympiaStageIdx++;
-        olympiaQIdx = 0;
-        if (olympiaStageIdx >= OLYMPIA_CONFIG.length) {
-          finishOlympiaGame();
-          return;
-        }
-        showOlympiaStageIntro();
-        return;
-      }
-
-      olympiaStarActive = false;
-      currentArenaQ = olympiaStagePools[olympiaStageIdx][olympiaQIdx];
-      arenaTimeLeft = cfg.time;
-      updateOlympiaStageUI();
-      document.getElementById("arenaTimer").innerText = "Thời gian: " + arenaTimeLeft + "s";
-
+      const sourceList = pool.length ? pool : allArenaQs;
+      currentArenaQ = sourceList[Math.floor(Math.random() * sourceList.length)];
       renderArenaQ();
-
       arenaInt = setInterval(() => {
         arenaTimeLeft--;
         document.getElementById("arenaTimer").innerText = "Thời gian: " + arenaTimeLeft + "s";
         if (arenaTimeLeft <= 0) {
           clearInterval(arenaInt);
-          handleOlympiaTimeout();
+          arenaCombo = 0;
+          document.getElementById("arenaCombo").innerText = "Combo: 0";
+          document.getElementById("arenaBox").innerHTML = `<p>Hết giờ! Bấm bắt đầu để chơi câu tiếp theo.</p>`;
         }
       }, 1000);
     }
 
     function renderArenaQ() {
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
       const q = currentArenaQ;
-      const starHtml = (olympiaStageIdx === 3 && !olympiaStarUsed)
-        ? `<div style="margin:8px 0;">
-            <button type="button" id="olympiaStarBtn" class="btn btn-outline btn-sm" style="border-color:#f59e0b;color:#92400e;" onclick="toggleOlympiaStar()">
-              ☆ Chọn Ngôi sao hi vọng (x2 điểm)
-            </button>
-           </div>`
-        : "";
-
       document.getElementById("arenaBox").innerHTML = `
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
-          <span class="tag">${topicName(q.topic)}</span>
-          <span class="tag" style="background:#e0e7ff;color:#312e81;">Chặng ${cfg.id}: ${cfg.name} · Câu ${olympiaQIdx + 1}/${cfg.count}</span>
-        </div>
-        <p style="font-size:15.5px;margin:8px 0 12px;"><strong>${escapeHtmlSafe(q.q)}</strong></p>
+        <div style="margin-bottom:6px;"><span class="tag">${topicName(q.topic)}</span></div>
+        <p><strong>${escapeHtmlSafe(q.q)}</strong></p>
         ${q.imageUrl ? `<img src="${q.imageUrl}" style="max-width:100%;max-height:260px;border-radius:8px;margin:8px 0;border:1px solid var(--border);" />` : ""}
-        ${starHtml}
         <div class="grid-2">
-          ${q.opts.map((o, i) => `<button type="button" class="btn btn-outline" style="text-align:left;padding:10px 12px;" onclick="answerArena(${i})">${escapeHtmlSafe(o)}</button>`).join("")}
+          ${q.opts.map((o, i) => `<button type="button" class="btn btn-outline" onclick="answerArena(${i})">${escapeHtmlSafe(o)}</button>`).join("")}
         </div>`;
-    }
-
-    function handleOlympiaTimeout() {
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
-      arenaCombo = 0;
-      let penaltyText = "";
-      if (olympiaStageIdx === 3 && olympiaStarActive) {
-        const pen = Math.round(cfg.points / 2);
-        arenaScore = Math.max(0, arenaScore - pen);
-        olympiaStageScores[3] -= pen;
-        olympiaStarUsed = true;
-        penaltyText = ` (Mất Ngôi sao hi vọng: -${pen}đ)`;
-      }
-      olympiaQIdx++;
-      document.getElementById("arenaScore").innerText = "Tổng điểm: " + arenaScore;
-      document.getElementById("arenaBox").innerHTML = `
-        <div class="alert alert-warn">
-          ⏰ Hết giờ!${penaltyText} Đáp án đúng là: <strong>${escapeHtmlSafe(currentArenaQ.opts[currentArenaQ.a])}</strong>
-        </div>
-        <button type="button" class="btn btn-primary btn-sm" onclick="nextOlympiaQuestion()">Câu tiếp theo ➜</button>`;
     }
 
     function answerArena(idx) {
       clearInterval(arenaInt);
-      const cfg = OLYMPIA_CONFIG[olympiaStageIdx];
-      const isCorrect = idx === currentArenaQ.a;
-      let delta = 0;
-      let msg = "";
-
-      if (isCorrect) {
+      if (idx === currentArenaQ.a) {
         arenaCombo++;
-        if (olympiaStageIdx === 0) {
-          delta = cfg.points;
-        } else if (olympiaStageIdx === 1) {
-          delta = cfg.points;
-          olympiaCnvCorrect++;
-        } else if (olympiaStageIdx === 2) {
-          const speedBonus = Math.round((arenaTimeLeft / cfg.time) * 10);
-          delta = cfg.points + speedBonus;
-          msg = ` (Gồm +${speedBonus}đ thưởng tốc độ)`;
-        } else if (olympiaStageIdx === 3) {
-          if (olympiaStarActive) {
-            delta = cfg.points * 2;
-            olympiaStarUsed = true;
-            msg = " ⭐ (Nhân đôi nhờ Ngôi sao hi vọng!)";
-          } else {
-            delta = cfg.points;
-          }
-        }
-        arenaScore += delta;
-        olympiaStageScores[olympiaStageIdx] += delta;
-        document.getElementById("arenaBox").innerHTML = `
-          <div class="alert alert-success">
-            ✅ Chính xác! <strong>+${delta} điểm</strong>${msg}.
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="nextOlympiaQuestion()">
-            ${olympiaQIdx + 1 < cfg.count ? "Câu tiếp theo ➜" : (olympiaStageIdx < 3 ? "Chuyển sang chặng tiếp theo ➜" : "Xem tổng kết Olympia 🏆")}
-          </button>`;
+        arenaScore += 10 * arenaCombo;
+        document.getElementById("arenaBox").innerHTML = `<div class="alert alert-success">Chính xác! +${10 * arenaCombo} điểm thưởng Combo.</div>`;
       } else {
         arenaCombo = 0;
-        if (olympiaStageIdx === 3 && olympiaStarActive) {
-          const pen = Math.round(cfg.points / 2);
-          arenaScore = Math.max(0, arenaScore - pen);
-          olympiaStageScores[3] -= pen;
-          olympiaStarUsed = true;
-          msg = ` ⭐ (Trừ ${pen}đ do bật Ngôi sao hi vọng)`;
-        }
-        document.getElementById("arenaBox").innerHTML = `
-          <div class="alert alert-warn">
-            ❌ Chưa đúng.${msg} Đáp án đúng là: <strong>${escapeHtmlSafe(currentArenaQ.opts[currentArenaQ.a])}</strong>
-          </div>
-          <button type="button" class="btn btn-primary btn-sm" onclick="nextOlympiaQuestion()">
-            ${olympiaQIdx + 1 < cfg.count ? "Câu tiếp theo ➜" : (olympiaStageIdx < 3 ? "Chuyển sang chặng tiếp theo ➜" : "Xem tổng kết Olympia 🏆")}
-          </button>`;
+        document.getElementById("arenaBox").innerHTML = `<div class="alert alert-warn">Chưa đúng. Đáp án đúng là: <strong>${currentArenaQ.opts[currentArenaQ.a]}</strong></div>`;
       }
-      olympiaQIdx++;
-      document.getElementById("arenaScore").innerText = "Tổng điểm: " + arenaScore;
+      document.getElementById("arenaCombo").innerText = "Combo: " + arenaCombo;
+      document.getElementById("arenaScore").innerText = "Điểm phiên này: " + arenaScore;
       updateStudentBar();
     }
 
-    function finishOlympiaGame() {
-      clearInterval(arenaInt);
-      olympiaInProgress = false;
-      updateOlympiaStageUI();
-      document.getElementById("arenaTimer").innerText = "Thời gian: Hoàn thành";
-      document.getElementById("arenaBox").innerHTML = `
-        <div style="text-align:center;padding:10px;">
-          <span class="stage-pill" style="background:#16a34a;">CHÚC MỪNG HOÀN THÀNH 4 CHẶNG</span>
-          <h3 style="margin:8px 0;color:var(--primary);font-size:22px;">🏆 Tổng điểm: ${arenaScore} điểm</h3>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0;">
-            <div class="item-row" style="margin:0;padding:8px;"><strong>Khởi động</strong><br/>${olympiaStageScores[0]} điểm</div>
-            <div class="item-row" style="margin:0;padding:8px;"><strong>Vượt CNV</strong><br/>${olympiaStageScores[1]} điểm</div>
-            <div class="item-row" style="margin:0;padding:8px;"><strong>Tăng tốc</strong><br/>${olympiaStageScores[2]} điểm</div>
-            <div class="item-row" style="margin:0;padding:8px;"><strong>Về đích</strong><br/>${olympiaStageScores[3]} điểm</div>
-          </div>
-          <p class="muted">Bấm <strong>📤 Nộp kết quả đấu trường cho GV</strong> để lưu điểm cả 4 chặng về Góc giáo viên.</p>
-          <button type="button" class="btn btn-primary btn-sm" onclick="startArena()">Chơi lượt mới</button>
-          <button type="button" class="btn btn-success btn-sm" onclick="submitArenaScoreToTeacher()">📤 Nộp kết quả đấu trường cho GV</button>
-        </div>`;
-    }
-
     async function submitArenaScoreToTeacher() {
-      const scaled = Math.min(10, Number((arenaScore / 34).toFixed(1)));
-      const detail = `Tổng điểm Olympia: ${arenaScore} (Khởi động: ${olympiaStageScores[0]} · Vượt CNV: ${olympiaStageScores[1]} · Tăng tốc: ${olympiaStageScores[2]} · Về đích: ${olympiaStageScores[3]})`;
       const res = await submitStudentWork({
         area: "KV7_DAU_TRUONG",
         areaLabel: "7. Đấu trường tri thức",
         topic: activeArenaTopic === "all" ? "cd1" : activeArenaTopic,
-        prompt: `Cuộc thi Olympia (${activeArenaTopic === "all" ? "Tất cả 5 chủ đề" : topicName(activeArenaTopic)})`,
-        content: detail,
-        aiScore: scaled
+        prompt: `Kết quả Đấu trường (${activeArenaTopic === "all" ? "Tất cả 5 chủ đề" : topicName(activeArenaTopic)})`,
+        content: `Điểm phiên: ${arenaScore} · Combo cao nhất hiện tại: ${arenaCombo}`,
+        aiScore: Math.min(10, Number((arenaScore / 10).toFixed(1)))
       });
       if (res) {
-        document.getElementById("arenaStatus").innerHTML = `<div class="alert alert-success">Đã nộp kết quả Olympia (${arenaScore} điểm) về Góc giáo viên!</div>`;
+        document.getElementById("arenaStatus").innerHTML = `<div class="alert alert-success">Đã nộp kết quả Đấu trường (${arenaScore} điểm) về Góc giáo viên!</div>`;
       }
     }
 
@@ -2334,34 +2138,64 @@
       badge.textContent = label;
     }
 
+    const submittingMockMap = {};
     async function gradeAndSubmitMockExam(safeId, topic, title) {
+      if (submittingMockMap[safeId]) return;
       const text = (document.getElementById("mock-ans-" + safeId)?.value || "").trim();
       const imgs = mockImagesMap[safeId] || [];
       if (!text && !imgs.length) {
         alert("Em hãy nhập bài làm, tải file Word hoặc chụp ảnh bài viết trước khi nộp nhé!");
         return;
       }
-      const words = text ? text.split(/\s+/).length : 0;
-      const score = text ? Math.min(9.5, Math.max(5.5, Number((5.5 + words / 65).toFixed(1)))) : 7.5;
-      const feedback = `Ưu điểm: Hoàn thành bài thi thử (${words} từ${imgs.length ? `, kèm ${imgs.length} ảnh chụp` : ""}), bám sát yêu cầu đề. Nhược điểm / Gợi ý sửa: Kiểm tra lại liên kết câu, bổ sung dẫn chứng tiêu biểu và soát lỗi chính tả.`;
 
-      document.getElementById("mock-result-" + safeId).innerHTML = `
-        <div class="alert alert-success">
-          <strong>Điểm tham khảo AI: ${score}/10</strong><br/>
-          ${escapeHtmlSafe(feedback)}<br/>
-          <em>Đã tự động nộp bài về Góc giáo viên để cô kiểm tra và xác nhận điểm chính thức.</em>
-        </div>`;
+      submittingMockMap[safeId] = true;
+      const btn = document.querySelector(`button[onclick*="gradeAndSubmitMockExam('${safeId}'"]`);
+      if (btn) { btn.disabled = true; btn.innerText = "AI đang đọc ảnh & chấm..."; }
+      document.getElementById("mock-result-" + safeId).innerHTML = `<div class="alert">⏳ Gemini AI đang đọc bài thi thử${imgs.length ? ` (${imgs.length} ảnh viết tay)` : ""} và chấm điểm...</div>`;
 
-      await submitStudentWork({
-        area: "KV8_THI_THU",
-        areaLabel: "8. Thi thử vào 10",
-        topic,
-        prompt: title,
-        content: text,
-        images: imgs,
-        aiScore: score,
-        aiFeedback: feedback
-      });
+      try {
+        const aiData = await callGeminiGrader({ topic, prompt: title, text, images: imgs });
+        const score = typeof aiData.score === "number" ? aiData.score : null;
+        const transcript = aiData.transcript || "";
+        const feedback = aiData.feedback || "Đã chấm xong bài thi thử.";
+
+        document.getElementById("mock-result-" + safeId).innerHTML = `
+          <div class="alert alert-success">
+            <strong>Điểm Gemini AI: ${score !== null ? score + "/10" : "—"}</strong><br/>
+            ${transcript ? `<em>Nội dung AI đọc được: ${escapeHtmlSafe(transcript)}</em><br/>` : ""}
+            ${escapeHtmlSafe(feedback)}<br/>
+            <em>Đã tự động gửi bài về Góc giáo viên để cô kiểm tra và xác nhận điểm chính thức.</em>
+          </div>`;
+
+        await submitStudentWork({
+          area: "KV8_THI_THU",
+          areaLabel: "8. Thi thử vào 10",
+          topic,
+          prompt: title,
+          content: text || (transcript ? `[AI đọc từ ảnh] ${transcript}` : ""),
+          images: imgs,
+          aiScore: score,
+          aiFeedback: feedback,
+          teacherNote: "Chờ giáo viên xác nhận"
+        });
+      } catch (err) {
+        console.error("Lỗi chấm AI KV8:", err);
+        document.getElementById("mock-result-" + safeId).innerHTML = `<div class="alert alert-warn"><strong>Không gọi được Gemini AI:</strong> ${escapeHtmlSafe(err.message)}. Bài làm đã được nộp để giáo viên chấm trực tiếp.</div>`;
+        await submitStudentWork({
+          area: "KV8_THI_THU",
+          areaLabel: "8. Thi thử vào 10",
+          topic,
+          prompt: title,
+          content: text,
+          images: imgs,
+          aiScore: null,
+          aiFeedback: "Lỗi gọi AI: " + err.message,
+          teacherNote: "Chờ GV chấm (AI lỗi)"
+        });
+      } finally {
+        submittingMockMap[safeId] = false;
+        if (btn) { btn.disabled = false; btn.innerText = "✨ Nộp bài, AI chấm & Gửi GV"; }
+      }
     }
 
     function doExamInWorkshop(topic, title) {
