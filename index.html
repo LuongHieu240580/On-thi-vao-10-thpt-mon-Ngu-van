@@ -1861,12 +1861,12 @@
     }
 
     // --- KHU VỰC 6 (AI ĐÁNH GIÁ BÀI VIẾT) ---
-    const AI_WORKER_URL = "https://api-ngu-van-10.hieu240580.workers.dev";
+    const AI_WORKER_URL = "https://script.google.com/macros/s/AKfycbx2n-Gbuw0IGotcK06SNd9Z8MduCpokrwslwcRmgvvVSrflfriDnffk53kREGfwch8xpg/exec";
 
     async function callGeminiGrader({ topic, prompt, text, images }) {
       const res = await fetch(AI_WORKER_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify({
           topic: topicName(topic),
           prompt,
